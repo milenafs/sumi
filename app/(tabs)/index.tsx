@@ -1,75 +1,136 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { useRouter } from 'expo-router';
+import { useMemo } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import { HomeHeader } from '@/components/home/HomeHeader';
+import { SwipeableClassCard } from '@/components/home/SwipeableClassCard';
+import { AppText } from '@/components/ui/AppText';
+import { Button } from '@/components/ui/Button';
+import { SectionLabel } from '@/components/ui/SectionLabel';
+import { Palette, Spacing } from '@/constants/theme';
+import { timeToMinutes, todayISO, weekdayOf } from '@/lib/date';
+import type { Meeting, Subject } from '@/lib/types';
+import { useSubjects } from '@/store/subjects';
+
+type TodayClass = { subject: Subject; meeting: Meeting; missed: boolean };
 
 export default function HomeScreen() {
+  const router = useRouter();
+  const { ready, subjects, absences, profile, faultsOf, hasAbsenceOn, addAbsence, removeAbsenceOn } =
+    useSubjects();
+
+  const today = new Date();
+  const todayKey = todayISO();
+  const weekday = weekdayOf(today);
+
+  const classes = useMemo<TodayClass[]>(() => {
+    return subjects
+      .filter((subject) => !subject.archived)
+      .flatMap((subject) =>
+        subject.meetings
+          .filter((meeting) => meeting.weekday === weekday)
+          .map((meeting) => ({
+            subject,
+            meeting,
+            missed: hasAbsenceOn(subject.id, todayKey),
+          })),
+      )
+      .sort((a, b) => timeToMinutes(a.meeting.start) - timeToMinutes(b.meeting.start));
+  }, [subjects, weekday, todayKey, hasAbsenceOn]);
+
+  const present = classes.filter((item) => !item.missed);
+  const missed = classes.filter((item) => item.missed);
+
+  const renderCard = (item: TodayClass) => (
+    <SwipeableClassCard
+      key={`${item.subject.id}-${item.meeting.start}`}
+      subject={item.subject}
+      meeting={item.meeting}
+      faults={faultsOf(item.subject.id)}
+      missed={item.missed}
+      onPress={() => router.push({ pathname: '/subject/[id]', params: { id: item.subject.id } })}
+      onMarkMissed={() => addAbsence(item.subject.id, todayKey)}
+      onUndoMissed={() => removeAbsenceOn(item.subject.id, todayKey)}
+    />
+  );
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome aaaa!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}npx expo start
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <View style={styles.screen}>
+      <HomeHeader name={profile.name} totalFaults={absences.length} date={today} />
+
+      <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+        {!ready ? null : classes.length === 0 ? (
+          <View style={styles.empty}>
+            <AppText weight="medium" style={styles.emptyTitle}>
+              {subjects.length === 0 ? 'Nenhuma matéria cadastrada' : 'Nenhuma aula hoje'}
+            </AppText>
+            <AppText style={styles.emptyText}>
+              {subjects.length === 0
+                ? 'Cadastre suas matérias e o horário das aulas para começar a acompanhar as faltas.'
+                : 'Aproveite o dia — nenhuma das suas matérias tem aula hoje.'}
+            </AppText>
+            {subjects.length === 0 ? (
+              <Button
+                label="Adicionar matéria"
+                onPress={() => router.push('/subject/new')}
+                style={styles.emptyButton}
+              />
+            ) : null}
+          </View>
+        ) : (
+          <View style={styles.sections}>
+            {present.length > 0 ? (
+              <View style={styles.section}>
+                <SectionLabel>AULAS COM PRESENÇA</SectionLabel>
+                {present.map(renderCard)}
+              </View>
+            ) : null}
+
+            {missed.length > 0 ? (
+              <View style={styles.section}>
+                <SectionLabel>AULAS FALTANDO HOJE</SectionLabel>
+                {missed.map(renderCard)}
+              </View>
+            ) : null}
+          </View>
+        )}
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  screen: {
+    flex: 1,
+    backgroundColor: Palette.background,
+  },
+  body: {
+    padding: Spacing.lg,
+    paddingBottom: Spacing.xxl,
+  },
+  sections: {
+    gap: Spacing.xxl,
+  },
+  section: {
+    gap: Spacing.md,
+  },
+  empty: {
     alignItems: 'center',
-    gap: 8,
+    gap: Spacing.sm,
+    paddingTop: 64,
+    paddingHorizontal: Spacing.lg,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  emptyTitle: {
+    fontSize: 18,
+    color: Palette.text,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  emptyText: {
+    fontSize: 13,
+    textAlign: 'center',
+    color: Palette.textMuted,
+  },
+  emptyButton: {
+    marginTop: Spacing.lg,
+    alignSelf: 'stretch',
   },
 });
