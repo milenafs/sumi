@@ -1,22 +1,24 @@
 {
   "expo": {
-    "name": "sumi",
+    "name": "Sumi",
     "slug": "sumi",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "sumi",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sumi.app"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#1f41bb"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.sumi.app"
     },
     "web": {
       "bundler": "metro",
@@ -29,14 +31,22 @@
         "expo-splash-screen",
         {
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200,
+          "imageWidth": 220,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff"
+          "backgroundColor": "#1f41bb"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#447dce",
+          "defaultChannel": "aulas"
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true
-    }
+    },
+    "primaryColor": "#1f41bb"
   }
 }
