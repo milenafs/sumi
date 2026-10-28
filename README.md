@@ -1,50 +1,45 @@
-# Welcome to your Expo app 👋
+# Sumi
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Controle de faltas para quem estuda na Unicamp. Cada matéria tem um limite de
+faltas (75% de presença), e o Sumi mostra o quanto desse limite já foi usado.
 
-## Get started
+- **Home** — as aulas de hoje. Arraste o card para a direita para marcar falta,
+  para a esquerda para desmarcar.
+- **Matéria** — informações, horários, medidor de faltas e o histórico com datas.
+- **Perfil** — seus dados, a grade da semana e as notificações.
 
-1. Install dependencies
+Os dados ficam só no celular (AsyncStorage). Não há login nem servidor.
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Rodando o projeto
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+As notificações só funcionam em um *development build* ou no APK — no Expo Go e
+no navegador elas ficam desligadas.
 
-## Learn more
+## Baixar o APK
 
-To learn more about developing your project with Expo, look at the following resources:
+O build roda no GitHub Actions (`.github/workflows/android-apk.yml`):
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+- **Para um APK avulso:** aba *Actions* → *APK Android* → *Run workflow*. Quando
+  terminar, o arquivo fica em *Artifacts* → `sumi-apk`.
+- **Para um link permanente:** crie uma tag.
 
-## Join the community
+  ```bash
+  git tag v1.0.0
+  git push origin v1.0.0
+  ```
 
-Join our community of developers creating universal apps.
+  O APK é publicado como um GitHub Release.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+O arquivo é assinado com a chave de debug do projeto — instala normalmente no
+celular (é preciso permitir "instalar de fontes desconhecidas"), mas não serve
+para publicar na Play Store.
+
+## Dados do semestre
+
+- `assets/data/subjects-catalog.json` — oferecimento da DAC, usado no
+  autocomplete do código da matéria.
