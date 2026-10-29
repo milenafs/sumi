@@ -22,10 +22,14 @@ export function NotificationBridge() {
   // Kept in a ref so the listener is registered once and still sees fresh data.
   const record = useRef<(subjectId: string, date: string) => void>(() => {});
 
-  record.current = (subjectId, date) => {
-    if (hasAbsenceOn(subjectId, date)) return;
-    addAbsence(subjectId, date);
-  };
+  // Refreshed after every render, never during one — React may run a render
+  // that it then throws away.
+  useEffect(() => {
+    record.current = (subjectId, date) => {
+      if (hasAbsenceOn(subjectId, date)) return;
+      addAbsence(subjectId, date);
+    };
+  });
 
   useEffect(() => {
     if (!ready || !notificationsSupported) return;

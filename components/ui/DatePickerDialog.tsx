@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
@@ -26,20 +26,30 @@ const daysInMonth = (date: Date) =>
  * and web — @react-native-community/datetimepicker has no web implementation
  * and simply never opened in the browser.
  */
-export function DatePickerDialog({
-  visible,
+export function DatePickerDialog({ visible, onCancel, ...calendar }: DatePickerDialogProps) {
+  return (
+    <Modal
+      visible={visible}
+      transparent
+      animationType="fade"
+      statusBarTranslucent
+      onRequestClose={onCancel}>
+      {/* The calendar only exists while the dialog is open, so it always
+          opens on the relevant month rather than wherever the user last
+          browsed — no effect needed to reset it. */}
+      <Calendar onCancel={onCancel} {...calendar} />
+    </Modal>
+  );
+}
+
+function Calendar({
   title,
   value,
   maxDate,
   onSelect,
   onCancel,
-}: DatePickerDialogProps) {
+}: Omit<DatePickerDialogProps, 'visible'>) {
   const [month, setMonth] = useState(() => startOfMonth(value ?? new Date()));
-
-  // Reopen on the relevant month rather than wherever the user last browsed.
-  useEffect(() => {
-    if (visible) setMonth(startOfMonth(value ?? new Date()));
-  }, [visible, value]);
 
   const selectedISO = value ? toISODate(value) : null;
   const maxISO = maxDate ? toISODate(maxDate) : null;
@@ -56,12 +66,7 @@ export function DatePickerDialog({
     setMonth((current) => new Date(current.getFullYear(), current.getMonth() + delta, 1));
 
   return (
-    <Modal
-      visible={visible}
-      transparent
-      animationType="fade"
-      statusBarTranslucent
-      onRequestClose={onCancel}>
+    <>
       <Pressable style={styles.scrim} onPress={onCancel}>
         {/* Swallow presses inside the card so they don't dismiss it. */}
         <Pressable style={styles.card} onPress={() => {}}>
@@ -141,7 +146,7 @@ export function DatePickerDialog({
           </Pressable>
         </Pressable>
       </Pressable>
-    </Modal>
+    </>
   );
 }
 

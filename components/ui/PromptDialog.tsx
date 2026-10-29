@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
@@ -17,23 +17,7 @@ export type PromptDialogProps = {
 };
 
 /** A dialog with one text field — used to write an absence's note. */
-export function PromptDialog({
-  visible,
-  title,
-  message,
-  placeholder,
-  initialValue = '',
-  confirmLabel = 'Salvar',
-  onCancel,
-  onConfirm,
-}: PromptDialogProps) {
-  const [value, setValue] = useState(initialValue);
-
-  // Reopen on what is stored, not on what was typed and abandoned.
-  useEffect(() => {
-    if (visible) setValue(initialValue);
-  }, [visible, initialValue]);
-
+export function PromptDialog({ visible, onCancel, ...card }: PromptDialogProps) {
   return (
     <Modal
       visible={visible}
@@ -41,45 +25,64 @@ export function PromptDialog({
       animationType="fade"
       statusBarTranslucent
       onRequestClose={onCancel}>
-      <Pressable style={styles.scrim} onPress={onCancel}>
-        <Pressable style={styles.card} onPress={() => {}}>
-          <AppText weight="bold" style={styles.title}>
-            {title}
-          </AppText>
-          {message ? <AppText style={styles.message}>{message}</AppText> : null}
-
-          <TextInput
-            value={value}
-            onChangeText={setValue}
-            placeholder={placeholder}
-            placeholderTextColor={Palette.textMuted}
-            underlineColorAndroid="transparent"
-            multiline
-            autoFocus
-            style={[styles.input, InputReset]}
-          />
-
-          <View style={styles.actions}>
-            <Pressable
-              accessibilityRole="button"
-              onPress={onCancel}
-              style={({ pressed }) => [styles.button, styles.cancel, pressed && styles.pressed]}>
-              <AppText weight="semibold" style={[styles.buttonLabel, styles.cancelLabel]}>
-                Cancelar
-              </AppText>
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => onConfirm(value)}
-              style={({ pressed }) => [styles.button, styles.confirm, pressed && styles.pressed]}>
-              <AppText weight="semibold" style={[styles.buttonLabel, styles.confirmLabel]}>
-                {confirmLabel}
-              </AppText>
-            </Pressable>
-          </View>
-        </Pressable>
-      </Pressable>
+      {/* The card only exists while the dialog is open, so its field starts
+          from the stored text every time instead of what was typed and
+          abandoned — no effect needed to reset it. */}
+      <PromptCard onCancel={onCancel} {...card} />
     </Modal>
+  );
+}
+
+function PromptCard({
+  title,
+  message,
+  placeholder,
+  initialValue = '',
+  confirmLabel = 'Salvar',
+  onCancel,
+  onConfirm,
+}: Omit<PromptDialogProps, 'visible'>) {
+  const [value, setValue] = useState(initialValue);
+
+  return (
+    <Pressable style={styles.scrim} onPress={onCancel}>
+      <Pressable style={styles.card} onPress={() => {}}>
+        <AppText weight="bold" style={styles.title}>
+          {title}
+        </AppText>
+        {message ? <AppText style={styles.message}>{message}</AppText> : null}
+
+        <TextInput
+          value={value}
+          onChangeText={setValue}
+          placeholder={placeholder}
+          placeholderTextColor={Palette.textMuted}
+          underlineColorAndroid="transparent"
+          multiline
+          autoFocus
+          style={[styles.input, InputReset]}
+        />
+
+        <View style={styles.actions}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={onCancel}
+            style={({ pressed }) => [styles.button, styles.cancel, pressed && styles.pressed]}>
+            <AppText weight="semibold" style={[styles.buttonLabel, styles.cancelLabel]}>
+              Cancelar
+            </AppText>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => onConfirm(value)}
+            style={({ pressed }) => [styles.button, styles.confirm, pressed && styles.pressed]}>
+            <AppText weight="semibold" style={[styles.buttonLabel, styles.confirmLabel]}>
+              {confirmLabel}
+            </AppText>
+          </Pressable>
+        </View>
+      </Pressable>
+    </Pressable>
   );
 }
 

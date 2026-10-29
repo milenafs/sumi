@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import * as FileSystem from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
 import {
@@ -55,8 +55,8 @@ export type CatalogInfo = {
   updatedAt?: string;
 };
 
-const cachePath = () =>
-  FileSystem.documentDirectory ? `${FileSystem.documentDirectory}${FILE_NAME}` : null;
+/** The downloaded catalogue, kept where the system won't clear it. None on web. */
+const cachedFile = () => (Platform.OS === 'web' ? null : new File(Paths.document, FILE_NAME));
 
 async function readMeta(): Promise<CatalogMeta | null> {
   try {
@@ -76,13 +76,10 @@ async function writeMeta(meta: CatalogMeta): Promise<void> {
  * a missing or broken file just leaves the bundled catalogue in place.
  */
 export async function restoreCatalog(): Promise<void> {
-  const path = cachePath();
-  if (!path) return;
   try {
-    const info = await FileSystem.getInfoAsync(path);
-    if (!info.exists) return;
-    const raw = await FileSystem.readAsStringAsync(path);
-    applyCatalog(JSON.parse(raw) as CatalogFile);
+    const cached = cachedFile();
+    if (!cached?.exists) return;
+    applyCatalog(JSON.parse(await cached.text()) as CatalogFile);
   } catch {
     // The app still has the catalogue it shipped with.
   }
@@ -142,9 +139,10 @@ export async function syncCatalog({ force = false } = {}): Promise<CatalogUpdate
   const previous = catalogSemester();
   const count = applyCatalog(file);
 
-  const path = cachePath();
-  if (path && Platform.OS !== 'web') {
-    await FileSystem.writeAsStringAsync(path, JSON.stringify(file));
+  const cached = cachedFile();
+  if (cached) {
+    cached.create({ overwrite: true });
+    await cached.write(JSON.stringify(file));
   }
   await writeMeta({
     semester: file.semester,

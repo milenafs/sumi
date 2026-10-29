@@ -7,7 +7,6 @@
     "icon": "./assets/images/icon.png",
     "scheme": "sumi",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.sumi.app"
@@ -17,7 +16,6 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#1f41bb"
       },
-      "edgeToEdgeEnabled": true,
       "package": "com.sumi.app"
     },
     "web": {
@@ -42,7 +40,12 @@
           "color": "#447dce",
           "defaultChannel": "aulas"
         }
-      ]
+      ],
+      "expo-font",
+      "expo-image",
+      "expo-sharing",
+      "expo-status-bar",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

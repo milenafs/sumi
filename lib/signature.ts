@@ -1,4 +1,4 @@
-import * as FileSystem from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { Platform, Share } from 'react-native';
 
@@ -45,12 +45,12 @@ export type ShareResult = 'shared' | 'unavailable';
  * app the student picks is where they type it.
  */
 export async function shareSignature(dataUri: string): Promise<ShareResult> {
-  if (Platform.OS === 'web' || !FileSystem.cacheDirectory) return 'unavailable';
+  if (Platform.OS === 'web') return 'unavailable';
 
-  const uri = `${FileSystem.cacheDirectory}${FILE_NAME}`;
-  await FileSystem.writeAsStringAsync(uri, dataUri.replace(SIGNATURE_PREFIX, ''), {
-    encoding: FileSystem.EncodingType.Base64,
-  });
+  const file = new File(Paths.cache, FILE_NAME);
+  file.create({ overwrite: true });
+  await file.write(dataUri.replace(SIGNATURE_PREFIX, ''), { encoding: 'base64' });
+  const uri = file.uri;
 
   if (Platform.OS === 'ios') {
     await Share.share({ message: SHARE_MESSAGE, url: uri });

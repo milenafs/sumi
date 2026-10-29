@@ -23,11 +23,14 @@ const STROKE_WIDTH = 3;
  * sits outside the app's GestureHandlerRootView.
  */
 export function SignaturePad({ visible, onCancel, onSave }: SignaturePadProps) {
-  const [strokes, setStrokes] = useState<string[]>([]);
-  const [current, setCurrent] = useState('');
+  // The finished strokes and the one being drawn. The responder callbacks are
+  // created once, so they only ever use functional updates — no refs needed.
+  const [draw, setDraw] = useState<{ strokes: string[]; current: string }>({
+    strokes: [],
+    current: '',
+  });
+  const { strokes, current } = draw;
   const [saving, setSaving] = useState(false);
-  // The responder callbacks are created once, so the live stroke is a ref.
-  const drawing = useRef('');
   const canvas = useRef<React.ElementRef<typeof Svg>>(null);
 
   const panResponder = useMemo(
@@ -37,30 +40,28 @@ export function SignaturePad({ visible, onCancel, onSave }: SignaturePadProps) {
         onMoveShouldSetPanResponder: () => true,
         onPanResponderGrant: (event) => {
           const { locationX, locationY } = event.nativeEvent;
-          drawing.current = `M${locationX.toFixed(1)} ${locationY.toFixed(1)}`;
-          setCurrent(drawing.current);
+          const start = `M${locationX.toFixed(1)} ${locationY.toFixed(1)}`;
+          setDraw((previous) => ({ ...previous, current: start }));
         },
         onPanResponderMove: (event) => {
           const { locationX, locationY } = event.nativeEvent;
-          drawing.current += ` L${locationX.toFixed(1)} ${locationY.toFixed(1)}`;
-          setCurrent(drawing.current);
+          const point = ` L${locationX.toFixed(1)} ${locationY.toFixed(1)}`;
+          setDraw((previous) => ({ ...previous, current: previous.current + point }));
         },
         onPanResponderRelease: () => {
-          const finished = drawing.current;
-          drawing.current = '';
-          setCurrent('');
-          // A tap with no movement would draw nothing — keep it as a dot.
-          setStrokes((previous) => [...previous, finished.includes('L') ? finished : `${finished} L${finished.slice(1)}`]);
+          setDraw(({ strokes: done, current: finished }) => ({
+            // A tap with no movement would draw nothing — keep it as a dot.
+            strokes: finished
+              ? [...done, finished.includes('L') ? finished : `${finished} L${finished.slice(1)}`]
+              : done,
+            current: '',
+          }));
         },
       }),
     [],
   );
 
-  const reset = () => {
-    drawing.current = '';
-    setStrokes([]);
-    setCurrent('');
-  };
+  const reset = () => setDraw({ strokes: [], current: '' });
 
   const close = () => {
     reset();
