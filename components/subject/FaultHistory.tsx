@@ -5,6 +5,7 @@ import { AppText } from '@/components/ui/AppText';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { DatePickerDialog } from '@/components/ui/DatePickerDialog';
 import { IconSymbol } from '@/components/ui/IconSymbol';
+import { PromptDialog } from '@/components/ui/PromptDialog';
 import { TextButton } from '@/components/ui/TextButton';
 import { Palette } from '@/constants/theme';
 import { formatDayMonth, formatWeekdayDayMonth } from '@/lib/date';
@@ -14,11 +15,14 @@ export type FaultHistoryProps = {
   absences: Absence[];
   onAdd: (date: string) => void;
   onRemove: (absenceId: string) => void;
+  /** Writes (or clears, when empty) the note on one absence. */
+  onNote: (absenceId: string, note: string) => void;
 };
 
-export function FaultHistory({ absences, onAdd, onRemove }: FaultHistoryProps) {
+export function FaultHistory({ absences, onAdd, onRemove, onNote }: FaultHistoryProps) {
   const [picking, setPicking] = useState(false);
   const [pending, setPending] = useState<Absence | null>(null);
+  const [noting, setNoting] = useState<Absence | null>(null);
 
   return (
     <View style={styles.wrapper}>
@@ -40,7 +44,25 @@ export function FaultHistory({ absences, onAdd, onRemove }: FaultHistoryProps) {
         <View style={styles.list}>
           {absences.map((absence) => (
             <View key={absence.id} style={styles.item}>
-              <AppText style={styles.date}>{formatWeekdayDayMonth(absence.date)}</AppText>
+              <View style={styles.itemText}>
+                <AppText style={styles.date}>{formatWeekdayDayMonth(absence.date)}</AppText>
+                {absence.note ? <AppText style={styles.note}>{absence.note}</AppText> : null}
+              </View>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={
+                  absence.note
+                    ? `Editar observação da falta de ${formatDayMonth(absence.date)}`
+                    : `Adicionar observação à falta de ${formatDayMonth(absence.date)}`
+                }
+                hitSlop={10}
+                onPress={() => setNoting(absence)}>
+                <IconSymbol
+                  name="note.text"
+                  size={18}
+                  color={absence.note ? Palette.brand : Palette.muted}
+                />
+              </Pressable>
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={`Remover falta de ${formatDayMonth(absence.date)}`}
@@ -65,6 +87,19 @@ export function FaultHistory({ absences, onAdd, onRemove }: FaultHistoryProps) {
         onConfirm={() => {
           if (pending) onRemove(pending.id);
           setPending(null);
+        }}
+      />
+
+      <PromptDialog
+        visible={noting !== null}
+        title={noting?.note ? 'Editar observação' : 'Adicionar observação'}
+        message={noting ? formatWeekdayDayMonth(noting.date) : ''}
+        placeholder="Por que faltou?"
+        initialValue={noting?.note ?? ''}
+        onCancel={() => setNoting(null)}
+        onConfirm={(value) => {
+          if (noting) onNote(noting.id, value);
+          setNoting(null);
         }}
       />
 
@@ -107,16 +142,24 @@ const styles = StyleSheet.create({
   item: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     gap: 10,
     paddingVertical: 7,
     paddingHorizontal: 10,
     borderRadius: 10,
     backgroundColor: Palette.background,
   },
+  itemText: {
+    flex: 1,
+    gap: 1,
+  },
   date: {
     fontSize: 12,
     color: Palette.text,
+  },
+  note: {
+    fontSize: 11,
+    lineHeight: 15,
+    color: Palette.textMuted,
   },
   empty: {
     fontSize: 12,
