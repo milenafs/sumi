@@ -1,11 +1,17 @@
 import { useRouter } from 'expo-router';
 import { useMemo } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import Animated, {
+  FadeInDown,
+  LinearTransition,
+} from 'react-native-reanimated';
 
+import { NoClassesToday } from '@/components/empty/NoClassesToday';
+import { NoSubjectsState } from '@/components/empty/NoSubjectsState';
 import { HomeHeader } from '@/components/home/HomeHeader';
+import { SwipeHint } from '@/components/home/SwipeHint';
 import { SwipeableClassCard } from '@/components/home/SwipeableClassCard';
-import { AppText } from '@/components/ui/AppText';
-import { Button } from '@/components/ui/Button';
+import { UpdateBanner } from '@/components/home/UpdateBanner';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { Palette, Spacing } from '@/constants/theme';
 import { timeToMinutes, todayISO, weekdayOf } from '@/lib/date';
@@ -16,8 +22,18 @@ type TodayClass = { subject: Subject; meeting: Meeting; missed: boolean };
 
 export default function HomeScreen() {
   const router = useRouter();
-  const { ready, subjects, absences, profile, faultsOf, hasAbsenceOn, addAbsence, removeAbsenceOn } =
-    useSubjects();
+  const {
+    ready,
+    subjects,
+    absences,
+    profile,
+    settings,
+    faultsOf,
+    hasAbsenceOn,
+    addAbsence,
+    removeAbsenceOn,
+    updateSettings,
+  } = useSubjects();
 
   const today = new Date();
   const todayKey = todayISO();
@@ -35,61 +51,88 @@ export default function HomeScreen() {
             missed: hasAbsenceOn(subject.id, todayKey),
           })),
       )
-      .sort((a, b) => timeToMinutes(a.meeting.start) - timeToMinutes(b.meeting.start));
+      .sort(
+        (a, b) =>
+          timeToMinutes(a.meeting.start) - timeToMinutes(b.meeting.start),
+      );
   }, [subjects, weekday, todayKey, hasAbsenceOn]);
 
   const present = classes.filter((item) => !item.missed);
   const missed = classes.filter((item) => item.missed);
 
-  const renderCard = (item: TodayClass) => (
-    <SwipeableClassCard
+  // The tip stays until the swipe has been used once, or dismissed.
+  const showHint = ready && !settings.swipeHintSeen && present.length > 0;
+  const understood = () => {
+    if (!settings.swipeHintSeen) updateSettings({ swipeHintSeen: true });
+  };
+
+  const renderCard = (item: TodayClass, index: number, peek = false) => (
+    <Animated.View
       key={`${item.subject.id}-${item.meeting.start}`}
-      subject={item.subject}
-      meeting={item.meeting}
-      faults={faultsOf(item.subject.id)}
-      missed={item.missed}
-      onPress={() => router.push({ pathname: '/subject/[id]', params: { id: item.subject.id } })}
-      onMarkMissed={() => addAbsence(item.subject.id, todayKey)}
-      onUndoMissed={() => removeAbsenceOn(item.subject.id, todayKey)}
-    />
+      entering={FadeInDown.delay(index * 60).duration(280)}
+      layout={LinearTransition.duration(260)}>
+      <SwipeableClassCard
+        peek={peek}
+        subject={item.subject}
+        meeting={item.meeting}
+        faults={faultsOf(item.subject.id)}
+        missed={item.missed}
+        onPress={() =>
+          router.push({
+            pathname: '/subject/[id]',
+            params: { id: item.subject.id },
+          })
+        }
+        onMarkMissed={() => {
+          understood();
+          addAbsence(item.subject.id, todayKey);
+        }}
+        onUndoMissed={() => {
+          understood();
+          removeAbsenceOn(item.subject.id, todayKey);
+        }}
+      />
+    </Animated.View>
   );
 
   return (
     <View style={styles.screen}>
-      <HomeHeader name={profile.name} totalFaults={absences.length} date={today} />
+      <HomeHeader
+        name={profile.name}
+        totalFaults={absences.length}
+        date={today}
+      />
 
-      <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        bounces
+        alwaysBounceVertical
+        overScrollMode="always"
+        contentContainerStyle={styles.body}
+        showsVerticalScrollIndicator={false}>
+        <UpdateBanner />
+
         {!ready ? null : classes.length === 0 ? (
-          <View style={styles.empty}>
-            <AppText weight="medium" style={styles.emptyTitle}>
-              {subjects.length === 0 ? 'Nenhuma matéria cadastrada' : 'Nenhuma aula hoje'}
-            </AppText>
-            <AppText style={styles.emptyText}>
-              {subjects.length === 0
-                ? 'Cadastre suas matérias e o horário das aulas para começar a acompanhar as faltas.'
-                : 'Aproveite o dia — nenhuma das suas matérias tem aula hoje.'}
-            </AppText>
-            {subjects.length === 0 ? (
-              <Button
-                label="Adicionar matéria"
-                onPress={() => router.push('/subject/new')}
-                style={styles.emptyButton}
-              />
-            ) : null}
-          </View>
+          subjects.length === 0 ? (
+            <NoSubjectsState onAdd={() => router.push('/subject/new')} />
+          ) : (
+            <NoClassesToday />
+          )
         ) : (
           <View style={styles.sections}>
             {present.length > 0 ? (
               <View style={styles.section}>
-                <SectionLabel>AULAS COM PRESENÇA</SectionLabel>
-                {present.map(renderCard)}
+                <SectionLabel>AULAS DE HOJE</SectionLabel>
+                {showHint ? <SwipeHint onDismiss={understood} /> : null}
+                {present.map((item, index) =>
+                  renderCard(item, index, showHint && index === 0),
+                )}
               </View>
             ) : null}
 
             {missed.length > 0 ? (
               <View style={styles.section}>
-                <SectionLabel>AULAS FALTANDO HOJE</SectionLabel>
-                {missed.map(renderCard)}
+                <SectionLabel>FALTEI HOJE</SectionLabel>
+                {missed.map((item, index) => renderCard(item, index))}
               </View>
             ) : null}
           </View>
@@ -105,6 +148,8 @@ const styles = StyleSheet.create({
     backgroundColor: Palette.background,
   },
   body: {
+    // Lets an empty state stretch to the full height and centre itself.
+    flexGrow: 1,
     padding: Spacing.lg,
     paddingBottom: Spacing.xxl,
   },
@@ -113,24 +158,5 @@ const styles = StyleSheet.create({
   },
   section: {
     gap: Spacing.md,
-  },
-  empty: {
-    alignItems: 'center',
-    gap: Spacing.sm,
-    paddingTop: 64,
-    paddingHorizontal: Spacing.lg,
-  },
-  emptyTitle: {
-    fontSize: 18,
-    color: Palette.text,
-  },
-  emptyText: {
-    fontSize: 13,
-    textAlign: 'center',
-    color: Palette.textMuted,
-  },
-  emptyButton: {
-    marginTop: Spacing.lg,
-    alignSelf: 'stretch',
   },
 });

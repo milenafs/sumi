@@ -12,6 +12,7 @@ import { Palette, Spacing } from '@/constants/theme';
 import type { CatalogSubject } from '@/lib/catalog';
 import { defaultAllowedFaults, formatFaults } from '@/lib/faults';
 import type { Meeting, Subject } from '@/lib/types';
+import { useSubjects } from '@/store/subjects';
 
 export type SubjectDraft = Omit<Subject, 'id' | 'createdAt' | 'archived'>;
 
@@ -24,6 +25,7 @@ export type SubjectFormProps = {
 };
 
 export function SubjectForm({ initial, submitLabel, onSubmit, onCancel }: SubjectFormProps) {
+  const { settings } = useSubjects();
   const [code, setCode] = useState(initial?.code ?? '');
   const [name, setName] = useState(initial?.name ?? '');
   const [credits, setCredits] = useState(initial ? String(initial.credits) : '');
@@ -47,7 +49,10 @@ export function SubjectForm({ initial, submitLabel, onSubmit, onCancel }: Subjec
     }
   };
 
-  const suggestedAllowed = useMemo(() => defaultAllowedFaults(meetings), [meetings]);
+  const suggestedAllowed = useMemo(
+    () => defaultAllowedFaults(meetings, settings.maxFaultPercent),
+    [meetings, settings.maxFaultPercent],
+  );
   const allowedValue = allowedOverride ?? formatFaults(suggestedAllowed);
   const canSubmit = code.trim().length > 0 && name.trim().length > 0;
 
@@ -92,7 +97,7 @@ export function SubjectForm({ initial, submitLabel, onSubmit, onCancel }: Subjec
         <SectionLabel>LIMITE DE FALTAS</SectionLabel>
         <Field
           label="Faltas permitidas"
-          hint="25% das aulas do semestre, calculado a partir dos horários."
+          hint={`${formatFaults(settings.maxFaultPercent)}% das aulas do semestre, calculado a partir dos horários.`}
           value={allowedValue}
           onChangeText={setAllowedOverride}
           keyboardType="numeric"

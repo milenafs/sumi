@@ -36353,6 +36353,1968 @@
       "meetings": []
     },
     {
+      "code": "F 016",
+      "name": "Tópicos de Física Aplicada VI",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Newton Cesario Frateschi",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "IF14"
+        },
+        {
+          "weekday": 5,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "IF14"
+        }
+      ]
+    },
+    {
+      "code": "F 038",
+      "name": "Tópicos de Astronomia e Astrofísica VIII",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Ana Amelia Bergamini Machado; Rodolfo Valentim Da Costa Lima",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "CB11"
+        },
+        {
+          "weekday": 5,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "CB17"
+        }
+      ]
+    },
+    {
+      "code": "F 056",
+      "name": "Tópicos de Física Computacional VI",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Ana Amelia Bergamini Machado; Marco Andre Ferreira Dias",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "IF12"
+        },
+        {
+          "weekday": 6,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "IF12"
+        }
+      ]
+    },
+    {
+      "code": "F 076",
+      "name": "Tópicos de Física Clássica VI",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Ricardo Antonio Mosna",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "IF12"
+        },
+        {
+          "weekday": 5,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "IF12"
+        }
+      ]
+    },
+    {
+      "code": "F 083",
+      "name": "Tópicos de Física Experimental III",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Fanny Beron; Francisco Paulo Marques Rouxinol; Pierre Louis De Assis",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF13"
+        }
+      ]
+    },
+    {
+      "code": "F 086",
+      "name": "Tópicos de Física Experimental VI",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Pierre Louis De Assis",
+      "meetings": [
+        {
+          "weekday": 6,
+          "start": "14:00",
+          "end": "18:00",
+          "location": "IF11"
+        }
+      ]
+    },
+    {
+      "code": "F 091",
+      "name": "Tópicos em Física, Raios Cósmicos e Partículas Elementares I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Andre Monteiro Paschoal",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "IF14"
+        }
+      ]
+    },
+    {
+      "code": "F 092",
+      "name": "Tópicos em Física, Raios Cósmicos e Partículas Elementares II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Silvio Seno Chibeni",
+      "meetings": [
+        {
+          "weekday": 5,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "LF31"
+        }
+      ]
+    },
+    {
+      "code": "F 106",
+      "name": "Fundamentos de Física para a Biologia",
+      "credits": 3,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Andre Alexandre De Thomaz",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "09:00",
+          "end": "12:00",
+          "location": "PB07"
+        }
+      ]
+    },
+    {
+      "code": "F 128",
+      "name": "Física Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Rafael Luiz Da Silva Rabelo",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB01"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB01"
+        }
+      ]
+    },
+    {
+      "code": "F 128",
+      "name": "Física Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "B",
+      "professor": "Rafael Luiz Da Silva Rabelo",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "PB14"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB01"
+        }
+      ]
+    },
+    {
+      "code": "F 128",
+      "name": "Física Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "C",
+      "professor": "Rafael Luiz Da Silva Rabelo",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB02"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB16"
+        }
+      ]
+    },
+    {
+      "code": "F 128",
+      "name": "Física Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "D",
+      "professor": "Rafael Luiz Da Silva Rabelo",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB02"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB18"
+        }
+      ]
+    },
+    {
+      "code": "F 128",
+      "name": "Física Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "E",
+      "professor": "Luiz Filipe Campos Faria",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "PB13"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB06"
+        }
+      ]
+    },
+    {
+      "code": "F 128",
+      "name": "Física Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "F",
+      "professor": "Luiz Filipe Campos Faria",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB09"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB06"
+        }
+      ]
+    },
+    {
+      "code": "F 128",
+      "name": "Física Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "R",
+      "professor": "Luiz Filipe Campos Faria",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB08"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB01"
+        }
+      ]
+    },
+    {
+      "code": "F 128",
+      "name": "Física Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "S",
+      "professor": "Luiz Filipe Campos Faria",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB04"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB01"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Luiz Fernando Zagonel",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "B",
+      "professor": "Orlando Luis Goulart Peres",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "C",
+      "professor": "Elsa María Materón Vásques",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "D",
+      "professor": "Pedro Henrique Morais",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "E",
+      "professor": "Anderson Campos Fauth",
+      "meetings": [
+        {
+          "weekday": 4,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "F",
+      "professor": "Anderson Campos Fauth",
+      "meetings": [
+        {
+          "weekday": 4,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "G",
+      "professor": "Elsa María Materón Vásques",
+      "meetings": [
+        {
+          "weekday": 5,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "H",
+      "professor": "Pedro Henrique Morais",
+      "meetings": [
+        {
+          "weekday": 5,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "K",
+      "professor": "Alisson Cecatto dos Santos",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "L",
+      "professor": "Felippe Alexandre Silva Barbosa",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "P",
+      "professor": "Felippe Alexandre Silva Barbosa",
+      "meetings": [
+        {
+          "weekday": 6,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "S",
+      "professor": "João Paulo Coelho",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "T",
+      "professor": "João Paulo Coelho",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 159",
+      "name": "Introdução à Física Experimental I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "Z",
+      "professor": "Orlando Luis Goulart Peres",
+      "meetings": [
+        {
+          "weekday": 6,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "LF10"
+        }
+      ]
+    },
+    {
+      "code": "F 228",
+      "name": "Física Geral II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Cristiane Jahnke Fiorini Da Silva",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB14"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB04"
+        }
+      ]
+    },
+    {
+      "code": "F 228",
+      "name": "Física Geral II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "B",
+      "professor": "Cristiane Jahnke Fiorini Da Silva",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB13"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB04"
+        }
+      ]
+    },
+    {
+      "code": "F 228",
+      "name": "Física Geral II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "C",
+      "professor": "Ricardo Antonio Mosna",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB16"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB05"
+        }
+      ]
+    },
+    {
+      "code": "F 228",
+      "name": "Física Geral II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "D",
+      "professor": "Ricardo Antonio Mosna",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB05"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB05"
+        }
+      ]
+    },
+    {
+      "code": "F 228",
+      "name": "Física Geral II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "E",
+      "professor": "Guilherme Ferraz de Arruda",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB06"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB13"
+        }
+      ]
+    },
+    {
+      "code": "F 228",
+      "name": "Física Geral II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "F",
+      "professor": "Guilherme Ferraz de Arruda",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB06"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB08"
+        }
+      ]
+    },
+    {
+      "code": "F 228",
+      "name": "Física Geral II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "P",
+      "professor": "Ricardo Antonio Mosna",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB05"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB05"
+        }
+      ]
+    },
+    {
+      "code": "F 228",
+      "name": "Física Geral II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "Q",
+      "professor": "Ricardo Antonio Mosna",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB03"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB05"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Douglas Soares Galvao",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "B",
+      "professor": "Douglas Soares Galvao",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "C",
+      "professor": "Gustavo Silva Wiederhecker",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "D",
+      "professor": "Gustavo Silva Wiederhecker",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "E",
+      "professor": "Flavio Caldas Da Cruz",
+      "meetings": [
+        {
+          "weekday": 4,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "F",
+      "professor": "Flavio Caldas Da Cruz",
+      "meetings": [
+        {
+          "weekday": 4,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "I",
+      "professor": "Francisco Paulo Marques Rouxinol",
+      "meetings": [
+        {
+          "weekday": 6,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "J",
+      "professor": "Francisco Paulo Marques Rouxinol",
+      "meetings": [
+        {
+          "weekday": 6,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "P",
+      "professor": "Pierre Louis De Assis",
+      "meetings": [
+        {
+          "weekday": 6,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "T",
+      "professor": "João Paulo Araújo Souza",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "W",
+      "professor": "Saimon Filipe Covre da Silva",
+      "meetings": [
+        {
+          "weekday": 5,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 259",
+      "name": "Introdução à Física Experimental II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "Z",
+      "professor": "João Paulo Araújo Souza",
+      "meetings": [
+        {
+          "weekday": 6,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "LF20"
+        }
+      ]
+    },
+    {
+      "code": "F 315",
+      "name": "Mecânica Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Abner De Siervo",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "CB18"
+        },
+        {
+          "weekday": 5,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "CB18"
+        }
+      ]
+    },
+    {
+      "code": "F 315",
+      "name": "Mecânica Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "B",
+      "professor": "Willian Massashi Hisano Natori",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB15"
+        },
+        {
+          "weekday": 5,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB15"
+        }
+      ]
+    },
+    {
+      "code": "F 315",
+      "name": "Mecânica Geral I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "C",
+      "professor": "Antonio Vidiella Barranco",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "CB08"
+        },
+        {
+          "weekday": 5,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "CB08"
+        }
+      ]
+    },
+    {
+      "code": "F 320",
+      "name": "Termodinâmica",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Mario Noboru Tamashiro",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB16"
+        },
+        {
+          "weekday": 5,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB16"
+        }
+      ]
+    },
+    {
+      "code": "F 328",
+      "name": "Física Geral III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Andre Monteiro Paschoal",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB11"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB03"
+        }
+      ]
+    },
+    {
+      "code": "F 328",
+      "name": "Física Geral III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "B",
+      "professor": "Andre Monteiro Paschoal",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "PB03"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB03"
+        }
+      ]
+    },
+    {
+      "code": "F 328",
+      "name": "Física Geral III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "C",
+      "professor": "Flavia Sobreira",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB04"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB09"
+        }
+      ]
+    },
+    {
+      "code": "F 328",
+      "name": "Física Geral III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "D",
+      "professor": "Flavia Sobreira",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB04"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB14"
+        }
+      ]
+    },
+    {
+      "code": "F 328",
+      "name": "Física Geral III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "E",
+      "professor": "José Antonio Roversi",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB12"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "PB13"
+        }
+      ]
+    },
+    {
+      "code": "F 328",
+      "name": "Física Geral III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "F",
+      "professor": "José Antonio Roversi",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "PB01"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "PB13"
+        }
+      ]
+    },
+    {
+      "code": "F 328",
+      "name": "Física Geral III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "P",
+      "professor": "Andre Monteiro Paschoal",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB10"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB02"
+        }
+      ]
+    },
+    {
+      "code": "F 328",
+      "name": "Física Geral III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "Q",
+      "professor": "Andre Monteiro Paschoal",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB15"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB02"
+        }
+      ]
+    },
+    {
+      "code": "F 328",
+      "name": "Física Geral III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "R",
+      "professor": "José Antonio Roversi",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB17"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB06"
+        }
+      ]
+    },
+    {
+      "code": "F 328",
+      "name": "Física Geral III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "S",
+      "professor": "José Antonio Roversi",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB09"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB06"
+        }
+      ]
+    },
+    {
+      "code": "F 359",
+      "name": "Introdução à Física Experimental III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "C",
+      "professor": "Jonathas De Paula Siqueira",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "LF23"
+        }
+      ]
+    },
+    {
+      "code": "F 359",
+      "name": "Introdução à Física Experimental III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "D",
+      "professor": "Luis Eduardo Evangelista De Araujo",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF23"
+        }
+      ]
+    },
+    {
+      "code": "F 359",
+      "name": "Introdução à Física Experimental III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "Q",
+      "professor": "Jonathas De Paula Siqueira",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "LF23"
+        }
+      ]
+    },
+    {
+      "code": "F 428",
+      "name": "Física Geral IV",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Odilon Divino Damasceno Couto Junior",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB08"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB02"
+        }
+      ]
+    },
+    {
+      "code": "F 428",
+      "name": "Física Geral IV",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "B",
+      "professor": "Odilon Divino Damasceno Couto Junior",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB10"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "CB02"
+        }
+      ]
+    },
+    {
+      "code": "F 428",
+      "name": "Física Geral IV",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "E",
+      "professor": "Odilon Divino Damasceno Couto Junior",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB18"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB04"
+        }
+      ]
+    },
+    {
+      "code": "F 428",
+      "name": "Física Geral IV",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "F",
+      "professor": "Odilon Divino Damasceno Couto Junior",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB11"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB04"
+        }
+      ]
+    },
+    {
+      "code": "F 489",
+      "name": "Estrutura de Matéria II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Kleber Roberto Pirota",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "IF11"
+        },
+        {
+          "weekday": 4,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "IF11"
+        }
+      ]
+    },
+    {
+      "code": "F 502",
+      "name": "Eletromagnetismo I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Eduardo Granado Monteiro Da Silva",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "CB08"
+        },
+        {
+          "weekday": 4,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "CB08"
+        }
+      ]
+    },
+    {
+      "code": "F 530",
+      "name": "Instrumentação I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Arnaldo Naves De Brito",
+      "meetings": []
+    },
+    {
+      "code": "F 550",
+      "name": "Radiação: Interação e Detecção",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Jun Takahashi",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "IF12"
+        },
+        {
+          "weekday": 4,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "IF12"
+        }
+      ]
+    },
+    {
+      "code": "F 589",
+      "name": "Estrutura da Matéria",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Arlene Cristina Aguilar",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "IF15"
+        },
+        {
+          "weekday": 4,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "IF15"
+        }
+      ]
+    },
+    {
+      "code": "F 590",
+      "name": "Iniciação Científica I",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Arnaldo Naves De Brito",
+      "meetings": []
+    },
+    {
+      "code": "F 602",
+      "name": "Eletromagnetismo II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Lazaro Aurelio Padilha Junior",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "CB18"
+        },
+        {
+          "weekday": 4,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "CB18"
+        }
+      ]
+    },
+    {
+      "code": "F 604",
+      "name": "Física Estatística",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Donato Giorgio Torrieri",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "CB12"
+        },
+        {
+          "weekday": 5,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "CB12"
+        }
+      ]
+    },
+    {
+      "code": "F 609",
+      "name": "Tópicos de Ensino de Física I",
+      "credits": 6,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Thiago Vasconcelos Ribeiro",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "IF11"
+        }
+      ]
+    },
+    {
+      "code": "F 620",
+      "name": "Métodos Matemáticos da Física II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Marcus Vinicius Segantini Bonanca",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "CB09"
+        },
+        {
+          "weekday": 5,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "CB11"
+        }
+      ]
+    },
+    {
+      "code": "F 625",
+      "name": "Métodos de Computação Científica I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Leandro Russovski Tessler",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "IF11"
+        },
+        {
+          "weekday": 4,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "IF11"
+        }
+      ]
+    },
+    {
+      "code": "F 630",
+      "name": "Instrumentação II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Arnaldo Naves De Brito",
+      "meetings": [
+        {
+          "weekday": 7,
+          "start": "08:00",
+          "end": "12:00",
+          "location": "IF15"
+        }
+      ]
+    },
+    {
+      "code": "F 640",
+      "name": "Métodos da Física Experimental II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Pascoal Jose Giglio Pagliuso",
+      "meetings": [
+        {
+          "weekday": 5,
+          "start": "14:00",
+          "end": "18:00",
+          "location": "LF43"
+        }
+      ]
+    },
+    {
+      "code": "F 640",
+      "name": "Métodos da Física Experimental II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "B",
+      "professor": "Pascoal Jose Giglio Pagliuso",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "14:00",
+          "end": "18:00",
+          "location": "LF43"
+        }
+      ]
+    },
+    {
+      "code": "F 689",
+      "name": "Mecânica Quântica I",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Maurice De Koning",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "PB18"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "PB18"
+        }
+      ]
+    },
+    {
+      "code": "F 690",
+      "name": "Iniciação Científica II",
+      "credits": 2,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Arnaldo Naves De Brito",
+      "meetings": []
+    },
+    {
+      "code": "F 709",
+      "name": "Tópicos de Ensino de Física II",
+      "credits": 6,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Thiago Vasconcelos Ribeiro",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "19:00",
+          "end": "21:00",
+          "location": "IF11"
+        }
+      ]
+    },
+    {
+      "code": "F 740",
+      "name": "Métodos da Física Experimental III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Ricardo Rodrigues Urbano",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "19:00",
+          "end": "23:00",
+          "location": "LF47"
+        }
+      ]
+    },
+    {
+      "code": "F 740",
+      "name": "Métodos da Física Experimental III",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "B",
+      "professor": "Richard Landers",
+      "meetings": [
+        {
+          "weekday": 6,
+          "start": "08:00",
+          "end": "12:00",
+          "location": "LF47"
+        }
+      ]
+    },
+    {
+      "code": "F 789",
+      "name": "Mecânica Quântica II",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Marco Aurélio Pinheiro Lima",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "IF12"
+        },
+        {
+          "weekday": 5,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "IF12"
+        }
+      ]
+    },
+    {
+      "code": "F 838",
+      "name": "Métodos de Física Experimental VII",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Christoph Friedrich Deneke",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "14:00",
+          "end": "18:00",
+          "location": "LF47"
+        }
+      ]
+    },
+    {
+      "code": "F 839",
+      "name": "Métodos da Física Experimental VI",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Cristiano Monteiro De Barros Cordeiro",
+      "meetings": [
+        {
+          "weekday": 5,
+          "start": "19:00",
+          "end": "23:00",
+          "location": "LF42"
+        }
+      ]
+    },
+    {
+      "code": "F 849",
+      "name": "Instrumentação Científica",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Varlei Rodrigues",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF11"
+        },
+        {
+          "weekday": 4,
+          "start": "16:00",
+          "end": "18:00",
+          "location": "LF11"
+        }
+      ]
+    },
+    {
+      "code": "F 854",
+      "name": "Física da Radioterapia",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Mario Antonio Bernal Rodriguez",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "IF11"
+        },
+        {
+          "weekday": 5,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "IF11"
+        }
+      ]
+    },
+    {
+      "code": "F 857",
+      "name": "Imagens Médicas com Radiação Ionizante",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Alessandra Tomal",
+      "meetings": [
+        {
+          "weekday": 3,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "IF11"
+        },
+        {
+          "weekday": 5,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "IF11"
+        }
+      ]
+    },
+    {
+      "code": "F 885",
+      "name": "Partículas Elementares e Campos",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Pedro Cunha De Holanda",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "PB07"
+        },
+        {
+          "weekday": 4,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "PB07"
+        }
+      ]
+    },
+    {
+      "code": "F 887",
+      "name": "Física Nuclear",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Ettore Segreto",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "CB11"
+        },
+        {
+          "weekday": 4,
+          "start": "08:00",
+          "end": "10:00",
+          "location": "CB13"
+        }
+      ]
+    },
+    {
+      "code": "F 888",
+      "name": "Física do Estado Sólido",
+      "credits": 4,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Alexandre Fontes Da Fonseca",
+      "meetings": [
+        {
+          "weekday": 2,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "IF12"
+        },
+        {
+          "weekday": 4,
+          "start": "10:00",
+          "end": "12:00",
+          "location": "IF12"
+        }
+      ]
+    },
+    {
+      "code": "F 896",
+      "name": "Monografia",
+      "credits": 8,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Arnaldo Naves De Brito",
+      "meetings": []
+    },
+    {
+      "code": "F 897",
+      "name": "Monografia em Ensino de Física I",
+      "credits": 8,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Guilherme Stecca Marcom",
+      "meetings": []
+    },
+    {
+      "code": "F 902",
+      "name": "Estágio Supervisionado II",
+      "credits": 10,
+      "unit": "IFGW",
+      "turma": "B",
+      "professor": "Guilherme Stecca Marcom",
+      "meetings": [
+        {
+          "weekday": 6,
+          "start": "21:00",
+          "end": "23:00",
+          "location": "IF11"
+        }
+      ]
+    },
+    {
+      "code": "F 948",
+      "name": "Estágio Supervisionado em Atividades de Física Médica",
+      "credits": 24,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Gabriela Castellano",
+      "meetings": []
+    },
+    {
+      "code": "F 949",
+      "name": "Estágio em Engenharia Física",
+      "credits": 20,
+      "unit": "IFGW",
+      "turma": "A",
+      "professor": "Fanny Beron",
+      "meetings": [
+        {
+          "weekday": 7,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "IF11"
+        }
+      ]
+    },
+    {
       "code": "FA001",
       "name": "Saneamento Rural",
       "credits": 2,

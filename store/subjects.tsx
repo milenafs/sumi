@@ -32,8 +32,11 @@ type SubjectsContextValue = {
   addAbsence: (subjectId: string, date?: string) => void;
   removeAbsence: (absenceId: string) => void;
   removeAbsenceOn: (subjectId: string, date: string) => void;
+  setAbsenceNote: (absenceId: string, note: string) => void;
   updateProfile: (patch: Partial<Profile>) => void;
   updateSettings: (patch: Partial<Settings>) => void;
+  /** Swaps in an imported backup, replacing everything. */
+  replaceAll: (data: AppData) => void;
 };
 
 const SubjectsContext = createContext<SubjectsContextValue | null>(null);
@@ -155,12 +158,26 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const setAbsenceNote = useCallback((absenceId: string, note: string) => {
+    const trimmed = note.trim();
+    setData((current) => ({
+      ...current,
+      absences: current.absences.map((absence) =>
+        absence.id === absenceId ? { ...absence, note: trimmed || undefined } : absence,
+      ),
+    }));
+  }, []);
+
   const updateProfile = useCallback((patch: Partial<Profile>) => {
     setData((current) => ({ ...current, profile: { ...current.profile, ...patch } }));
   }, []);
 
   const updateSettings = useCallback((patch: Partial<Settings>) => {
     setData((current) => ({ ...current, settings: { ...current.settings, ...patch } }));
+  }, []);
+
+  const replaceAll = useCallback((next: AppData) => {
+    setData(next);
   }, []);
 
   const value = useMemo<SubjectsContextValue>(
@@ -181,8 +198,10 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
       addAbsence,
       removeAbsence,
       removeAbsenceOn,
+      setAbsenceNote,
       updateProfile,
       updateSettings,
+      replaceAll,
     }),
     [
       ready,
@@ -198,8 +217,10 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
       addAbsence,
       removeAbsence,
       removeAbsenceOn,
+      setAbsenceNote,
       updateProfile,
       updateSettings,
+      replaceAll,
     ],
   );
 

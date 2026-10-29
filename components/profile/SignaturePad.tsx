@@ -1,12 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import {
-  LayoutChangeEvent,
-  Modal,
-  PanResponder,
-  Pressable,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { Modal, PanResponder, Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Path, Rect } from 'react-native-svg';
 
 import { AppText } from '@/components/ui/AppText';
@@ -32,7 +25,6 @@ const STROKE_WIDTH = 3;
 export function SignaturePad({ visible, onCancel, onSave }: SignaturePadProps) {
   const [strokes, setStrokes] = useState<string[]>([]);
   const [current, setCurrent] = useState('');
-  const [size, setSize] = useState({ width: 0, height: 0 });
   const [saving, setSaving] = useState(false);
   // The responder callbacks are created once, so the live stroke is a ref.
   const drawing = useRef('');
@@ -79,17 +71,12 @@ export function SignaturePad({ visible, onCancel, onSave }: SignaturePadProps) {
     if (strokes.length === 0 || saving) return;
     setSaving(true);
     try {
-      const dataUri = await svgToPng(canvas.current, size.width, size.height);
+      const dataUri = await svgToPng(canvas.current);
       reset();
       onSave(dataUri);
     } finally {
       setSaving(false);
     }
-  };
-
-  const onLayout = (event: LayoutChangeEvent) => {
-    const { width, height } = event.nativeEvent.layout;
-    setSize({ width, height });
   };
 
   const paths = current ? [...strokes, current] : strokes;
@@ -103,7 +90,7 @@ export function SignaturePad({ visible, onCancel, onSave }: SignaturePadProps) {
           </AppText>
           <AppText style={styles.hint}>Assine no espaço abaixo com o dedo.</AppText>
 
-          <View style={styles.canvas} onLayout={onLayout} {...panResponder.panHandlers}>
+          <View style={styles.canvas} {...panResponder.panHandlers}>
             <Svg ref={canvas} width="100%" height="100%">
               {/* Exported PNGs are transparent without this, which reads as
                   black ink on black in some chat apps. */}

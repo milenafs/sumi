@@ -1,6 +1,7 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FaultHistory } from '@/components/subject/FaultHistory';
 import { FaultMeter } from '@/components/subject/FaultMeter';
@@ -19,8 +20,17 @@ import { useSubjects } from '@/store/subjects';
 export default function SubjectScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { getSubject, faultsOf, absencesOf, addAbsence, removeAbsence, removeSubject } =
-    useSubjects();
+  const insets = useSafeAreaInsets();
+  const {
+    settings,
+    getSubject,
+    faultsOf,
+    absencesOf,
+    addAbsence,
+    removeAbsence,
+    setAbsenceNote,
+    removeSubject,
+  } = useSubjects();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   const subject = getSubject(id);
@@ -44,7 +54,12 @@ export default function SubjectScreen() {
     <View style={styles.screen}>
       <ScreenHeader title="Visualizar Matéria" />
 
-      <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        bounces
+        alwaysBounceVertical
+        overScrollMode="always"
+        contentContainerStyle={[styles.body, { paddingBottom: 32 + insets.bottom }]}
+        showsVerticalScrollIndicator={false}>
         <InfoCard style={styles.titleCard}>
           <View style={[styles.statusDot, { backgroundColor: StatusPalette[status] }]} />
           <View style={styles.titleText}>
@@ -92,11 +107,13 @@ export default function SubjectScreen() {
             faults={faults}
             allowed={subject.allowedFaults}
             meetings={subject.meetings}
+            minAttendancePercent={100 - settings.maxFaultPercent}
           />
           <FaultHistory
             absences={absences}
             onAdd={(date) => addAbsence(subject.id, date)}
             onRemove={removeAbsence}
+            onNote={setAbsenceNote}
           />
         </InfoCard>
 
@@ -131,7 +148,6 @@ const styles = StyleSheet.create({
   },
   body: {
     paddingTop: 24,
-    paddingBottom: 32,
     paddingHorizontal: Spacing.lg,
     gap: Spacing.md,
   },

@@ -32,6 +32,8 @@ export type Absence = {
   subjectId: string;
   /** "YYYY-MM-DD" in local time. */
   date: string;
+  /** Why the class was missed — written by hand, optional. */
+  note?: string;
   createdAt: string;
 };
 
@@ -50,6 +52,10 @@ export type Settings = {
   remindBefore: boolean;
   /** 15 minutes in, asks whether the class was missed. */
   askAfter: boolean;
+  /** How much of a subject may be missed, in percent. 25 at Unicamp. */
+  maxFaultPercent: number;
+  /** The Home tip about swiping a card has been seen — stop showing it. */
+  swipeHintSeen: boolean;
 };
 
 export type AppData = {

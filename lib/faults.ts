@@ -2,13 +2,21 @@ import type { Absence, Meeting, Subject } from './types';
 
 export type FaultStatus = 'green' | 'yellow' | 'red' | 'black';
 
-/** Unicamp requires 75% attendance over a ~15 week semester. */
+/** A semester is about 15 weeks of classes. */
 export const SEMESTER_WEEKS = 15;
-export const ATTENDANCE_FLOOR = 0.75;
 
-/** 25% of the semester's meetings. A subject meeting twice a week -> 7.5. */
-export function defaultAllowedFaults(meetings: Meeting[]): number {
-  return meetings.length * SEMESTER_WEEKS * (1 - ATTENDANCE_FLOOR);
+/** Unicamp allows missing a quarter of a subject; other places differ. */
+export const DEFAULT_MAX_FAULT_PERCENT = 25;
+
+/**
+ * That share of the semester's meetings. A subject meeting twice a week is
+ * 30 classes, so at 25% it allows 7.5 faults.
+ */
+export function defaultAllowedFaults(
+  meetings: Meeting[],
+  maxFaultPercent: number = DEFAULT_MAX_FAULT_PERCENT,
+): number {
+  return meetings.length * SEMESTER_WEEKS * (maxFaultPercent / 100);
 }
 
 export function totalMeetings(meetings: Meeting[]): number {

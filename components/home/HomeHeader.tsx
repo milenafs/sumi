@@ -6,7 +6,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Palette, Radius } from '@/constants/theme';
 import { formatLongDate } from '@/lib/date';
 
-const ghost = require('@/assets/icons/sad-ghost.png');
+const ghost = require('@/assets/icons/ghost.svg');
 
 export type HomeHeaderProps = {
   name: string;
@@ -16,7 +16,9 @@ export type HomeHeaderProps = {
 
 export function HomeHeader({ name, totalFaults, date }: HomeHeaderProps) {
   const insets = useSafeAreaInsets();
-  const greeting = name ? `Olá, ${name}!` : 'Olá!';
+  // Just the first name — "Olá, Milena!" reads better than the full one.
+  const firstName = name.trim().split(' ')[0];
+  const greeting = firstName ? `Olá, ${firstName}!` : 'Olá!';
 
   return (
     <View style={[styles.header, { paddingTop: insets.top + 20 }]}>

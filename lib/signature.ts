@@ -13,21 +13,24 @@ type SvgRef = { toDataURL: (callback: (base64: string) => void, options?: object
 /**
  * Rasterises the drawing to a PNG. react-native-svg implements `toDataURL` on
  * iOS, Android and web, so the stored format is the same everywhere.
+ *
+ * No size is passed on purpose. The option is not a scale: Android allocates a
+ * bitmap of exactly that many *pixels* and draws the canvas into it at its own
+ * density, and iOS renders into a rect of that size — so asking for the pad's
+ * size in dp returns the top-left corner of the drawing, blown up. Left alone,
+ * each platform uses the view's real size and the whole signature comes back.
  */
-export function svgToPng(ref: SvgRef, width: number, height: number): Promise<string> {
+export function svgToPng(ref: SvgRef): Promise<string> {
   return new Promise((resolve, reject) => {
     if (!ref) {
       reject(new Error('signature canvas is not mounted'));
       return;
     }
     const timeout = setTimeout(() => reject(new Error('signature export timed out')), 5000);
-    ref.toDataURL(
-      (base64) => {
-        clearTimeout(timeout);
-        resolve(`${SIGNATURE_PREFIX}${base64}`);
-      },
-      { width: Math.round(width), height: Math.round(height) },
-    );
+    ref.toDataURL((base64) => {
+      clearTimeout(timeout);
+      resolve(`${SIGNATURE_PREFIX}${base64}`);
+    });
   });
 }
 

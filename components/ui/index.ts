@@ -6,6 +6,7 @@ export * from './DatePickerDialog';
 export * from './Field';
 export * from './IconButton';
 export * from './ScreenHeader';
+export * from './PromptDialog';
 export * from './SectionLabel';
 export * from './StatTile';
 export * from './TextButton';
