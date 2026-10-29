@@ -1,5 +1,7 @@
 import { Image } from 'expo-image';
+import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { AppText } from '@/components/ui/AppText';
 import { Chip } from '@/components/ui/Chip';
@@ -7,7 +9,7 @@ import { CardShadow, Palette, Radius, StatusPalette } from '@/constants/theme';
 import { faultProgress, formatFaults, statusFor } from '@/lib/faults';
 import type { Meeting, Subject } from '@/lib/types';
 
-const ghost = require('@/assets/icons/sad-ghost.png');
+const ghost = require('@/assets/icons/ghost.svg');
 const locationPin = require('@/assets/icons/location-pin.svg');
 const locationPinLight = require('@/assets/icons/location-pin-light.svg');
 const clock = require('@/assets/icons/clock.svg');
@@ -26,6 +28,15 @@ export function ClassCard({ subject, faults, meeting, missed = false, onPress }:
   const status = statusFor(faults, subject.allowedFaults);
   const accent = missed ? Palette.muted : StatusPalette[status];
   const progress = faultProgress(faults, subject.allowedFaults);
+
+  // The bar slides to its new length instead of jumping when a fault lands.
+  const width = useSharedValue(progress);
+  useEffect(() => {
+    width.value = withTiming(progress, { duration: 320 });
+  }, [progress, width]);
+  const fill = useAnimatedStyle(() => ({
+    width: `${Math.max(2, Math.round(width.value * 100))}%`,
+  }));
 
   return (
     <Pressable
@@ -78,12 +89,7 @@ export function ClassCard({ subject, faults, meeting, missed = false, onPress }:
       </View>
 
       <View style={styles.track}>
-        <View
-          style={[
-            styles.fill,
-            { width: `${Math.max(2, Math.round(progress * 100))}%`, backgroundColor: accent },
-          ]}
-        />
+        <Animated.View style={[styles.fill, fill, { backgroundColor: accent }]} />
       </View>
     </Pressable>
   );
@@ -99,7 +105,8 @@ const styles = StyleSheet.create({
     ...CardShadow,
   },
   pressed: {
-    opacity: 0.85,
+    opacity: 0.9,
+    transform: [{ scale: 0.99 }],
   },
   stripe: {
     position: 'absolute',
