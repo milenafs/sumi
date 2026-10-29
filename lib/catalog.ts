@@ -77,11 +77,53 @@ function toCatalogSubject(raw: RawSubject, index: number): CatalogSubject {
   };
 }
 
-export const CATALOG_SEMESTER: string = catalogFile.semester;
+export type CatalogFile = {
+  semester: string;
+  subjects: RawSubject[];
+};
 
-export const CATALOG_SUBJECTS: CatalogSubject[] = (
-  catalogFile.subjects as RawSubject[]
-).map(toCatalogSubject);
+/**
+ * The catalogue the app ships with is the fallback; a newer one downloaded in
+ * Configurações replaces it at runtime. Kept in a module variable so searching
+ * never has to wait on storage.
+ */
+let semester: string = catalogFile.semester;
+let subjects: CatalogSubject[] = (catalogFile.subjects as RawSubject[]).map(toCatalogSubject);
+
+type Listener = () => void;
+const listeners = new Set<Listener>();
+
+/** Tells the screens to read the catalogue again. */
+export function notifyCatalog(): void {
+  listeners.forEach((listener) => listener());
+}
+
+/** Lets a screen redraw when a download swaps the catalogue under it. */
+export function subscribeCatalog(listener: Listener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+export function catalogSemester(): string {
+  return semester;
+}
+
+export function catalogSize(): number {
+  return subjects.length;
+}
+
+/** Swaps in a downloaded catalogue. Returns how many offerings it holds. */
+export function applyCatalog(file: CatalogFile): number {
+  if (!file?.semester || !Array.isArray(file.subjects) || file.subjects.length === 0) {
+    throw new Error('catálogo inválido');
+  }
+  semester = file.semester;
+  subjects = file.subjects.map(toCatalogSubject);
+  listeners.forEach((listener) => listener());
+  return subjects.length;
+}
 
 const normalize = (value: string) =>
   value
@@ -92,7 +134,7 @@ const normalize = (value: string) =>
 
 export function findInCatalog(code: string): CatalogSubject | undefined {
   const needle = normalize(code);
-  return CATALOG_SUBJECTS.find((subject) => normalize(subject.code) === needle);
+  return subjects.find((subject) => normalize(subject.code) === needle);
 }
 
 /**
@@ -107,7 +149,7 @@ export function searchCatalog(query: string, limit = 8): CatalogSubject[] {
   const exact: CatalogSubject[] = [];
   const partial: CatalogSubject[] = [];
 
-  for (const subject of CATALOG_SUBJECTS) {
+  for (const subject of subjects) {
     const code = normalize(subject.code);
     if (code === needle) {
       exact.push(subject);

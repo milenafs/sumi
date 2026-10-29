@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { Field } from '@/components/ui/Field';
 import { CardShadow, Palette } from '@/constants/theme';
-import { CATALOG_SEMESTER, searchCatalog, type CatalogSubject } from '@/lib/catalog';
+import { catalogSemester, searchCatalog, type CatalogSubject } from '@/lib/catalog';
 
 export type CodeFieldProps = {
   value: string;
@@ -19,12 +19,15 @@ export function CodeField({ value, onChangeText, onSelect }: CodeFieldProps) {
   const [picked, setPicked] = useState(() => value.trim().length > 0);
 
   const suggestions = useMemo(() => (picked ? [] : searchCatalog(value)), [value, picked]);
+  // Typed something, found nothing: say so, instead of leaving an empty box
+  // and the impression that the subject cannot be added.
+  const empty = !picked && value.trim().length >= 3 && suggestions.length === 0;
 
   return (
     <View style={styles.wrapper}>
       <Field
         label="Código"
-        hint={`Ex: MC000 — matérias do semestre ${CATALOG_SEMESTER}`}
+        hint={`Ex: MC000 — matérias do semestre ${catalogSemester()}`}
         value={value}
         onChangeText={(text) => {
           setPicked(false);
@@ -34,6 +37,20 @@ export function CodeField({ value, onChangeText, onSelect }: CodeFieldProps) {
         autoCorrect={false}
         placeholder="MC358"
       />
+
+      {empty ? (
+        <View style={styles.list}>
+          <View style={styles.item}>
+            <AppText weight="semibold" style={styles.code}>
+              Não está no catálogo
+            </AppText>
+            <AppText style={styles.name}>
+              Pode ser uma matéria de outro semestre ou que ficou de fora da lista. Preencha o
+              nome, os créditos e os horários à mão — funciona igual.
+            </AppText>
+          </View>
+        </View>
+      ) : null}
 
       {suggestions.length > 0 ? (
         <View style={styles.list}>
@@ -117,6 +134,7 @@ const styles = StyleSheet.create({
   },
   name: {
     fontSize: 11,
+    lineHeight: 15,
     color: Palette.textMuted,
   },
 });
