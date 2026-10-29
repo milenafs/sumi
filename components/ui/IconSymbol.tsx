@@ -29,6 +29,13 @@ const MAPPING = {
   eye: 'visibility',
   'square.and.arrow.up': 'share',
   signature: 'draw',
+  'note.text': 'edit-note',
+  'exclamationmark.bubble': 'bug-report',
+  gearshape: 'settings',
+  'hand.draw': 'swipe',
+  'arrow.down.circle': 'file-download',
+  'tray.and.arrow.up': 'upload',
+  'tray.and.arrow.down': 'download',
 } as IconMapping;
 
 /**

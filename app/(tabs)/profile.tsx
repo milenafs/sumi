@@ -1,55 +1,31 @@
 import { useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { useMemo } from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
 
 import { SignatureField } from '@/components/profile/SignatureField';
 import { WeekSchedule } from '@/components/profile/WeekSchedule';
 import { InfoCard, InfoRow } from '@/components/subject/InfoCard';
 import { AppText } from '@/components/ui/AppText';
-import { Field } from '@/components/ui/Field';
 import { IconButton } from '@/components/ui/IconButton';
+import { IconSymbol } from '@/components/ui/IconSymbol';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { StatTile } from '@/components/ui/StatTile';
-import { ToggleRow } from '@/components/ui/ToggleRow';
 import { TextButton } from '@/components/ui/TextButton';
-import { Palette, Spacing, StatusPalette } from '@/constants/theme';
+import { CardShadow, Palette, Spacing, StatusPalette } from '@/constants/theme';
 import { statusFor } from '@/lib/faults';
-import { notificationsSupported, requestNotificationPermission } from '@/lib/notifications';
 import { useSubjects } from '@/store/subjects';
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const { profile, subjects, absences, settings, faultsOf, updateProfile, updateSettings } =
-    useSubjects();
-  const [editing, setEditing] = useState(false);
-  const [notice, setNotice] = useState<string | null>(null);
-
-  const enableReminders = async (value: boolean) => {
-    if (!value) {
-      updateSettings({ remindBefore: false });
-      return;
-    }
-    if (!(await requestNotificationPermission())) {
-      setNotice('Ative as notificações do Sumi nas configurações do celular.');
-      return;
-    }
-    setNotice(null);
-    updateSettings({ remindBefore: true });
-  };
-
-  const enableCheckIn = async (value: boolean) => {
-    if (!value) {
-      updateSettings({ askAfter: false });
-      return;
-    }
-    if (!(await requestNotificationPermission())) {
-      setNotice('Ative as notificações do Sumi nas configurações do celular.');
-      return;
-    }
-    setNotice(null);
-    updateSettings({ askAfter: true });
-  };
+  const { profile, subjects, absences, faultsOf, updateProfile } = useSubjects();
 
   const active = useMemo(() => subjects.filter((subject) => !subject.archived), [subjects]);
   const atRisk = active.filter((subject) => {
@@ -64,16 +40,19 @@ export default function ProfileScreen() {
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+        <ScrollView
+        bounces
+        alwaysBounceVertical
+        overScrollMode="always" contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
           <InfoCard style={styles.titleCard}>
             <AppText weight="medium" numberOfLines={1} style={styles.name}>
               {profile.name || 'Seu nome'}
             </AppText>
             <AppText style={styles.ra}>{profile.ra ? `RA ${profile.ra}` : 'Sem RA'}</AppText>
             <IconButton
-              icon={editing ? 'checkmark' : 'pencil'}
-              label={editing ? 'Concluir edição' : 'Editar perfil'}
-              onPress={() => setEditing((current) => !current)}
+              icon="pencil"
+              label="Editar perfil"
+              onPress={() => router.push('/profile/edit')}
               style={styles.editProfile}
             />
           </InfoCard>
@@ -90,41 +69,10 @@ export default function ProfileScreen() {
 
           <SectionLabel>INFORMAÇÕES</SectionLabel>
 
-          {editing ? (
-            <View style={styles.fields}>
-              <Field
-                label="RA"
-                value={profile.ra}
-                onChangeText={(ra) => updateProfile({ ra })}
-                keyboardType="numeric"
-                placeholder="000000"
-              />
-              <Field
-                label="Nome"
-                value={profile.name}
-                onChangeText={(name) => updateProfile({ name })}
-                placeholder="Seu nome"
-              />
-              <Field
-                label="Curso"
-                value={profile.course}
-                onChangeText={(course) => updateProfile({ course })}
-                placeholder="Ciência da Computação"
-              />
-              <Field
-                label="Ano de ingresso"
-                value={profile.entryYear}
-                onChangeText={(entryYear) => updateProfile({ entryYear })}
-                keyboardType="numeric"
-                placeholder="2026"
-              />
-            </View>
-          ) : (
-            <InfoCard>
-              <InfoRow label="Curso" value={profile.course || '—'} />
-              <InfoRow label="Ano de ingresso" value={profile.entryYear || '—'} />
-            </InfoCard>
-          )}
+          <InfoCard>
+            <InfoRow label="Curso" value={profile.course || '—'} />
+            <InfoRow label="Ano de ingresso" value={profile.entryYear || '—'} />
+          </InfoCard>
 
           <InfoCard>
             <SignatureField
@@ -133,27 +81,16 @@ export default function ProfileScreen() {
             />
           </InfoCard>
 
-          <SectionLabel>NOTIFICAÇÕES</SectionLabel>
-          <InfoCard>
-            <ToggleRow
-              label="Lembrete antes da aula"
-              description="Avisa 10 minutos antes de cada aula, com o horário e a sala."
-              value={settings.remindBefore}
-              disabled={!notificationsSupported}
-              onValueChange={enableReminders}
-            />
-            <ToggleRow
-              label="Perguntar se faltei"
-              description={
-                '15 minutos depois do início da aula, o Sumi pergunta se você faltou. ' +
-                'Responda pela própria notificação e a falta é registrada na hora.'
-              }
-              value={settings.askAfter}
-              disabled={!notificationsSupported}
-              onValueChange={enableCheckIn}
-            />
-            {notice ? <AppText style={styles.notice}>{notice}</AppText> : null}
-          </InfoCard>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push('/settings')}
+            style={({ pressed }) => [styles.settings, pressed && styles.settingsPressed]}>
+            <IconSymbol name="gearshape" size={18} color={Palette.brand} />
+            <AppText weight="medium" style={styles.settingsLabel}>
+              Configurações
+            </AppText>
+            <IconSymbol name="chevron.right" size={18} color={Palette.muted} />
+          </Pressable>
 
           <SectionLabel>MATÉRIAS</SectionLabel>
           {active.length === 0 ? (
@@ -219,17 +156,26 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: Spacing.sm,
   },
-  fields: {
-    gap: Spacing.md,
-  },
   empty: {
     fontSize: 12,
     color: Palette.textMuted,
   },
-  notice: {
-    fontSize: 11,
-    lineHeight: 15,
-    paddingTop: 4,
-    color: Palette.accent,
+  settings: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    borderRadius: 12,
+    backgroundColor: Palette.surface,
+    ...CardShadow,
+  },
+  settingsPressed: {
+    opacity: 0.7,
+  },
+  settingsLabel: {
+    flex: 1,
+    fontSize: 13,
+    color: Palette.text,
   },
 });
