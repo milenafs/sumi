@@ -1,5 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SubjectForm } from '@/components/subject/SubjectForm';
 import { AppText } from '@/components/ui/AppText';
@@ -10,6 +11,7 @@ import { useSubjects } from '@/store/subjects';
 export default function EditSubjectScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { getSubject, updateSubject } = useSubjects();
   const subject = getSubject(id);
 
@@ -24,7 +26,12 @@ export default function EditSubjectScreen() {
         <KeyboardAvoidingView
           style={styles.flex}
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+          <ScrollView
+        bounces
+        alwaysBounceVertical
+        overScrollMode="always"
+            contentContainerStyle={[styles.body, { paddingBottom: 48 + insets.bottom }]}
+            keyboardShouldPersistTaps="handled">
             <SubjectForm
               initial={subject}
               submitLabel="Salvar"
@@ -51,7 +58,6 @@ const styles = StyleSheet.create({
   },
   body: {
     paddingTop: 24,
-    paddingBottom: 48,
     paddingHorizontal: Spacing.lg,
   },
   missing: {

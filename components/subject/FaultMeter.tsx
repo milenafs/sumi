@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Radius, StatusPalette } from '@/constants/theme';
@@ -15,6 +17,8 @@ export type FaultMeterProps = {
   faults: number;
   allowed: number;
   meetings: Meeting[];
+  /** The attendance the course requires, for the legend. */
+  minAttendancePercent: number;
 };
 
 /** Where the bar changes colour — the thresholds from lib/faults. */
@@ -24,12 +28,23 @@ const MARKERS = [0.5, 0.75];
  * The subject's faults at a glance: how many are used, how many are left, and
  * how close the bar is to the yellow / red / limit thresholds.
  */
-export function FaultMeter({ faults, allowed, meetings }: FaultMeterProps) {
+export function FaultMeter({
+  faults,
+  allowed,
+  meetings,
+  minAttendancePercent,
+}: FaultMeterProps) {
   const status = statusFor(faults, allowed);
   const color = StatusPalette[status];
   const left = remainingFaults(faults, allowed);
   const progress = faultProgress(faults, allowed);
   const frequency = Math.round(attendanceRate(faults, meetings) * 100);
+
+  const width = useSharedValue(progress);
+  useEffect(() => {
+    width.value = withTiming(progress, { duration: 380 });
+  }, [progress, width]);
+  const fill = useAnimatedStyle(() => ({ width: `${Math.round(width.value * 100)}%` }));
 
   const message =
     status === 'black'
@@ -52,9 +67,7 @@ export function FaultMeter({ faults, allowed, meetings }: FaultMeterProps) {
       </AppText>
 
       <View style={styles.track}>
-        <View
-          style={[styles.fill, { width: `${Math.round(progress * 100)}%`, backgroundColor: color }]}
-        />
+        <Animated.View style={[styles.fill, fill, { backgroundColor: color }]} />
         {MARKERS.map((marker) => (
           <View key={marker} style={[styles.marker, { left: `${marker * 100}%` }]} />
         ))}
@@ -63,7 +76,9 @@ export function FaultMeter({ faults, allowed, meetings }: FaultMeterProps) {
       <View style={styles.legend}>
         <AppText style={styles.legendText}>{`Frequência ${frequency}%`}</AppText>
         <AppText style={styles.legendText}>
-          {status === 'black' ? 'Limite ultrapassado' : 'Mínimo 75%'}
+          {status === 'black'
+            ? 'Limite ultrapassado'
+            : `Mínimo ${formatFaults(minAttendancePercent)}%`}
         </AppText>
       </View>
     </View>

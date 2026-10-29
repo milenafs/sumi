@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SubjectForm } from '@/components/subject/SubjectForm';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
@@ -8,6 +9,7 @@ import { useSubjects } from '@/store/subjects';
 
 export default function NewSubjectScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { addSubject } = useSubjects();
 
   return (
@@ -16,7 +18,12 @@ export default function NewSubjectScreen() {
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+        <ScrollView
+        bounces
+        alwaysBounceVertical
+        overScrollMode="always"
+          contentContainerStyle={[styles.body, { paddingBottom: 48 + insets.bottom }]}
+          keyboardShouldPersistTaps="handled">
           <SubjectForm
             submitLabel="Criar"
             onSubmit={(draft) => {
@@ -42,7 +49,6 @@ const styles = StyleSheet.create({
   },
   body: {
     paddingTop: 24,
-    paddingBottom: 48,
     paddingHorizontal: Spacing.lg,
   },
 });
