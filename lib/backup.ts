@@ -1,19 +1,21 @@
 import * as DocumentPicker from 'expo-document-picker';
-import * as FileSystem from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
+import { Platform } from 'react-native';
 
 import { backupFileName, buildBackup, parseBackup } from '@/lib/backupFormat';
 import type { AppData } from '@/lib/types';
 
 /** Writes the whole app state to a file and opens the share sheet. */
 export async function exportBackup(data: AppData): Promise<'shared' | 'unavailable'> {
-  if (!FileSystem.cacheDirectory) return 'unavailable';
+  if (Platform.OS === 'web') return 'unavailable';
 
-  const uri = `${FileSystem.cacheDirectory}${backupFileName()}`;
-  await FileSystem.writeAsStringAsync(uri, buildBackup(data));
+  const file = new File(Paths.cache, backupFileName());
+  file.create({ overwrite: true });
+  await file.write(buildBackup(data));
 
   if (!(await Sharing.isAvailableAsync())) return 'unavailable';
-  await Sharing.shareAsync(uri, {
+  await Sharing.shareAsync(file.uri, {
     mimeType: 'application/json',
     dialogTitle: 'Backup do Sumi',
     UTI: 'public.json',
@@ -31,6 +33,6 @@ export async function pickBackup(): Promise<ImportResult> {
   });
   if (picked.canceled || !picked.assets?.[0]) return { status: 'cancelled' };
 
-  const raw = await FileSystem.readAsStringAsync(picked.assets[0].uri);
+  const raw = await new File(picked.assets[0].uri).text();
   return { status: 'imported', data: parseBackup(raw) };
 }
