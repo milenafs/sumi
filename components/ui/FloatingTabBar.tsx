@@ -1,16 +1,23 @@
-import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import * as Haptics from 'expo-haptics';
-import { useEffect, useState } from 'react';
+import type { Tabs } from 'expo-router';
+import { useEffect, useState, type ComponentProps } from 'react';
 import { Pressable, StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, withAlpha } from '@/constants/theme';
+
+/**
+ * Expo Router no longer sits on React Navigation, and does not re-export the
+ * prop types of a custom tab bar — so they are read off `Tabs` itself.
+ */
+export type FloatingTabBarProps = Parameters<
+  NonNullable<ComponentProps<typeof Tabs>['tabBar']>
+>[0];
 
 const BAR_PADDING = 6;
 const SPRING = { damping: 17, stiffness: 190, mass: 0.9 };
@@ -21,8 +28,13 @@ const SPRING = { damping: 17, stiffness: 190, mass: 0.9 };
  * active icon lifts a little, and the capsule clears the system's gesture
  * area on its own.
  */
-export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
-  const insets = useSafeAreaInsets();
+export function FloatingTabBar({
+  state,
+  descriptors,
+  emitter,
+  navigateToTab,
+  insets,
+}: FloatingTabBarProps) {
   const [innerWidth, setInnerWidth] = useState(0);
   const count = state.routes.length;
   const itemWidth = innerWidth > 0 ? innerWidth / count : 0;
@@ -54,14 +66,14 @@ export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarP
             const color = focused ? Palette.brandDeep : Palette.textMuted;
 
             const onPress = () => {
-              const event = navigation.emit({
+              const event = emitter.emit({
                 type: 'tabPress',
                 target: route.key,
                 canPreventDefault: true,
               });
               if (!focused && !event.defaultPrevented) {
                 void Haptics.selectionAsync();
-                navigation.navigate(route.name, route.params);
+                navigateToTab(route.key);
               }
             };
 
@@ -72,7 +84,7 @@ export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarP
                 accessibilityState={{ selected: focused }}
                 accessibilityLabel={options.tabBarAccessibilityLabel ?? label}
                 onPress={onPress}
-                onLongPress={() => navigation.emit({ type: 'tabLongPress', target: route.key })}
+                onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
                 style={styles.item}>
                 <TabIcon focused={focused}>
                   {options.tabBarIcon?.({ focused, color, size: 24 })}
