@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { DEFAULT_MAX_FAULT_PERCENT } from './faults';
 import type { AppData } from './types';
 
 const STORAGE_KEY = 'sumi:v1';
@@ -8,7 +9,12 @@ export const emptyData: AppData = {
   subjects: [],
   absences: [],
   profile: { ra: '', name: '', course: '', entryYear: '' },
-  settings: { remindBefore: false, askAfter: false },
+  settings: {
+    remindBefore: false,
+    askAfter: false,
+    maxFaultPercent: DEFAULT_MAX_FAULT_PERCENT,
+    swipeHintSeen: false,
+  },
 };
 
 export async function loadData(): Promise<AppData> {
