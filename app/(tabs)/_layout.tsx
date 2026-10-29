@@ -1,27 +1,17 @@
 import { Tabs } from "expo-router";
 import React from "react";
 
-import { HapticTab } from "@/components/HapticTab";
+import { FloatingTabBar } from "@/components/ui/FloatingTabBar";
 import { IconSymbol } from "@/components/ui/IconSymbol";
-import { Fonts, Palette } from "@/constants/theme";
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarButton: HapticTab,
-        tabBarActiveTintColor: Palette.brandDeep,
-        tabBarInactiveTintColor: Palette.brand,
-        tabBarStyle: {
-          backgroundColor: Palette.surface,
-          borderTopWidth: 0,
-        },
-        tabBarLabelStyle: {
-          fontFamily: Fonts.regular,
-          fontSize: 12,
-        },
+        animation: 'fade',
       }}
+      tabBar={(props) => <FloatingTabBar {...props} />}
     >
       <Tabs.Screen
         name="index"
