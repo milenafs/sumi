@@ -1,15 +1,25 @@
+import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Radius } from '@/constants/theme';
 
-export function ScreenHeader({ title }: { title: string }) {
+export type ScreenHeaderProps = {
+  title: string;
+  /** Sits at the right edge, e.g. an `OverflowMenu`. */
+  action?: ReactNode;
+};
+
+export function ScreenHeader({ title, action }: ScreenHeaderProps) {
   const insets = useSafeAreaInsets();
 
   return (
     <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
+      {/* Mirrors the action's width so the title stays centred. */}
+      {action ? <View style={styles.side} /> : null}
       <AppText style={styles.title}>{title}</AppText>
+      {action ? <View style={styles.side}>{action}</View> : null}
     </View>
   );
 }
@@ -23,6 +33,12 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: Radius.header,
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  side: {
+    width: 40,
+    height: 28,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   title: {
     flex: 1,

@@ -1,7 +1,7 @@
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
-import { CardShadow, Palette } from '@/constants/theme';
+import { Palette, StaticCard } from '@/constants/theme';
 
 export function InfoCard({
   children,
@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 12,
     backgroundColor: Palette.surface,
-    ...CardShadow,
+    ...StaticCard,
   },
   row: {
     width: '100%',

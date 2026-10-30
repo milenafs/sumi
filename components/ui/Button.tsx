@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
-import { Palette } from '@/constants/theme';
+import { Palette, Type } from '@/constants/theme';
 
 export type ButtonVariant = 'primary' | 'outline' | 'danger';
 
@@ -13,6 +13,16 @@ export type ButtonProps = {
   style?: StyleProp<ViewStyle>;
 };
 
+/** Material 3 disabled colours: 12% container, 38% label. */
+const DISABLED_CONTAINER = 'rgba(30,30,30,0.12)';
+const DISABLED_LABEL = 'rgba(30,30,30,0.38)';
+
+/**
+ * A Material 3 button: 40 dp tall, pill-shaped, with a 14 sp "Label Large"
+ * label. `primary` is the filled button, `outline` the outlined one, and
+ * `danger` the filled one in the error colour. The touch target is padded out
+ * to the 48 dp Material asks for without making the button itself taller.
+ */
 export function Button({
   label,
   onPress,
@@ -21,23 +31,35 @@ export function Button({
   style,
 }: ButtonProps) {
   const tint = variant === 'danger' ? Palette.danger : Palette.brand;
+  const filled = variant !== 'outline';
 
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityState={{ disabled }}
       disabled={disabled}
+      hitSlop={{ top: 4, bottom: 4 }}
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        variant === 'primary'
-          ? { backgroundColor: Palette.brandDeep }
-          : { borderWidth: 2, borderColor: tint, backgroundColor: 'transparent' },
-        (pressed || disabled) && styles.dimmed,
+        filled
+          ? {
+              backgroundColor: disabled
+                ? DISABLED_CONTAINER
+                : variant === 'danger'
+                  ? Palette.danger
+                  : Palette.brandDeep,
+            }
+          : { borderWidth: 1, borderColor: disabled ? DISABLED_CONTAINER : Palette.muted },
+        pressed && styles.pressed,
         style,
       ]}>
       <AppText
-        weight="semibold"
-        style={[styles.label, { color: variant === 'primary' ? Palette.onBrand : tint }]}>
+        weight="medium"
+        style={[
+          styles.label,
+          { color: disabled ? DISABLED_LABEL : filled ? Palette.onBrand : tint },
+        ]}>
         {label}
       </AppText>
     </Pressable>
@@ -46,18 +68,17 @@ export function Button({
 
 const styles = StyleSheet.create({
   button: {
-    minHeight: 60,
+    minHeight: 40,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 15,
-    paddingHorizontal: 20,
-    borderRadius: 10,
+    paddingHorizontal: 24,
+    borderRadius: 20,
   },
-  dimmed: {
-    opacity: 0.6,
+  pressed: {
+    opacity: 0.85,
   },
   label: {
-    fontSize: 20,
+    ...Type.labelLarge,
     textAlign: 'center',
   },
 });

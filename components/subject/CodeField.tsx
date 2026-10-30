@@ -11,9 +11,11 @@ export type CodeFieldProps = {
   onChangeText: (code: string) => void;
   /** Fired when one of the semester's subjects is picked from the list. */
   onSelect: (subject: CatalogSubject) => void;
+  /** Why the code can't be used, e.g. it belongs to another subject. */
+  error?: string;
 };
 
-export function CodeField({ value, onChangeText, onSelect }: CodeFieldProps) {
+export function CodeField({ value, onChangeText, onSelect, error }: CodeFieldProps) {
   // Picking collapses the list; typing again brings it back. A field that
   // already has a code (editing a subject) starts collapsed too.
   const [picked, setPicked] = useState(() => value.trim().length > 0);
@@ -27,6 +29,7 @@ export function CodeField({ value, onChangeText, onSelect }: CodeFieldProps) {
     <View style={styles.wrapper}>
       <Field
         label="Código"
+        error={error}
         hint={`Ex: MC000 — matérias do semestre ${catalogSemester()}`}
         value={value}
         onChangeText={(text) => {
@@ -45,8 +48,8 @@ export function CodeField({ value, onChangeText, onSelect }: CodeFieldProps) {
               Não está no catálogo
             </AppText>
             <AppText style={styles.name}>
-              Pode ser uma matéria de outro semestre ou que ficou de fora da lista. Preencha o
-              nome, os créditos e os horários à mão — funciona igual.
+              Pode ser uma matéria de outro semestre ou que ficou de fora da lista. Preencha o nome,
+              os créditos e os horários à mão — funciona igual.
             </AppText>
           </View>
         </View>

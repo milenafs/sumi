@@ -54,12 +54,46 @@ export const Fonts = {
   bold: 'Poppins_700Bold',
 } as const;
 
+/**
+ * The Material Design 3 type scale (sp). Poppins replaces Roboto, but the
+ * sizes and line heights are the standard ones, so text reads at the sizes
+ * Android users expect. Spread one into a style: `...Type.titleLarge`.
+ */
+export const Type = {
+  headlineSmall: { fontSize: 24, lineHeight: 32 },
+  titleLarge: { fontSize: 22, lineHeight: 28 },
+  titleMedium: { fontSize: 16, lineHeight: 24, letterSpacing: 0.15 },
+  titleSmall: { fontSize: 14, lineHeight: 20, letterSpacing: 0.1 },
+  bodyLarge: { fontSize: 16, lineHeight: 24, letterSpacing: 0.5 },
+  bodyMedium: { fontSize: 14, lineHeight: 20, letterSpacing: 0.25 },
+  bodySmall: { fontSize: 12, lineHeight: 16, letterSpacing: 0.4 },
+  labelLarge: { fontSize: 14, lineHeight: 20, letterSpacing: 0.1 },
+  labelMedium: { fontSize: 12, lineHeight: 16, letterSpacing: 0.5 },
+  labelSmall: { fontSize: 11, lineHeight: 16, letterSpacing: 0.5 },
+} as const;
+
+/** Resting shadow for cards you can tap. Cards that only show data have none. */
 export const CardShadow = {
   shadowColor: '#000000',
   shadowOpacity: 0.25,
   shadowRadius: 2.5,
   shadowOffset: { width: 0, height: 1 },
   elevation: 2,
+} as const;
+
+/** The outline a read-only card gets in place of a shadow. */
+export const StaticCard = {
+  borderWidth: 1,
+  borderColor: Palette.divider,
+} as const;
+
+/** Material 3 FAB: raised (level 3), above everything on the screen. */
+export const FabShadow = {
+  shadowColor: '#000000',
+  shadowOpacity: 0.28,
+  shadowRadius: 6,
+  shadowOffset: { width: 0, height: 3 },
+  elevation: 6,
 } as const;
 
 /**
