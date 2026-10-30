@@ -32,8 +32,9 @@ export function SignatureField({ value, onChange }: SignatureFieldProps) {
   return (
     <View style={styles.wrapper}>
       <View style={styles.header}>
-        <AppText style={styles.label}>Assinatura</AppText>
-        {value ? null : <AppText style={styles.empty}>Nenhuma assinatura</AppText>}
+        <AppText style={styles.label}>
+          Salve sua assinatura única para compartilhar com os amigos depois.
+        </AppText>
       </View>
 
       {value ? (
@@ -100,12 +101,10 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   label: {
+    flex: 1,
     fontSize: 12,
+    lineHeight: 17,
     color: Palette.textMuted,
-  },
-  empty: {
-    fontSize: 12,
-    color: Palette.muted,
   },
   preview: {
     width: '100%',

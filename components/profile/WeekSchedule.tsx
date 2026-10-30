@@ -1,9 +1,10 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
-import { CardShadow, Palette, Radius, StatusPalette } from '@/constants/theme';
+import { Palette, Radius, StaticCard, StatusPalette, Type, withAlpha } from '@/constants/theme';
 import { WEEKDAY_SHORT, timeToMinutes, weekdayOf } from '@/lib/date';
-import { statusFor } from '@/lib/faults';
+import { formatFaults, statusFor } from '@/lib/faults';
+import { subjectColor } from '@/lib/subjectColors';
 import type { Meeting, Subject, Weekday } from '@/lib/types';
 
 export type WeekScheduleProps = {
@@ -59,27 +60,15 @@ export function WeekSchedule({ subjects, faultsOf, onSelect }: WeekScheduleProps
               {entries.length === 0 ? (
                 <AppText style={styles.free}>Livre</AppText>
               ) : (
-                entries.map(({ subject, meeting }, entryIndex) => {
-                  const status = statusFor(faultsOf(subject.id), subject.allowedFaults);
-                  return (
-                    <Pressable
-                      key={`${subject.id}-${meeting.start}-${entryIndex}`}
-                      accessibilityRole="button"
-                      onPress={() => onSelect(subject)}
-                      style={({ pressed }) => [styles.entry, pressed && styles.pressed]}>
-                      <View style={[styles.stripe, { backgroundColor: StatusPalette[status] }]} />
-                      <View style={styles.entryBody}>
-                        <AppText weight="semibold" numberOfLines={1} style={styles.code}>
-                          {subject.code}
-                        </AppText>
-                        <AppText numberOfLines={1} style={styles.time}>
-                          {`${meeting.start}–${meeting.end}`}
-                          {meeting.location ? ` · ${meeting.location}` : ''}
-                        </AppText>
-                      </View>
-                    </Pressable>
-                  );
-                })
+                entries.map(({ subject, meeting }, entryIndex) => (
+                  <SubjectEntry
+                    key={`${subject.id}-${meeting.start}-${entryIndex}`}
+                    subject={subject}
+                    faults={faultsOf(subject.id)}
+                    detail={`${meeting.start}–${meeting.end}${meeting.location ? ` · ${meeting.location}` : ''}`}
+                    onPress={() => onSelect(subject)}
+                  />
+                ))
               )}
             </View>
           </View>
@@ -91,26 +80,72 @@ export function WeekSchedule({ subjects, faultsOf, onSelect }: WeekScheduleProps
           <AppText style={styles.free}>Sem horário cadastrado</AppText>
           <View style={styles.entries}>
             {unscheduled.map((subject) => (
-              <Pressable
+              <SubjectEntry
                 key={subject.id}
-                accessibilityRole="button"
+                subject={subject}
+                faults={faultsOf(subject.id)}
                 onPress={() => onSelect(subject)}
-                style={({ pressed }) => [styles.entry, pressed && styles.pressed]}>
-                <View style={[styles.stripe, { backgroundColor: Palette.muted }]} />
-                <View style={styles.entryBody}>
-                  <AppText weight="semibold" numberOfLines={1} style={styles.code}>
-                    {subject.code}
-                  </AppText>
-                  <AppText numberOfLines={1} style={styles.time}>
-                    {subject.name}
-                  </AppText>
-                </View>
-              </Pressable>
+              />
             ))}
           </View>
         </View>
       ) : null}
     </View>
+  );
+}
+
+/**
+ * One class on the timetable. The subject's own colour tints the whole entry,
+ * so subjects tell apart at a glance; the pill keeps the fault status, whose
+ * colours the palette never uses for subjects.
+ */
+function SubjectEntry({
+  subject,
+  faults,
+  detail,
+  onPress,
+}: {
+  subject: Subject;
+  faults: number;
+  /** Time and room; left out for a subject with no schedule. */
+  detail?: string;
+  onPress: () => void;
+}) {
+  const color = subjectColor(subject);
+  const status = statusFor(faults, subject.allowedFaults);
+
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${subject.code}, ${subject.name}`}
+      onPress={onPress}
+      style={({ pressed }) => [
+        styles.entry,
+        { backgroundColor: withAlpha(color, 0.14) },
+        pressed && styles.pressed,
+      ]}>
+      <View style={[styles.stripe, { backgroundColor: color }]} />
+      <View style={styles.entryBody}>
+        <View style={styles.entryText}>
+          <AppText weight="semibold" numberOfLines={1} style={styles.code}>
+            {subject.code}
+          </AppText>
+          <AppText numberOfLines={1} style={styles.name}>
+            {subject.name}
+          </AppText>
+          {detail ? (
+            <AppText numberOfLines={1} style={styles.time}>
+              {detail}
+            </AppText>
+          ) : null}
+        </View>
+        <View style={[styles.pill, { backgroundColor: withAlpha(StatusPalette[status], 0.18) }]}>
+          <AppText weight="bold" style={[styles.pillLabel, { color: StatusPalette[status] }]}>
+            {`${faults} / ${formatFaults(subject.allowedFaults)}`}
+          </AppText>
+        </View>
+      </View>
+    </Pressable>
   );
 }
 
@@ -120,7 +155,7 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 12,
     backgroundColor: Palette.surface,
-    ...CardShadow,
+    ...StaticCard,
   },
   dayRow: {
     flexDirection: 'row',
@@ -157,35 +192,49 @@ const styles = StyleSheet.create({
   entry: {
     flexDirection: 'row',
     alignItems: 'stretch',
-    gap: 8,
-    paddingVertical: 4,
-    paddingRight: 6,
     borderRadius: Radius.card,
-    backgroundColor: Palette.background,
     overflow: 'hidden',
   },
   pressed: {
     opacity: 0.7,
   },
   stripe: {
-    width: 3,
-    borderTopRightRadius: 2,
-    borderBottomRightRadius: 2,
+    width: 4,
   },
   entryBody: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     gap: 8,
+    paddingVertical: 8,
+    paddingLeft: 10,
+    paddingRight: 8,
+  },
+  entryText: {
+    flex: 1,
   },
   code: {
-    fontSize: 12,
+    ...Type.labelLarge,
+    color: Palette.text,
+  },
+  name: {
+    ...Type.labelSmall,
+    letterSpacing: 0,
     color: Palette.text,
   },
   time: {
-    fontSize: 10,
+    ...Type.labelSmall,
+    letterSpacing: 0,
     color: Palette.textMuted,
+  },
+  pill: {
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: Radius.chip,
+  },
+  pillLabel: {
+    fontSize: 10,
+    lineHeight: 14,
   },
   unscheduled: {
     gap: 6,
