@@ -24,6 +24,8 @@ export type Subject = {
   allowedFaults: number;
   /** Set by "Passei na matéria" — hidden from Home, kept in Perfil. */
   archived: boolean;
+  /** The subject's own colour (see lib/subjectColors). Optional: older data has none. */
+  color?: string;
   createdAt: string;
 };
 

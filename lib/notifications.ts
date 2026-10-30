@@ -34,6 +34,12 @@ export function configureNotifications() {
   });
 }
 
+/** Whether the system currently lets the app post notifications. */
+export async function notificationsGranted(): Promise<boolean> {
+  if (!notificationsSupported) return false;
+  return (await Notifications.getPermissionsAsync()).granted;
+}
+
 export async function requestNotificationPermission(): Promise<boolean> {
   if (!notificationsSupported) return false;
   const current = await Notifications.getPermissionsAsync();
