@@ -20,11 +20,6 @@ export type SwipeableClassCardProps = ClassCardProps & {
   onMarkMissed: () => void;
   /** Second swipe, either way. */
   onUndoMissed: () => void;
-  /**
-   * Show how the gesture works: the card slides open on its own, reveals the
-   * action behind it and slides back. Nothing is recorded.
-   */
-  peek?: boolean;
 };
 
 function buzz() {
@@ -74,7 +69,6 @@ export function SwipeableClassCard({
   onMarkMissed,
   onUndoMissed,
   onPress,
-  peek = false,
   ...cardProps
 }: SwipeableClassCardProps) {
   const swipeable = useRef<SwipeableMethods>(null);
@@ -83,9 +77,6 @@ export function SwipeableClassCard({
   const justSwiped = useRef(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { missed = false } = cardProps;
-  // While the demo plays, the card opens by itself — that must not count as
-  // the student marking a fault.
-  const peeking = useRef(false);
 
   useEffect(
     () => () => {
@@ -93,29 +84,6 @@ export function SwipeableClassCard({
     },
     [],
   );
-
-  useEffect(() => {
-    if (!peek) return;
-    const timers: ReturnType<typeof setTimeout>[] = [];
-
-    timers.push(
-      setTimeout(() => {
-        peeking.current = true;
-        swipeable.current?.openLeft();
-      }, 900),
-    );
-    timers.push(setTimeout(() => swipeable.current?.close(), 2100));
-    timers.push(
-      setTimeout(() => {
-        peeking.current = false;
-      }, 2800),
-    );
-
-    return () => {
-      timers.forEach(clearTimeout);
-      peeking.current = false;
-    };
-  }, [peek]);
 
   const markSwiped = useCallback(() => {
     justSwiped.current = true;
@@ -136,7 +104,6 @@ export function SwipeableClassCard({
   // A swipe toggles, whichever side it comes from: the first one records the
   // fault, the next one takes it back. The panel label says which it will be.
   const handleOpen = () => {
-    if (peeking.current) return;
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     if (missed) {
       onUndoMissed();
