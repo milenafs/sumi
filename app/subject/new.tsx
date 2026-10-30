@@ -2,9 +2,10 @@ import { useRouter } from 'expo-router';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SubjectForm } from '@/components/subject/SubjectForm';
+import { SubjectWizard } from '@/components/subject/SubjectWizard';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Palette, Spacing } from '@/constants/theme';
+import { soonestWeekday } from '@/lib/agenda';
 import { useSubjects } from '@/store/subjects';
 
 export default function NewSubjectScreen() {
@@ -19,19 +20,21 @@ export default function NewSubjectScreen() {
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView
-        bounces
-        alwaysBounceVertical
-        overScrollMode="always"
+          bounces
+          alwaysBounceVertical
+          overScrollMode="always"
           contentContainerStyle={[styles.body, { paddingBottom: 48 + insets.bottom }]}
           keyboardShouldPersistTaps="handled">
-          <SubjectForm
-            submitLabel="Criar"
+          <SubjectWizard
             onSubmit={(draft) => {
-              addSubject(draft);
-              // Back to Home once the subject exists, per the flow.
-              router.replace('/');
+              const subject = addSubject(draft);
+              // Back to Home, opened on the day the new subject meets — a
+              // subject that isn't today would otherwise seem to vanish.
+              const weekday = soonestWeekday(subject.meetings, new Date());
+              router.replace(
+                weekday === null ? '/' : { pathname: '/', params: { day: String(weekday) } },
+              );
             }}
-            onCancel={() => router.replace('/')}
           />
         </ScrollView>
       </KeyboardAvoidingView>

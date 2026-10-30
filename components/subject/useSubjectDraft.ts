@@ -1,0 +1,85 @@
+import { useMemo, useState } from 'react';
+
+import type { CatalogSubject } from '@/lib/catalog';
+import { defaultAllowedFaults, formatFaults } from '@/lib/faults';
+import type { Meeting, Subject } from '@/lib/types';
+import { useSubjects } from '@/store/subjects';
+
+export type SubjectDraft = Omit<Subject, 'id' | 'createdAt' | 'archived'>;
+
+/**
+ * Everything that is typed when a subject is created or edited, shared by the
+ * single-page edit form and the step-by-step "Adicionar matéria" flow.
+ */
+export function useSubjectDraft(initial?: Subject) {
+  const { settings, findSubjectByCode } = useSubjects();
+  const [code, setCode] = useState(initial?.code ?? '');
+  const [name, setName] = useState(initial?.name ?? '');
+  const [credits, setCredits] = useState(initial ? String(initial.credits) : '');
+  const [professor, setProfessor] = useState(initial?.professor ?? '');
+  const [meetings, setMeetings] = useState<Meeting[]>(initial?.meetings ?? []);
+  // Only stop auto-filling once the student types their own limit.
+  const [allowedOverride, setAllowedOverride] = useState<string | null>(
+    initial ? formatFaults(initial.allowedFaults) : null,
+  );
+
+  /** Picking a subject from the semester's catalogue fills the rest. */
+  const applyCatalogSubject = (subject: CatalogSubject) => {
+    setCode(subject.code);
+    setName(subject.name);
+    setCredits(String(subject.credits));
+    setProfessor(subject.professor ?? '');
+    // A turma listed without a schedule must not wipe the one already typed.
+    if (subject.meetings.length > 0) {
+      setMeetings(subject.meetings.map((meeting) => ({ ...meeting })));
+      // Let the suggested limit follow the catalogue's schedule again.
+      setAllowedOverride(null);
+    }
+  };
+
+  const suggestedAllowed = useMemo(
+    () => defaultAllowedFaults(meetings, settings.maxFaultPercent),
+    [meetings, settings.maxFaultPercent],
+  );
+  const allowedValue = allowedOverride ?? formatFaults(suggestedAllowed);
+
+  const parsedAllowed = Number(allowedValue.replace(',', '.'));
+
+  // Another subject already using this code — a subject being edited doesn't
+  // count against itself.
+  const duplicate = findSubjectByCode(code, initial?.id);
+  const codeError = duplicate
+    ? `Você já tem ${duplicate.code} (${duplicate.name}). Cada matéria só pode ser cadastrada uma vez.`
+    : undefined;
+
+  const toDraft = (): SubjectDraft => ({
+    code: code.trim().toUpperCase(),
+    name: name.trim(),
+    credits: Number(credits.replace(',', '.')) || 0,
+    professor: professor.trim() || undefined,
+    meetings,
+    allowedFaults: Number.isFinite(parsedAllowed) ? parsedAllowed : suggestedAllowed,
+  });
+
+  return {
+    maxFaultPercent: settings.maxFaultPercent,
+    code,
+    setCode,
+    name,
+    setName,
+    credits,
+    setCredits,
+    professor,
+    setProfessor,
+    meetings,
+    setMeetings,
+    allowedValue,
+    setAllowedOverride,
+    applyCatalogSubject,
+    /** Set when the code belongs to another subject: the message to show. */
+    codeError,
+    /** A subject needs a code and a name, and the code can't already be taken. */
+    isComplete: code.trim().length > 0 && name.trim().length > 0 && !duplicate,
+    toDraft,
+  };
+}

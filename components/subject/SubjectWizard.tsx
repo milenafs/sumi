@@ -1,0 +1,232 @@
+import { useEffect, useState } from 'react';
+import { BackHandler, StyleSheet, View } from 'react-native';
+import Animated, { FadeInRight } from 'react-native-reanimated';
+
+import { CatalogSearch } from '@/components/subject/CatalogSearch';
+import { InfoCard, InfoRow } from '@/components/subject/InfoCard';
+import { MeetingsEditor } from '@/components/subject/MeetingsEditor';
+import { useSubjectDraft, type SubjectDraft } from '@/components/subject/useSubjectDraft';
+import { AppText } from '@/components/ui/AppText';
+import { Button } from '@/components/ui/Button';
+import { Field } from '@/components/ui/Field';
+import { StepIndicator } from '@/components/ui/StepIndicator';
+import { TextButton } from '@/components/ui/TextButton';
+import { Palette, Spacing, Type } from '@/constants/theme';
+import type { CatalogSubject } from '@/lib/catalog';
+import { WEEKDAY_NAMES } from '@/lib/date';
+import { formatFaults } from '@/lib/faults';
+import { useSubjects } from '@/store/subjects';
+
+const STEPS = ['Buscar', 'Dados', 'Horários', 'Confirmar'] as const;
+type Step = 0 | 1 | 2 | 3;
+
+export type SubjectWizardProps = {
+  onSubmit: (draft: SubjectDraft) => void;
+};
+
+/**
+ * Adding a subject, one question at a time: find it in the catalogue, check
+ * the data and the fault limit, set the schedule, then look it over before
+ * creating it. Picking from the catalogue fills everything in, so the common
+ * path is a search and three taps on "Continuar".
+ */
+export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
+  const { findSubjectByCode } = useSubjects();
+  const draft = useSubjectDraft();
+  const [step, setStep] = useState<Step>(0);
+
+  const back = () => setStep((current) => Math.max(current - 1, 0) as Step);
+  const next = () => setStep((current) => Math.min(current + 1, 3) as Step);
+
+  // The Android back button steps back through the flow rather than leaving it.
+  useEffect(() => {
+    if (step === 0) return;
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      setStep((current) => Math.max(current - 1, 0) as Step);
+      return true;
+    });
+    return () => subscription.remove();
+  }, [step]);
+
+  const pick = (subject: CatalogSubject) => {
+    draft.applyCatalogSubject(subject);
+    setStep(1);
+  };
+
+  const hasMeetings = draft.meetings.length > 0;
+
+  return (
+    <View style={styles.wrapper}>
+      <StepIndicator current={step} labels={[...STEPS]} />
+
+      {/* Keyed by step so each one slides in as its own screen. */}
+      <Animated.View key={step} entering={FadeInRight.duration(220)} style={styles.body}>
+        {step === 0 ? (
+          <CatalogSearch
+            isAdded={(code) => findSubjectByCode(code) !== undefined}
+            onPick={pick}
+            onManual={() => setStep(1)}
+          />
+        ) : null}
+
+        {step === 1 ? (
+          <View style={styles.fields}>
+            <StepTitle
+              title="Confira os dados"
+              hint="Veio do catálogo? Está tudo preenchido — é só conferir. Pode corrigir o que quiser."
+            />
+            <Field
+              label="Código"
+              error={draft.codeError}
+              value={draft.code}
+              onChangeText={draft.setCode}
+              autoCapitalize="characters"
+              autoCorrect={false}
+              placeholder="MC358"
+            />
+            <Field
+              label="Nome"
+              value={draft.name}
+              onChangeText={draft.setName}
+              placeholder="Nome da matéria"
+            />
+            <Field
+              label="Créditos"
+              value={draft.credits}
+              onChangeText={draft.setCredits}
+              keyboardType="numeric"
+              placeholder="6"
+            />
+            <Field
+              label="Professor"
+              value={draft.professor}
+              onChangeText={draft.setProfessor}
+              placeholder="—"
+            />
+            <Field
+              label="Faltas permitidas"
+              hint={
+                hasMeetings
+                  ? `${formatFaults(draft.maxFaultPercent)}% das aulas do semestre, calculado a partir dos horários. Mude se a sua matéria tiver outro limite.`
+                  : `Calculado quando você adicionar os horários (${formatFaults(draft.maxFaultPercent)}% das aulas). Pode digitar o seu agora, se já souber.`
+              }
+              value={draft.allowedValue}
+              onChangeText={draft.setAllowedOverride}
+              keyboardType="numeric"
+            />
+          </View>
+        ) : null}
+
+        {step === 2 ? (
+          <View style={styles.fields}>
+            <StepTitle
+              title="Quando são as aulas?"
+              hint="É com os horários que a matéria aparece na sua agenda. Dá para deixar em branco e preencher depois."
+            />
+            <MeetingsEditor meetings={draft.meetings} onChange={draft.setMeetings} />
+          </View>
+        ) : null}
+
+        {step === 3 ? (
+          <View style={styles.fields}>
+            <StepTitle
+              title="Tudo certo?"
+              hint="Confira antes de criar. Para mudar algo, volte ao passo certo."
+            />
+            <InfoCard>
+              <InfoRow label="Código" value={draft.code.trim().toUpperCase()} />
+              <InfoRow label="Nome" value={draft.name.trim()} />
+              <InfoRow label="Créditos" value={draft.credits.trim() || '—'} />
+              <InfoRow label="Professor" value={draft.professor.trim() || '—'} />
+              <InfoRow label="Faltas permitidas" value={draft.allowedValue} />
+            </InfoCard>
+            <InfoCard>
+              {hasMeetings ? (
+                draft.meetings.map((m, index) => (
+                  <InfoRow
+                    key={`${m.weekday}-${m.start}-${index}`}
+                    label={WEEKDAY_NAMES[m.weekday]}
+                    value={`${m.start}–${m.end}${m.location ? ` · ${m.location}` : ''}`}
+                  />
+                ))
+              ) : (
+                <AppText style={styles.noMeetings}>
+                  Sem horários — a matéria não vai aparecer na agenda até você adicioná-los.
+                </AppText>
+              )}
+            </InfoCard>
+          </View>
+        ) : null}
+      </Animated.View>
+
+      {/* The first step has no buttons of its own: picking a result moves on,
+          and the system back button leaves. */}
+      {step > 0 ? (
+        <View style={styles.actions}>
+          {step < 3 ? (
+            <Button label="Continuar" onPress={next} disabled={step === 1 && !draft.isComplete} />
+          ) : (
+            <Button label="Criar matéria" onPress={() => onSubmit(draft.toDraft())} />
+          )}
+          {step === 1 && !draft.isComplete ? (
+            <AppText style={styles.hint}>
+              {draft.codeError
+                ? 'Troque o código para continuar.'
+                : 'Preencha o código e o nome para continuar.'}
+            </AppText>
+          ) : null}
+          <TextButton label="Voltar" tone="muted" onPress={back} />
+        </View>
+      ) : null}
+    </View>
+  );
+}
+
+function StepTitle({ title, hint }: { title: string; hint: string }) {
+  return (
+    <View style={styles.stepTitle}>
+      <AppText weight="semibold" style={styles.title}>
+        {title}
+      </AppText>
+      <AppText style={styles.subtitle}>{hint}</AppText>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  wrapper: {
+    width: '100%',
+    gap: Spacing.lg,
+  },
+  body: {
+    width: '100%',
+  },
+  fields: {
+    width: '100%',
+    gap: Spacing.md,
+  },
+  stepTitle: {
+    gap: 4,
+  },
+  title: {
+    ...Type.titleMedium,
+    color: Palette.text,
+  },
+  subtitle: {
+    ...Type.bodySmall,
+    color: Palette.textMuted,
+  },
+  actions: {
+    width: '100%',
+    gap: Spacing.sm,
+  },
+  hint: {
+    ...Type.bodySmall,
+    textAlign: 'center',
+    color: Palette.textMuted,
+  },
+  noMeetings: {
+    ...Type.bodySmall,
+    color: Palette.textMuted,
+  },
+});

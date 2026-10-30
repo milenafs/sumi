@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
+import { Button } from '@/components/ui/Button';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Palette, Radius } from '@/constants/theme';
 import { MONTH_NAMES, WEEKDAY_SHORT, toISODate } from '@/lib/date';
@@ -13,13 +14,14 @@ export type DatePickerDialogProps = {
   value?: Date;
   /** Days after this are not selectable. */
   maxDate?: Date;
+  /** "YYYY-MM-DD" days that already carry a fault: shown with a marker, not selectable. */
+  takenDates?: ReadonlySet<string>;
   onSelect: (iso: string) => void;
   onCancel: () => void;
 };
 
 const startOfMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1);
-const daysInMonth = (date: Date) =>
-  new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+const daysInMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
 
 /**
  * Calendar in a Modal, so picking a past fault works the same on iOS, Android
@@ -46,6 +48,7 @@ function Calendar({
   title,
   value,
   maxDate,
+  takenDates,
   onSelect,
   onCancel,
 }: Omit<DatePickerDialogProps, 'visible'>) {
@@ -107,13 +110,15 @@ function Calendar({
               if (day === null) return <View key={`empty-${index}`} style={styles.cell} />;
 
               const iso = toISODate(new Date(month.getFullYear(), month.getMonth(), day));
-              const disabled = maxISO !== null && iso > maxISO;
+              const taken = takenDates?.has(iso) ?? false;
+              const disabled = taken || (maxISO !== null && iso > maxISO);
               const selected = iso === selectedISO;
 
               return (
                 <Pressable
                   key={iso}
                   accessibilityRole="button"
+                  accessibilityLabel={taken ? `${day}, já tem falta registrada` : undefined}
                   accessibilityState={{ disabled, selected }}
                   disabled={disabled}
                   onPress={() => onSelect(iso)}
@@ -131,19 +136,20 @@ function Calendar({
                     ]}>
                     {day}
                   </AppText>
+                  {taken ? <View style={styles.takenDot} /> : null}
                 </Pressable>
               );
             })}
           </View>
 
-          <Pressable
-            accessibilityRole="button"
-            onPress={onCancel}
-            style={({ pressed }) => [styles.cancel, pressed && styles.dayPressed]}>
-            <AppText weight="semibold" style={styles.cancelLabel}>
-              Cancelar
-            </AppText>
-          </Pressable>
+          {takenDates && takenDates.size > 0 ? (
+            <View style={styles.legend}>
+              <View style={styles.takenDot} />
+              <AppText style={styles.legendText}>Dia com falta já registrada</AppText>
+            </View>
+          ) : null}
+
+          <Button label="Cancelar" variant="outline" onPress={onCancel} style={styles.cancel} />
         </Pressable>
       </Pressable>
     </>
@@ -202,6 +208,7 @@ const styles = StyleSheet.create({
   day: {
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 1,
     borderRadius: Radius.chip,
   },
   daySelected: {
@@ -221,16 +228,23 @@ const styles = StyleSheet.create({
     color: Palette.onBrand,
   },
   cancel: {
+    marginTop: 2,
+  },
+  // Marks a day that already has a fault: a small dot under its number.
+  takenDot: {
+    width: 5,
+    height: 5,
+    borderRadius: 3,
+    backgroundColor: Palette.danger,
+  },
+  legend: {
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 10,
-    marginTop: 2,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Palette.divider,
+    gap: 6,
   },
-  cancelLabel: {
-    fontSize: 14,
+  legendText: {
+    fontSize: 11,
     color: Palette.textMuted,
   },
 });
