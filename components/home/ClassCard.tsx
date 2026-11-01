@@ -1,7 +1,12 @@
 import { Image } from 'expo-image';
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withTiming,
+  type EntryOrExitLayoutType,
+} from 'react-native-reanimated';
 
 import { AppText } from '@/components/ui/AppText';
 import { Chip } from '@/components/ui/Chip';
@@ -27,6 +32,11 @@ export type ClassCardProps = {
    */
   showTime?: boolean;
   onPress?: () => void;
+  /**
+   * How the card appears. It lives here, on the view that carries the shadow:
+   * fade a parent instead and Android draws the shadow before the card.
+   */
+  entering?: EntryOrExitLayoutType;
 };
 
 export function ClassCard({
@@ -36,6 +46,7 @@ export function ClassCard({
   missed = false,
   showTime = true,
   onPress,
+  entering,
 }: ClassCardProps) {
   const status = statusFor(faults, subject.allowedFaults);
   const accent = missed ? Palette.muted : StatusPalette[status];
@@ -51,63 +62,65 @@ export function ClassCard({
   }));
 
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => [styles.card, pressed && styles.pressed]}>
-      {/* The status reads from the edge of the card before anything else. */}
-      <View style={[styles.stripe, { backgroundColor: accent }]} />
+    <Animated.View entering={entering} style={styles.card}>
+      <Pressable
+        accessibilityRole="button"
+        onPress={onPress}
+        style={({ pressed }) => pressed && styles.pressed}>
+        {/* The status reads from the edge of the card before anything else. */}
+        <View style={[styles.stripe, { backgroundColor: accent }]} />
 
-      <View style={styles.body}>
-        <View style={styles.info}>
-          <AppText
-            weight="semibold"
-            numberOfLines={1}
-            style={[styles.code, missed && styles.codeMissed]}>
-            {subject.code}
-          </AppText>
-          <AppText numberOfLines={1} style={styles.name}>
-            {subject.name}
-          </AppText>
-          {meeting ? (
-            <View style={styles.chips}>
-              {meeting.location ? (
-                <Chip
-                  label={meeting.location}
-                  icon={missed ? locationPinLight : locationPin}
-                  filled={missed ? Palette.muted : undefined}
-                />
-              ) : null}
-              {missed || !showTime ? null : (
-                <Chip
-                  label={`${meeting.start}–${meeting.end}`}
-                  icon={clock}
-                  color={Palette.accent}
-                />
-              )}
+        <View style={styles.body}>
+          <View style={styles.info}>
+            <AppText
+              weight="semibold"
+              numberOfLines={1}
+              style={[styles.code, missed && styles.codeMissed]}>
+              {subject.code}
+            </AppText>
+            <AppText numberOfLines={1} style={styles.name}>
+              {subject.name}
+            </AppText>
+            {meeting ? (
+              <View style={styles.chips}>
+                {meeting.location ? (
+                  <Chip
+                    label={meeting.location}
+                    icon={missed ? locationPinLight : locationPin}
+                    filled={missed ? Palette.muted : undefined}
+                  />
+                ) : null}
+                {missed || !showTime ? null : (
+                  <Chip
+                    label={`${meeting.start}–${meeting.end}`}
+                    icon={clock}
+                    color={Palette.accent}
+                  />
+                )}
+              </View>
+            ) : null}
+          </View>
+
+          <View style={styles.badge}>
+            <View style={[styles.ghostBox, { backgroundColor: accent }]}>
+              <Image source={ghost} style={styles.ghost} contentFit="contain" />
             </View>
-          ) : null}
-        </View>
-
-        <View style={styles.badge}>
-          <View style={[styles.ghostBox, { backgroundColor: accent }]}>
-            <Image source={ghost} style={styles.ghost} contentFit="contain" />
-          </View>
-          <View style={styles.count}>
-            <AppText weight="bold" numberOfLines={1} style={[styles.faults, { color: accent }]}>
-              {formatFaults(faults)}
-            </AppText>
-            <AppText weight="medium" numberOfLines={1} style={styles.allowed}>
-              {`/ ${formatFaults(subject.allowedFaults)}`}
-            </AppText>
+            <View style={styles.count}>
+              <AppText weight="bold" numberOfLines={1} style={[styles.faults, { color: accent }]}>
+                {formatFaults(faults)}
+              </AppText>
+              <AppText weight="medium" numberOfLines={1} style={styles.allowed}>
+                {`/ ${formatFaults(subject.allowedFaults)}`}
+              </AppText>
+            </View>
           </View>
         </View>
-      </View>
 
-      <View style={styles.track}>
-        <Animated.View style={[styles.fill, fill, { backgroundColor: accent }]} />
-      </View>
-    </Pressable>
+        <View style={styles.track}>
+          <Animated.View style={[styles.fill, fill, { backgroundColor: accent }]} />
+        </View>
+      </Pressable>
+    </Animated.View>
   );
 }
 
