@@ -30,11 +30,6 @@ export function NoClassesToday({ isToday, dayPhrase, next }: NoClassesTodayProps
         <AppText weight="semibold" style={styles.title}>
           {isToday ? 'Dia livre por aqui' : `Sem aulas ${dayPhrase}`}
         </AppText>
-        <AppText style={styles.message}>
-          {isToday
-            ? 'Nenhuma das suas matérias tem aula hoje. Aproveite para descansar!'
-            : 'Nenhuma das suas matérias tem aula nesse dia.'}
-        </AppText>
       </View>
 
       {next ? (
@@ -67,11 +62,6 @@ const styles = StyleSheet.create({
   title: {
     ...Type.titleMedium,
     color: Palette.text,
-  },
-  message: {
-    ...Type.bodyMedium,
-    textAlign: 'center',
-    color: Palette.textMuted,
   },
   next: {
     alignItems: 'center',
