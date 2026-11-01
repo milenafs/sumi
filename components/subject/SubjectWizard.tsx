@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BackHandler, StyleSheet, View } from 'react-native';
-import Animated, { FadeInRight } from 'react-native-reanimated';
+import Animated, { SlideInRight } from 'react-native-reanimated';
 
 import { CatalogSearch } from '@/components/subject/CatalogSearch';
 import { InfoCard, InfoRow } from '@/components/subject/InfoCard';
@@ -21,6 +21,13 @@ import {
   totalMeetings,
 } from '@/lib/faults';
 import { useSubjects } from '@/store/subjects';
+
+/**
+ * Each step slides in sideways, without fading. The fields and cards carry
+ * shadows, and on Android a shadow ignores the opacity of a parent: a fade
+ * would show the shadows first and the fields after.
+ */
+const SLIDE_IN = SlideInRight.duration(220);
 
 const STEPS = ['Buscar', 'Dados', 'Horários', 'Faltas', 'Confirmar'] as const;
 type Step = 0 | 1 | 2 | 3 | 4;
@@ -67,7 +74,7 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
       <StepIndicator current={step} labels={[...STEPS]} />
 
       {/* Keyed by step so each one slides in as its own screen. */}
-      <Animated.View key={step} entering={FadeInRight.duration(220)} style={styles.body}>
+      <Animated.View key={step} entering={SLIDE_IN} style={styles.body}>
         {step === 0 ? (
           <CatalogSearch
             isAdded={(code) => findSubjectByCode(code) !== undefined}

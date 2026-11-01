@@ -10,13 +10,12 @@ import Animated, {
 
 import { AppText } from '@/components/ui/AppText';
 import { Chip } from '@/components/ui/Chip';
-import { CardShadow, Palette, Radius, StatusPalette } from '@/constants/theme';
+import { CardShadow, Palette, Radius, StatusPalette, Type, withAlpha } from '@/constants/theme';
 import { faultProgress, formatFaults, statusFor } from '@/lib/faults';
 import type { Meeting, Subject } from '@/lib/types';
 
 const ghost = require('@/assets/icons/ghost.svg');
 const locationPin = require('@/assets/icons/location-pin.svg');
-const locationPinLight = require('@/assets/icons/location-pin-light.svg');
 const clock = require('@/assets/icons/clock.svg');
 
 export type ClassCardProps = {
@@ -49,7 +48,9 @@ export function ClassCard({
   entering,
 }: ClassCardProps) {
   const status = statusFor(faults, subject.allowedFaults);
-  const accent = missed ? Palette.muted : StatusPalette[status];
+  // A missed class keeps its real status colour — how close the student is to
+  // the limit is exactly what they want to read after marking a fault.
+  const accent = StatusPalette[status];
   const progress = faultProgress(faults, subject.allowedFaults);
 
   // The bar slides to its new length instead of jumping when a fault lands.
@@ -62,7 +63,7 @@ export function ClassCard({
   }));
 
   return (
-    <Animated.View entering={entering} style={styles.card}>
+    <Animated.View entering={entering} style={[styles.card, missed && styles.cardMissed]}>
       <Pressable
         accessibilityRole="button"
         onPress={onPress}
@@ -72,10 +73,7 @@ export function ClassCard({
 
         <View style={styles.body}>
           <View style={styles.info}>
-            <AppText
-              weight="semibold"
-              numberOfLines={1}
-              style={[styles.code, missed && styles.codeMissed]}>
+            <AppText weight="semibold" numberOfLines={1} style={styles.code}>
               {subject.code}
             </AppText>
             <AppText numberOfLines={1} style={styles.name}>
@@ -83,14 +81,14 @@ export function ClassCard({
             </AppText>
             {meeting ? (
               <View style={styles.chips}>
-                {meeting.location ? (
-                  <Chip
-                    label={meeting.location}
-                    icon={missed ? locationPinLight : locationPin}
-                    filled={missed ? Palette.muted : undefined}
-                  />
-                ) : null}
-                {missed || !showTime ? null : (
+                {meeting.location ? <Chip label={meeting.location} icon={locationPin} /> : null}
+                {missed ? (
+                  <View style={styles.missedPill}>
+                    <AppText weight="bold" style={styles.missedLabel}>
+                      FALTEI
+                    </AppText>
+                  </View>
+                ) : !showTime ? null : (
                   <Chip
                     label={`${meeting.start}–${meeting.end}`}
                     icon={clock}
@@ -133,6 +131,20 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     ...CardShadow,
   },
+  // Opaque, so the card still casts its shadow on Android.
+  cardMissed: {
+    backgroundColor: '#fdf2f1',
+  },
+  missedPill: {
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: Radius.chip,
+    backgroundColor: withAlpha(StatusPalette.red, 0.14),
+  },
+  missedLabel: {
+    ...Type.labelSmall,
+    color: StatusPalette.red,
+  },
   pressed: {
     opacity: 0.9,
     transform: [{ scale: 0.99 }],
@@ -160,10 +172,6 @@ const styles = StyleSheet.create({
     fontSize: 20,
     lineHeight: 24,
     color: Palette.text,
-  },
-  codeMissed: {
-    color: Palette.muted,
-    textDecorationLine: 'line-through',
   },
   name: {
     fontSize: 12,
