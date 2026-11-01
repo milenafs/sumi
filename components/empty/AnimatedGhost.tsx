@@ -48,7 +48,7 @@ export type AnimatedGhostProps = {
 
 const FLOAT = 10;
 
-export function AnimatedGhost({ mood, size = 104 }: AnimatedGhostProps) {
+export function AnimatedGhost({ mood, size = 72 }: AnimatedGhostProps) {
   // Everything that is not the SVG scales with the ghost: 150 was the size the
   // letters were first drawn for.
   const scale = size / 150;
