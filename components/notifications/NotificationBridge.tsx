@@ -47,7 +47,10 @@ export function NotificationBridge() {
         await requestNotificationPermission();
       }
       if (!cancelled) await syncSchedule(subjects, settings);
-    })();
+    })().catch(() => {
+      // Reminders are a convenience: if the system refuses them, the app
+      // carries on without rather than surfacing an error.
+    });
 
     return () => {
       cancelled = true;

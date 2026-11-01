@@ -1,11 +1,19 @@
+import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { timeToMinutes } from '@/lib/date';
 import type { Settings, Subject } from '@/lib/types';
 
-/** Everything here is a no-op on web, which has no scheduled local notifications. */
-export const notificationsSupported = Platform.OS !== 'web';
+/**
+ * Everything here is a no-op on web, which has no scheduled local
+ * notifications, and in Expo Go on Android, which dropped notification support
+ * (its channel module fails with a NullPointerException) — a development or
+ * release build is needed there.
+ */
+export const notificationsSupported =
+  Platform.OS !== 'web' &&
+  !(Platform.OS === 'android' && Constants.executionEnvironment === ExecutionEnvironment.StoreClient);
 
 export const CHECKIN_CATEGORY = 'sumi.checkin';
 export const ACTION_MISSED = 'missed';
@@ -54,7 +62,9 @@ async function ensureAndroidChannel() {
   await Notifications.setNotificationChannelAsync('aulas', {
     name: 'Aulas',
     importance: Notifications.AndroidImportance.HIGH,
-    sound: 'default',
+    // No `sound`: leaving it out is how the channel gets the system default.
+    // Passing 'default' makes the native side look for a raw resource of that
+    // name instead, and the call was rejected with a NullPointerException.
   });
 }
 

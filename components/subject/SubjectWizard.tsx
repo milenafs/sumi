@@ -14,11 +14,17 @@ import { TextButton } from '@/components/ui/TextButton';
 import { Palette, Spacing, Type } from '@/constants/theme';
 import type { CatalogSubject } from '@/lib/catalog';
 import { WEEKDAY_NAMES } from '@/lib/date';
-import { formatFaults } from '@/lib/faults';
+import {
+  SEMESTER_WEEKS,
+  defaultAllowedFaults,
+  formatFaults,
+  totalMeetings,
+} from '@/lib/faults';
 import { useSubjects } from '@/store/subjects';
 
-const STEPS = ['Buscar', 'Dados', 'Horários', 'Confirmar'] as const;
-type Step = 0 | 1 | 2 | 3;
+const STEPS = ['Buscar', 'Dados', 'Horários', 'Faltas', 'Confirmar'] as const;
+type Step = 0 | 1 | 2 | 3 | 4;
+const LAST_STEP: Step = 4;
 
 export type SubjectWizardProps = {
   onSubmit: (draft: SubjectDraft) => void;
@@ -26,9 +32,10 @@ export type SubjectWizardProps = {
 
 /**
  * Adding a subject, one question at a time: find it in the catalogue, check
- * the data and the fault limit, set the schedule, then look it over before
- * creating it. Picking from the catalogue fills everything in, so the common
- * path is a search and three taps on "Continuar".
+ * the data, set the schedule, set the fault limit (which depends on that
+ * schedule), then look it over before creating it. Picking from the catalogue
+ * fills everything in, so the common path is a search and a few taps on
+ * "Continuar".
  */
 export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
   const { findSubjectByCode } = useSubjects();
@@ -36,7 +43,7 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
   const [step, setStep] = useState<Step>(0);
 
   const back = () => setStep((current) => Math.max(current - 1, 0) as Step);
-  const next = () => setStep((current) => Math.min(current + 1, 3) as Step);
+  const next = () => setStep((current) => Math.min(current + 1, LAST_STEP) as Step);
 
   // The Android back button steps back through the flow rather than leaving it.
   useEffect(() => {
@@ -103,17 +110,6 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
               onChangeText={draft.setProfessor}
               placeholder="—"
             />
-            <Field
-              label="Faltas permitidas"
-              hint={
-                hasMeetings
-                  ? `${formatFaults(draft.maxFaultPercent)}% das aulas do semestre, calculado a partir dos horários. Mude se a sua matéria tiver outro limite.`
-                  : `Calculado quando você adicionar os horários (${formatFaults(draft.maxFaultPercent)}% das aulas). Pode digitar o seu agora, se já souber.`
-              }
-              value={draft.allowedValue}
-              onChangeText={draft.setAllowedOverride}
-              keyboardType="numeric"
-            />
           </View>
         ) : null}
 
@@ -128,6 +124,26 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
         ) : null}
 
         {step === 3 ? (
+          <View style={styles.fields}>
+            <StepTitle
+              title="Quantas faltas você pode ter?"
+              hint="A falta é contada por dia de aula: se você falta num dia em que a matéria tem aula, é 1 falta — mesmo que a aula dure duas horas."
+            />
+            <Field
+              label="Faltas permitidas"
+              hint={
+                hasMeetings
+                  ? `${draft.meetings.length} ${draft.meetings.length === 1 ? 'aula' : 'aulas'} por semana × ${SEMESTER_WEEKS} semanas = ${totalMeetings(draft.meetings)} dias de aula no semestre. ${formatFaults(draft.maxFaultPercent)}% disso dá ${formatFaults(defaultAllowedFaults(draft.meetings, draft.maxFaultPercent))} faltas. Mude se a sua matéria tiver outro limite.`
+                  : `Sem horários não dá para calcular. Digite o limite da sua matéria, se já souber — o padrão é ${formatFaults(draft.maxFaultPercent)}% das aulas.`
+              }
+              value={draft.allowedValue}
+              onChangeText={draft.setAllowedOverride}
+              keyboardType="numeric"
+            />
+          </View>
+        ) : null}
+
+        {step === 4 ? (
           <View style={styles.fields}>
             <StepTitle
               title="Tudo certo?"
@@ -163,7 +179,7 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
           and the system back button leaves. */}
       {step > 0 ? (
         <View style={styles.actions}>
-          {step < 3 ? (
+          {step < LAST_STEP ? (
             <Button label="Continuar" onPress={next} disabled={step === 1 && !draft.isComplete} />
           ) : (
             <Button label="Criar matéria" onPress={() => onSubmit(draft.toDraft())} />

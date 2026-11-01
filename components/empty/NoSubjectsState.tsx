@@ -27,14 +27,13 @@ export function NoSubjectsState({ onAdd }: { onAdd: () => void }) {
 }
 
 const styles = StyleSheet.create({
-  // Fills what is left under the header and centres the content in it, so the
-  // ghost never crowds the top — the bottom padding offsets the tab bar.
+  // Fills what is left between the header and the tab bar and centres the
+  // content in it.
   wrapper: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     gap: Spacing.lg,
-    paddingBottom: 48,
     paddingHorizontal: Spacing.lg,
   },
   text: {

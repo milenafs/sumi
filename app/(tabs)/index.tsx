@@ -21,12 +21,10 @@ import {
   classesOn,
   daysUntil,
   isHappeningNow,
-  nextClass,
   upcomingDays,
   weekdaysWithClasses,
 } from '@/lib/agenda';
 import {
-  WEEKDAY_NAMES,
   fromISODate,
   minutesToTime,
   timeToMinutes,
@@ -107,8 +105,6 @@ export default function HomeScreen() {
     if (!settings.swipeHintSeen) updateSettings({ swipeHintSeen: true });
   };
 
-  const next = nextClass(subjects, days[0]);
-
   const openSubject = (id: string) => router.push({ pathname: '/subject/[id]', params: { id } });
 
   const renderRow = (item: (typeof items)[number], index: number) => {
@@ -119,12 +115,13 @@ export default function HomeScreen() {
       missed: item.missed,
       showTime: false,
       onPress: () => openSubject(item.subject.id),
+      // On the card itself, so its shadow fades in with it.
+      entering: FadeInDown.delay(index * 60).duration(280),
     };
 
     return (
       <Animated.View
         key={`${item.subject.id}-${item.meeting.start}`}
-        entering={FadeInDown.delay(index * 60).duration(280)}
         layout={LinearTransition.duration(260)}>
         <AgendaRow
           start={item.meeting.start}
@@ -189,19 +186,6 @@ export default function HomeScreen() {
           <NoClassesToday
             isToday={isToday}
             dayPhrase={DAY_PHRASE[selectedDate.getDay()]}
-            next={
-              next
-                ? {
-                    text: `Próxima aula: ${WEEKDAY_NAMES[next.meeting.weekday]}, ${next.meeting.start} · ${next.subject.code}`,
-                    // Only offered while that day is on the strip.
-                    goLabel:
-                      next.inDays <= 6 ? `Ver ${WEEKDAY_NAMES[next.meeting.weekday]}` : undefined,
-                    onGo: next.inDays <= 6 ? () => select(next.inDays) : undefined,
-                  }
-                : {
-                    text: 'Cadastre os horários das matérias para vê-las na agenda.',
-                  }
-            }
           />
         ) : (
           <View style={styles.agenda}>
