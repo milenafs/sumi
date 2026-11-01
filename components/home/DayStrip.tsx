@@ -1,9 +1,12 @@
 import { Pressable, StyleSheet, View } from 'react-native';
+import Svg, { Circle } from 'react-native-svg';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Type } from '@/constants/theme';
 import { WEEKDAY_SHORT } from '@/lib/date';
 import type { Weekday } from '@/lib/types';
+
+const DOT = 6;
 
 export type DayStripProps = {
   /** The days to show, starting with today. */
@@ -48,7 +51,19 @@ export function DayStrip({ days, selected, withClasses, onSelect }: DayStripProp
                 {date.getDate()}
               </AppText>
             </View>
-            <View style={[styles.dot, hasClasses && (active ? styles.dotActive : styles.dotOn)]} />
+            {/* A drawn circle: a 5dp View with a radius came out square on some phones. */}
+            <View style={styles.dot}>
+              {hasClasses ? (
+                <Svg width={DOT} height={DOT} viewBox={`0 0 ${DOT} ${DOT}`}>
+                  <Circle
+                    cx={DOT / 2}
+                    cy={DOT / 2}
+                    r={DOT / 2}
+                    fill={active ? Palette.onBrand : 'rgba(255,255,255,0.7)'}
+                  />
+                </Svg>
+              ) : null}
+            </View>
           </Pressable>
         );
       })}
@@ -79,6 +94,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 17,
+    // Always has a background, so toggling it only changes the colour. Adding
+    // one later can leave the corners square on Android.
+    backgroundColor: 'transparent',
+    overflow: 'hidden',
   },
   numberActive: {
     backgroundColor: Palette.onBrand,
@@ -92,15 +111,7 @@ const styles = StyleSheet.create({
   },
   // Always takes up its space, so the strip doesn't jump between days.
   dot: {
-    width: 5,
-    height: 5,
-    borderRadius: 3,
-    backgroundColor: 'transparent',
-  },
-  dotOn: {
-    backgroundColor: 'rgba(255,255,255,0.7)',
-  },
-  dotActive: {
-    backgroundColor: Palette.onBrand,
+    width: DOT,
+    height: DOT,
   },
 });
