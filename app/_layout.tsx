@@ -48,7 +48,6 @@ export default function RootLayout() {
         <ThemeProvider value={navigationTheme}>
           <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', animationDuration: 260 }}>
             <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="profile/edit" />
             <Stack.Screen name="settings" />
             <Stack.Screen name="subject/new" />
             <Stack.Screen name="subject/[id]/index" />

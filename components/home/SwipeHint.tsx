@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeOut } from 'react-native-reanimated';
 
 import { AppText } from '@/components/ui/AppText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
+import { TextButton } from '@/components/ui/TextButton';
 import { Palette, Radius, withAlpha } from '@/constants/theme';
 
 /**
@@ -29,16 +30,7 @@ export function SwipeHint({ onDismiss }: { onDismiss: () => void }) {
         </AppText>
       </View>
 
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Entendi, fechar a dica"
-        hitSlop={10}
-        onPress={onDismiss}
-        style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-        <AppText weight="semibold" style={styles.buttonLabel}>
-          Entendi
-        </AppText>
-      </Pressable>
+      <TextButton label="Entendi" onPress={onDismiss} />
     </Animated.View>
   );
 }
@@ -72,18 +64,5 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 15,
     color: Palette.textMuted,
-  },
-  button: {
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 10,
-    backgroundColor: Palette.brandDeep,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  buttonLabel: {
-    fontSize: 12,
-    color: Palette.onBrand,
   },
 });

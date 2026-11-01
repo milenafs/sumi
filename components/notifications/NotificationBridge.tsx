@@ -6,6 +6,7 @@ import {
   ACTION_MISSED,
   configureNotifications,
   notificationsSupported,
+  requestNotificationPermission,
   syncSchedule,
   type NotificationData,
 } from '@/lib/notifications';
@@ -31,9 +32,26 @@ export function NotificationBridge() {
     };
   });
 
+  // The switches start on, so the system permission is asked for up front, on
+  // launch — once, not on every edit.
+  const asked = useRef(false);
+
   useEffect(() => {
     if (!ready || !notificationsSupported) return;
-    void syncSchedule(subjects, settings);
+    let cancelled = false;
+
+    (async () => {
+      const wanted = settings.remindBefore || settings.askAfter;
+      if (wanted && !asked.current) {
+        asked.current = true;
+        await requestNotificationPermission();
+      }
+      if (!cancelled) await syncSchedule(subjects, settings);
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, [ready, subjects, settings]);
 
   useEffect(() => {

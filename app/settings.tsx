@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
 import { useCallback, useEffect, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -19,14 +18,17 @@ import { subscribeCatalog } from '@/lib/catalog';
 import { getCatalogInfo, syncCatalog, type CatalogInfo } from '@/lib/catalogUpdate';
 import { formatDayMonth } from '@/lib/date';
 import { DEFAULT_MAX_FAULT_PERCENT } from '@/lib/faults';
-import { notificationsSupported, requestNotificationPermission } from '@/lib/notifications';
+import {
+  notificationsGranted,
+  notificationsSupported,
+  requestNotificationPermission,
+} from '@/lib/notifications';
 import type { AppData } from '@/lib/types';
 import { useSubjects } from '@/store/subjects';
 
 const BUG_REPORT_URL = 'https://forms.gle/hR42zMPvucM31Aqg8';
 
 export default function SettingsScreen() {
-  const router = useRouter();
   const insets = useSafeAreaInsets();
   const { subjects, absences, profile, settings, updateSettings, replaceAll } = useSubjects();
   const [notice, setNotice] = useState<string | null>(null);
@@ -49,6 +51,17 @@ export default function SettingsScreen() {
     });
     return unsubscribe;
   }, [refreshCatalog]);
+
+  // The switches start on, but the system may have refused the permission —
+  // say so rather than show a switch that quietly does nothing.
+  useEffect(() => {
+    if (!notificationsSupported) return;
+    void notificationsGranted().then((granted) => {
+      if (!granted && (settings.remindBefore || settings.askAfter)) {
+        setNotice('Ative as notificações do Sumi nas configurações do celular para receber os avisos.');
+      }
+    });
+  }, [settings.remindBefore, settings.askAfter]);
 
   const downloadCatalog = async () => {
     setCatalogState('working');
@@ -244,8 +257,6 @@ export default function SettingsScreen() {
               }}
             />
           </InfoCard>
-
-          <TextButton label="Voltar" tone="muted" onPress={() => router.back()} />
 
           <ConfirmDialog
             visible={pendingImport !== null}

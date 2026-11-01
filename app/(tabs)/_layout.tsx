@@ -1,7 +1,7 @@
 import { Tabs } from "expo-router";
 import React from "react";
 
-import { FloatingTabBar } from "@/components/ui/FloatingTabBar";
+import { BottomTabBar } from "@/components/ui/BottomTabBar";
 import { IconSymbol } from "@/components/ui/IconSymbol";
 import { Palette } from "@/constants/theme";
 
@@ -17,14 +17,14 @@ export default function TabLayout() {
         headerShown: false,
         animation: 'fade',
       }}
-      tabBar={(props) => <FloatingTabBar {...props} />}
+      tabBar={(props) => <BottomTabBar {...props} />}
     >
       <Tabs.Screen
         name="index"
         options={{
           title: "Home",
           tabBarIcon: ({ color }) => (
-            <IconSymbol size={25} name="house.fill" color={iconColor(color)} />
+            <IconSymbol size={20} name="house.fill" color={iconColor(color)} />
           ),
         }}
       />
@@ -33,7 +33,7 @@ export default function TabLayout() {
         options={{
           title: "Perfil",
           tabBarIcon: ({ color }) => (
-            <IconSymbol size={25} name="person.fill" color={iconColor(color)} />
+            <IconSymbol size={20} name="person.fill" color={iconColor(color)} />
           ),
         }}
       />

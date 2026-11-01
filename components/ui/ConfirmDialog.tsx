@@ -1,7 +1,8 @@
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
-import { Palette } from '@/constants/theme';
+import { Button } from '@/components/ui/Button';
+import { Palette, Type } from '@/constants/theme';
 
 export type ConfirmDialogProps = {
   visible: boolean;
@@ -37,28 +38,24 @@ export function ConfirmDialog({
       <Pressable style={styles.scrim} onPress={onCancel}>
         {/* Swallow presses inside the card so they don't dismiss it. */}
         <Pressable style={styles.card} onPress={() => {}}>
-          <AppText weight="bold" style={styles.title}>
+          <AppText weight="semibold" style={styles.title}>
             {title}
           </AppText>
           <AppText style={styles.message}>{message}</AppText>
 
           <View style={styles.actions}>
-            <Pressable
-              accessibilityRole="button"
+            <Button
+              label={cancelLabel}
+              variant="outline"
               onPress={onCancel}
-              style={({ pressed }) => [styles.button, styles.cancel, pressed && styles.pressed]}>
-              <AppText weight="semibold" style={[styles.buttonLabel, styles.cancelLabel]}>
-                {cancelLabel}
-              </AppText>
-            </Pressable>
-            <Pressable
-              accessibilityRole="button"
+              style={styles.action}
+            />
+            <Button
+              label={confirmLabel}
+              variant="danger"
               onPress={onConfirm}
-              style={({ pressed }) => [styles.button, styles.confirm, pressed && styles.pressed]}>
-              <AppText weight="semibold" style={[styles.buttonLabel, styles.confirmLabel]}>
-                {confirmLabel}
-              </AppText>
-            </Pressable>
+              style={styles.action}
+            />
           </View>
         </Pressable>
       </Pressable>
@@ -77,51 +74,27 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 320,
-    gap: 10,
-    padding: 20,
-    borderRadius: 16,
+    gap: 12,
+    padding: 24,
+    borderRadius: 28,
     backgroundColor: Palette.surface,
   },
+  // Material 3 dialog: Headline Small over Body Medium.
   title: {
-    fontSize: 16,
-    textAlign: 'center',
+    ...Type.headlineSmall,
     color: Palette.text,
   },
   message: {
-    fontSize: 12,
-    textAlign: 'center',
+    ...Type.bodyMedium,
     color: Palette.textMuted,
   },
   actions: {
     flexDirection: 'row',
-    gap: 12,
-    marginTop: 6,
+    gap: 8,
+    marginTop: 8,
   },
-  button: {
+  action: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 10,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: Palette.danger,
-  },
-  cancel: {
-    backgroundColor: Palette.surface,
-  },
-  confirm: {
-    backgroundColor: Palette.danger,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  buttonLabel: {
-    fontSize: 14,
-  },
-  cancelLabel: {
-    color: Palette.danger,
-  },
-  confirmLabel: {
-    color: Palette.onBrand,
+    paddingHorizontal: 12,
   },
 });

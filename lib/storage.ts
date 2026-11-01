@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { DEFAULT_MAX_FAULT_PERCENT } from './faults';
+import { assignMissingColors } from './subjectColors';
 import type { AppData } from './types';
 
 const STORAGE_KEY = 'sumi:v1';
@@ -10,8 +11,11 @@ export const emptyData: AppData = {
   absences: [],
   profile: { ra: '', name: '', course: '', entryYear: '' },
   settings: {
-    remindBefore: false,
-    askAfter: false,
+    // On from the start. The system permission is asked for on first launch
+    // (see NotificationBridge); until it is granted, nothing is scheduled and
+    // Configurações says so.
+    remindBefore: true,
+    askAfter: true,
     maxFaultPercent: DEFAULT_MAX_FAULT_PERCENT,
     swipeHintSeen: false,
   },
@@ -23,7 +27,8 @@ export async function loadData(): Promise<AppData> {
     if (!raw) return emptyData;
     const parsed = JSON.parse(raw) as Partial<AppData>;
     return {
-      subjects: parsed.subjects ?? [],
+      // Subjects saved before they had colours get one now.
+      subjects: assignMissingColors(parsed.subjects ?? []),
       absences: parsed.absences ?? [],
       profile: { ...emptyData.profile, ...parsed.profile },
       // Blobs written before notifications existed have no settings.

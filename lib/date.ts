@@ -65,15 +65,19 @@ export function timeToMinutes(time: string): number {
   return (hours || 0) * 60 + (minutes || 0);
 }
 
-/** Keeps a time field in "HH:MM" shape as the student types. */
-export function maskTime(text: string): string {
-  const digits = text.replace(/\D/g, '').slice(0, 4);
-  if (digits.length <= 2) return digits;
-  return `${digits.slice(0, 2)}:${digits.slice(2)}`;
-}
-
 /** "Qua · 21 de Outubro" */
 export function formatWeekdayDayMonth(iso: string): string {
   const date = fromISODate(iso);
   return `${WEEKDAY_SHORT[date.getDay()]} · ${date.getDate()} de ${MONTH_NAMES[date.getMonth()]}`;
+}
+
+/** Minutes since midnight -> "08:30". Wraps past 24:00 so callers needn't clamp. */
+export function minutesToTime(total: number): string {
+  const wrapped = ((Math.round(total) % 1440) + 1440) % 1440;
+  return `${pad(Math.floor(wrapped / 60))}:${pad(wrapped % 60)}`;
+}
+
+/** "08:00" + 120 -> "10:00", stopping at 23:59 instead of wrapping into the next day. */
+export function addMinutesToTime(time: string, minutes: number): string {
+  return minutesToTime(Math.min(timeToMinutes(time) + minutes, 23 * 60 + 59));
 }

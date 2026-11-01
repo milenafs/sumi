@@ -32,6 +32,8 @@ const MAPPING = {
   'note.text': 'edit-note',
   'exclamationmark.bubble': 'bug-report',
   gearshape: 'settings',
+  'ellipsis.vertical': 'more-vert',
+  clock: 'schedule',
   'hand.draw': 'swipe',
   'arrow.down.circle': 'file-download',
   'tray.and.arrow.up': 'upload',

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
@@ -23,6 +23,8 @@ export function FaultHistory({ absences, onAdd, onRemove, onNote }: FaultHistory
   const [picking, setPicking] = useState(false);
   const [pending, setPending] = useState<Absence | null>(null);
   const [noting, setNoting] = useState<Absence | null>(null);
+  // A day can only be missed once, so days with a fault are off the calendar.
+  const takenDates = useMemo(() => new Set(absences.map((absence) => absence.date)), [absences]);
 
   return (
     <View style={styles.wrapper}>
@@ -79,9 +81,7 @@ export function FaultHistory({ absences, onAdd, onRemove, onNote }: FaultHistory
         visible={pending !== null}
         title="Excluir falta"
         message={
-          pending
-            ? `A falta registrada em ${formatDayMonth(pending.date)} será removida.`
-            : ''
+          pending ? `A falta registrada em ${formatDayMonth(pending.date)} será removida.` : ''
         }
         onCancel={() => setPending(null)}
         onConfirm={() => {
@@ -107,6 +107,7 @@ export function FaultHistory({ absences, onAdd, onRemove, onNote }: FaultHistory
         visible={picking}
         title="Adicionar falta"
         maxDate={new Date()}
+        takenDates={takenDates}
         onCancel={() => setPicking(false)}
         onSelect={(date) => {
           setPicking(false);

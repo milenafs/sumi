@@ -5,8 +5,9 @@ import { AppText } from '@/components/ui/AppText';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { TextButton } from '@/components/ui/TextButton';
+import { TimePickerDialog } from '@/components/ui/TimePickerDialog';
 import { CardShadow, Fonts, InputReset, Palette, Radius } from '@/constants/theme';
-import { WEEKDAY_NAMES, WEEKDAY_SHORT, maskTime } from '@/lib/date';
+import { WEEKDAY_NAMES, WEEKDAY_SHORT, addMinutesToTime, timeToMinutes } from '@/lib/date';
 import type { Meeting, Weekday } from '@/lib/types';
 
 export type MeetingsEditorProps = {
@@ -20,8 +21,27 @@ export function MeetingsEditor({ meetings, onChange }: MeetingsEditorProps) {
   const [pendingIndex, setPendingIndex] = useState<number | null>(null);
   const pending = pendingIndex === null ? null : meetings[pendingIndex];
 
+  // Which time field is being picked, if any.
+  const [picker, setPicker] = useState<{ index: number; field: 'start' | 'end' } | null>(null);
+  const pickerMeeting = picker ? meetings[picker.index] : undefined;
+
   const update = (index: number, patch: Partial<Meeting>) => {
     onChange(meetings.map((meeting, i) => (i === index ? { ...meeting, ...patch } : meeting)));
+  };
+
+  const chooseTime = (index: number, field: 'start' | 'end', time: string) => {
+    const meeting = meetings[index];
+    if (field === 'end') {
+      update(index, { end: time });
+      return;
+    }
+    // Moving the start past the end would leave a class that ends before it
+    // begins — push the end along, keeping the usual two-hour length.
+    const endsTooEarly = timeToMinutes(meeting.end) <= timeToMinutes(time);
+    update(
+      index,
+      endsTooEarly ? { start: time, end: addMinutesToTime(time, 120) } : { start: time },
+    );
   };
 
   return (
@@ -62,32 +82,16 @@ export function MeetingsEditor({ meetings, onChange }: MeetingsEditorProps) {
           </View>
 
           <View style={styles.row}>
-            <View style={styles.time}>
-              <AppText style={styles.label}>Início</AppText>
-              <TextInput
-                value={meeting.start}
-                onChangeText={(text) => update(index, { start: maskTime(text) })}
-                placeholder="08:00"
-                placeholderTextColor={Palette.textMuted}
-                underlineColorAndroid="transparent"
-                keyboardType="number-pad"
-                maxLength={5}
-                style={[styles.input, InputReset]}
-              />
-            </View>
-            <View style={styles.time}>
-              <AppText style={styles.label}>Fim</AppText>
-              <TextInput
-                value={meeting.end}
-                onChangeText={(text) => update(index, { end: maskTime(text) })}
-                placeholder="10:00"
-                placeholderTextColor={Palette.textMuted}
-                underlineColorAndroid="transparent"
-                keyboardType="number-pad"
-                maxLength={5}
-                style={[styles.input, InputReset]}
-              />
-            </View>
+            <TimeField
+              label="Início"
+              value={meeting.start}
+              onPress={() => setPicker({ index, field: 'start' })}
+            />
+            <TimeField
+              label="Fim"
+              value={meeting.end}
+              onPress={() => setPicker({ index, field: 'end' })}
+            />
             <View style={styles.place}>
               <AppText style={styles.label}>Local</AppText>
               <TextInput
@@ -103,6 +107,20 @@ export function MeetingsEditor({ meetings, onChange }: MeetingsEditorProps) {
           </View>
         </View>
       ))}
+
+      <TimePickerDialog
+        // Keyed so each opening starts from the time being edited.
+        key={picker ? `${picker.index}-${picker.field}` : 'closed'}
+        visible={picker !== null}
+        title={picker?.field === 'end' ? 'Horário de término' : 'Horário de início'}
+        value={pickerMeeting ? pickerMeeting[picker!.field] : '08:00'}
+        after={picker?.field === 'end' && pickerMeeting ? pickerMeeting.start : undefined}
+        onCancel={() => setPicker(null)}
+        onSelect={(time) => {
+          if (picker) chooseTime(picker.index, picker.field, time);
+          setPicker(null);
+        }}
+      />
 
       <ConfirmDialog
         visible={pending != null}
@@ -127,6 +145,31 @@ export function MeetingsEditor({ meetings, onChange }: MeetingsEditorProps) {
         onPress={() => onChange([...meetings, { ...emptyMeeting }])}
       />
     </View>
+  );
+}
+
+/** Looks like the other fields, but a tap opens the time picker instead of the keyboard. */
+function TimeField({
+  label,
+  value,
+  onPress,
+}: {
+  label: string;
+  value: string;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${label}: ${value}. Toque para mudar`}
+      onPress={onPress}
+      style={({ pressed }) => [styles.time, pressed && styles.timePressed]}>
+      <AppText style={styles.label}>{label}</AppText>
+      <View style={styles.timeValue}>
+        <AppText style={styles.timeText}>{value}</AppText>
+        <IconSymbol name="clock" size={14} color={Palette.muted} />
+      </View>
+    </Pressable>
   );
 }
 
@@ -182,7 +225,23 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   time: {
-    width: 62,
+    width: 78,
+  },
+  timePressed: {
+    opacity: 0.6,
+  },
+  timeValue: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 4,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: Palette.muted,
+  },
+  timeText: {
+    fontFamily: Fonts.regular,
+    fontSize: 15,
+    color: Palette.text,
   },
   place: {
     flex: 1,

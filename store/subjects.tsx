@@ -10,6 +10,8 @@ import React, {
 
 import { todayISO } from '@/lib/date';
 import { faultCount } from '@/lib/faults';
+import { findSubjectByCode } from '@/lib/subjectCode';
+import { nextColor } from '@/lib/subjectColors';
 import { createId, emptyData, loadData, saveData } from '@/lib/storage';
 import type { AppData, Absence, Profile, Settings, Subject } from '@/lib/types';
 
@@ -25,6 +27,9 @@ type SubjectsContextValue = {
   faultsOf: (subjectId: string) => number;
   absencesOf: (subjectId: string) => Absence[];
   hasAbsenceOn: (subjectId: string, date: string) => boolean;
+  /** The subject already using this code, if any (`exceptId` skips one — the one being edited). */
+  findSubjectByCode: (code: string, exceptId?: string) => Subject | undefined;
+  /** Returns the existing subject, unchanged, when the code is already taken. */
   addSubject: (draft: SubjectDraft) => Subject;
   updateSubject: (id: string, patch: Partial<SubjectDraft>) => void;
   removeSubject: (id: string) => void;
@@ -80,30 +85,51 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
 
   const hasAbsenceOn = useCallback(
     (subjectId: string, date: string) =>
-      data.absences.some(
-        (absence) => absence.subjectId === subjectId && absence.date === date,
-      ),
+      data.absences.some((absence) => absence.subjectId === subjectId && absence.date === date),
     [data.absences],
   );
 
-  const addSubject = useCallback((draft: SubjectDraft) => {
-    const subject: Subject = {
-      ...draft,
-      id: createId(),
-      archived: false,
-      createdAt: new Date().toISOString(),
-    };
-    setData((current) => ({ ...current, subjects: [...current.subjects, subject] }));
-    return subject;
-  }, []);
+  const findByCode = useCallback(
+    (code: string, exceptId?: string) => findSubjectByCode(data.subjects, code, exceptId),
+    [data.subjects],
+  );
+
+  // One subject per code. The screens explain why before it gets here; this
+  // is the backstop that keeps the data right whatever calls it.
+  const addSubject = useCallback(
+    (draft: SubjectDraft) => {
+      const existing = findSubjectByCode(data.subjects, draft.code);
+      if (existing) return existing;
+
+      const subject: Subject = {
+        ...draft,
+        id: createId(),
+        archived: false,
+        // A colour nobody else has, so the new subject stands out from the rest.
+        color: draft.color ?? nextColor(data.subjects.map((existing) => existing.color)),
+        createdAt: new Date().toISOString(),
+      };
+      setData((current) => ({ ...current, subjects: [...current.subjects, subject] }));
+      return subject;
+    },
+    [data.subjects],
+  );
 
   const updateSubject = useCallback((id: string, patch: Partial<SubjectDraft>) => {
-    setData((current) => ({
-      ...current,
-      subjects: current.subjects.map((subject) =>
-        subject.id === id ? { ...subject, ...patch } : subject,
-      ),
-    }));
+    setData((current) => {
+      // Renaming onto another subject's code would make two of them: that part
+      // of the patch is dropped, the rest still applies.
+      const { code, ...rest } = patch;
+      const clash = code ? findSubjectByCode(current.subjects, code, id) : undefined;
+      const safe = clash ? rest : patch;
+
+      return {
+        ...current,
+        subjects: current.subjects.map((subject) =>
+          subject.id === id ? { ...subject, ...safe } : subject,
+        ),
+      };
+    });
   }, []);
 
   const removeSubject = useCallback((id: string) => {
@@ -123,14 +149,24 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
+  // A class can only be missed on a day that has happened, and only once per
+  // subject. Checked against the latest state, so two quick swipes or a
+  // notification answer can't double-count. ISO dates compare as plain text.
   const addAbsence = useCallback((subjectId: string, date = todayISO()) => {
-    setData((current) => ({
-      ...current,
-      absences: [
-        ...current.absences,
-        { id: createId(), subjectId, date, createdAt: new Date().toISOString() },
-      ],
-    }));
+    if (date > todayISO()) return;
+    setData((current) => {
+      const already = current.absences.some(
+        (absence) => absence.subjectId === subjectId && absence.date === date,
+      );
+      if (already) return current;
+      return {
+        ...current,
+        absences: [
+          ...current.absences,
+          { id: createId(), subjectId, date, createdAt: new Date().toISOString() },
+        ],
+      };
+    });
   }, []);
 
   const removeAbsence = useCallback((absenceId: string) => {
@@ -191,6 +227,7 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
       faultsOf,
       absencesOf,
       hasAbsenceOn,
+      findSubjectByCode: findByCode,
       addSubject,
       updateSubject,
       removeSubject,
@@ -210,6 +247,7 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
       faultsOf,
       absencesOf,
       hasAbsenceOn,
+      findByCode,
       addSubject,
       updateSubject,
       removeSubject,

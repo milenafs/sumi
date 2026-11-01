@@ -21,10 +21,22 @@ export type ClassCardProps = {
   meeting?: Meeting;
   /** Marked as missed today: the whole card goes grey, per the design. */
   missed?: boolean;
+  /**
+   * Show the time chip. The agenda prints the time in its own column beside
+   * the card, so it turns the chip off rather than say it twice.
+   */
+  showTime?: boolean;
   onPress?: () => void;
 };
 
-export function ClassCard({ subject, faults, meeting, missed = false, onPress }: ClassCardProps) {
+export function ClassCard({
+  subject,
+  faults,
+  meeting,
+  missed = false,
+  showTime = true,
+  onPress,
+}: ClassCardProps) {
   const status = statusFor(faults, subject.allowedFaults);
   const accent = missed ? Palette.muted : StatusPalette[status];
   const progress = faultProgress(faults, subject.allowedFaults);
@@ -66,8 +78,12 @@ export function ClassCard({ subject, faults, meeting, missed = false, onPress }:
                   filled={missed ? Palette.muted : undefined}
                 />
               ) : null}
-              {missed ? null : (
-                <Chip label={`${meeting.start}–${meeting.end}`} icon={clock} color={Palette.accent} />
+              {missed || !showTime ? null : (
+                <Chip
+                  label={`${meeting.start}–${meeting.end}`}
+                  icon={clock}
+                  color={Palette.accent}
+                />
               )}
             </View>
           ) : null}
