@@ -8,13 +8,11 @@ export type AgendaRowProps = {
   end: string;
   /** The class is on right now. */
   live?: boolean;
-  /** How far through the class it is (0–1) — set while it is under way, and the red line is drawn there. */
-  progress?: number;
   children: React.ReactNode;
 };
 
 /** One entry of the agenda: the time on the left, the class card beside it. */
-export function AgendaRow({ start, end, live = false, progress, children }: AgendaRowProps) {
+export function AgendaRow({ start, end, live = false, children }: AgendaRowProps) {
   return (
     <View style={styles.row}>
       <View style={styles.time}>
@@ -30,14 +28,7 @@ export function AgendaRow({ start, end, live = false, progress, children }: Agen
           </View>
         ) : null}
       </View>
-      <View style={styles.card}>
-        {children}
-        {progress !== undefined ? (
-          <View pointerEvents="none" style={[styles.nowLine, { top: `${progress * 100}%` }]}>
-            <View style={styles.nowDot} />
-          </View>
-        ) : null}
-      </View>
+      <View style={styles.card}>{children}</View>
     </View>
   );
 }
@@ -81,23 +72,5 @@ const styles = StyleSheet.create({
   },
   card: {
     flex: 1,
-  },
-  // Drawn over the card at the current moment of the class, like a calendar.
-  nowLine: {
-    position: 'absolute',
-    left: -6,
-    right: 0,
-    height: 2,
-    marginTop: -1,
-    backgroundColor: Palette.danger,
-  },
-  nowDot: {
-    position: 'absolute',
-    left: 0,
-    top: -3,
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: Palette.danger,
   },
 });

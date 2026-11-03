@@ -56,8 +56,6 @@ export type Settings = {
   askAfter: boolean;
   /** How much of a subject may be missed, in percent. 25 at Unicamp. */
   maxFaultPercent: number;
-  /** The Home tip about swiping a card has been seen — stop showing it. */
-  swipeHintSeen: boolean;
 };
 
 export type AppData = {

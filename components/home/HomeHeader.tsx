@@ -11,11 +11,9 @@ export type HomeHeaderProps = {
   isToday: boolean;
   /** The strip of days, drawn inside the header. */
   children?: React.ReactNode;
-  /** Sits at the right edge of the title row, e.g. an `OverflowMenu`. */
-  action?: React.ReactNode;
 };
 
-export function HomeHeader({ date, isToday, children, action }: HomeHeaderProps) {
+export function HomeHeader({ date, isToday, children }: HomeHeaderProps) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -28,7 +26,6 @@ export function HomeHeader({ date, isToday, children, action }: HomeHeaderProps)
         <AppText style={styles.date}>
           {isToday ? formatLongDate(date) : formatDayMonth(toISODate(date))}
         </AppText>
-        {action ? <View style={styles.action}>{action}</View> : null}
       </View>
       {children}
     </View>
@@ -48,13 +45,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: 10,
-  },
-  action: {
-    // Pushed to the edge; the negative margin keeps the 40dp touch target
-    // from making the row taller than the title.
-    marginLeft: 'auto',
-    marginVertical: -8,
-    alignSelf: 'center',
   },
   title: {
     ...Type.headlineSmall,

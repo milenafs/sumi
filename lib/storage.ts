@@ -17,7 +17,6 @@ export const emptyData: AppData = {
     remindBefore: true,
     askAfter: true,
     maxFaultPercent: DEFAULT_MAX_FAULT_PERCENT,
-    swipeHintSeen: false,
   },
 };
 

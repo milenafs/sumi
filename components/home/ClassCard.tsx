@@ -1,3 +1,4 @@
+import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -10,7 +11,7 @@ import Animated, {
 
 import { AppText } from '@/components/ui/AppText';
 import { Chip } from '@/components/ui/Chip';
-import { CardShadow, Palette, Radius, StatusPalette, Type, withAlpha } from '@/constants/theme';
+import { CardShadow, Palette, Radius, StatusPalette, Type } from '@/constants/theme';
 import { faultProgress, formatFaults, statusFor } from '@/lib/faults';
 import type { Meeting, Subject } from '@/lib/types';
 
@@ -32,6 +33,12 @@ export type ClassCardProps = {
   showTime?: boolean;
   onPress?: () => void;
   /**
+   * Today only: adds a Presente | Faltei selector to the card. Switching it
+   * to Faltei records the fault, back to Presente takes it away (the same call
+   * does both). Left out, the card is just for reading.
+   */
+  onToggleMissed?: () => void;
+  /**
    * How the card appears. It lives here, on the view that carries the shadow:
    * fade a parent instead and Android draws the shadow before the card.
    */
@@ -45,6 +52,7 @@ export function ClassCard({
   missed = false,
   showTime = true,
   onPress,
+  onToggleMissed,
   entering,
 }: ClassCardProps) {
   const status = statusFor(faults, subject.allowedFaults);
@@ -58,19 +66,24 @@ export function ClassCard({
   useEffect(() => {
     width.value = withTiming(progress, { duration: 320 });
   }, [progress, width]);
+  const toggle = () => {
+    void Haptics.selectionAsync();
+    onToggleMissed?.();
+  };
+
   const fill = useAnimatedStyle(() => ({
     width: `${Math.max(2, Math.round(width.value * 100))}%`,
   }));
 
   return (
-    <Animated.View entering={entering} style={[styles.card, missed && styles.cardMissed]}>
+    <Animated.View entering={entering} style={styles.card}>
+      {/* On the card itself, so it runs the full height whatever sits inside. */}
+      <View style={[styles.stripe, { backgroundColor: accent }]} />
+
       <Pressable
         accessibilityRole="button"
         onPress={onPress}
         style={({ pressed }) => pressed && styles.pressed}>
-        {/* The status reads from the edge of the card before anything else. */}
-        <View style={[styles.stripe, { backgroundColor: accent }]} />
-
         <View style={styles.body}>
           <View style={styles.info}>
             <AppText weight="semibold" numberOfLines={1} style={styles.code}>
@@ -82,13 +95,7 @@ export function ClassCard({
             {meeting ? (
               <View style={styles.chips}>
                 {meeting.location ? <Chip label={meeting.location} icon={locationPin} /> : null}
-                {missed ? (
-                  <View style={styles.missedPill}>
-                    <AppText weight="bold" style={styles.missedLabel}>
-                      FALTEI
-                    </AppText>
-                  </View>
-                ) : !showTime ? null : (
+                {!showTime ? null : (
                   <Chip
                     label={`${meeting.start}–${meeting.end}`}
                     icon={clock}
@@ -117,6 +124,35 @@ export function ClassCard({
         <View style={styles.track}>
           <Animated.View style={[styles.fill, fill, { backgroundColor: accent }]} />
         </View>
+
+        {onToggleMissed ? (
+          <View style={styles.selector}>
+            <Pressable
+              accessibilityRole="radio"
+              accessibilityLabel="Presente"
+              accessibilityState={{ selected: !missed }}
+              onPress={missed ? toggle : undefined}
+              style={[styles.option, !missed && styles.optionPresent]}>
+              <AppText
+                weight="semibold"
+                style={[styles.optionLabel, !missed && styles.optionLabelOn]}>
+                Presente
+              </AppText>
+            </Pressable>
+            <Pressable
+              accessibilityRole="radio"
+              accessibilityLabel="Faltei"
+              accessibilityState={{ selected: missed }}
+              onPress={missed ? undefined : toggle}
+              style={[styles.option, missed && styles.optionMissed]}>
+              <AppText
+                weight="semibold"
+                style={[styles.optionLabel, missed && styles.optionLabelOnDark]}>
+                Faltei
+              </AppText>
+            </Pressable>
+          </View>
+        ) : null}
       </Pressable>
     </Animated.View>
   );
@@ -131,19 +167,39 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     ...CardShadow,
   },
-  // Opaque, so the card still casts its shadow on Android.
-  cardMissed: {
-    backgroundColor: '#fdf2f1',
+  // Presente | Faltei: both sides always visible, the chosen one lit. Faltei is
+  // dark rather than red — red already means how many faults the subject has.
+  selector: {
+    flexDirection: 'row',
+    marginHorizontal: 14,
+    marginTop: 12,
+    padding: 3,
+    borderRadius: 999,
+    backgroundColor: Palette.background,
   },
-  missedPill: {
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: Radius.chip,
-    backgroundColor: withAlpha(StatusPalette.red, 0.14),
+  option: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 32,
+    borderRadius: 999,
   },
-  missedLabel: {
-    ...Type.labelSmall,
-    color: StatusPalette.red,
+  optionPresent: {
+    backgroundColor: Palette.surface,
+    ...CardShadow,
+  },
+  optionMissed: {
+    backgroundColor: '#37474f',
+  },
+  optionLabel: {
+    ...Type.labelLarge,
+    color: Palette.textMuted,
+  },
+  optionLabelOn: {
+    color: Palette.text,
+  },
+  optionLabelOnDark: {
+    color: Palette.onBrand,
   },
   pressed: {
     opacity: 0.9,
