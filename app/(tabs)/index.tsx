@@ -22,6 +22,7 @@ import {
   weekdaysWithClasses,
 } from '@/lib/agenda';
 import { fromISODate, toISODate, todayISO } from '@/lib/date';
+import { faultSlot } from '@/lib/faults';
 import type { Weekday } from '@/lib/types';
 import { useSubjects } from '@/store/subjects';
 
@@ -80,7 +81,7 @@ export default function HomeScreen() {
     () =>
       classesOn(subjects, selectedDate.getDay() as Weekday).map((item) => ({
         ...item,
-        missed: hasAbsenceOn(item.subject.id, selectedKey),
+        missed: hasAbsenceOn(item.subject.id, selectedKey, faultSlot(item.subject, item.meeting)),
       })),
     [subjects, selectedDate, selectedKey, hasAbsenceOn],
   );
@@ -118,8 +119,16 @@ export default function HomeScreen() {
               isToday
                 ? () =>
                     item.missed
-                      ? removeAbsenceOn(item.subject.id, selectedKey)
-                      : addAbsence(item.subject.id, selectedKey)
+                      ? removeAbsenceOn(
+                          item.subject.id,
+                          selectedKey,
+                          faultSlot(item.subject, item.meeting),
+                        )
+                      : addAbsence(
+                          item.subject.id,
+                          selectedKey,
+                          faultSlot(item.subject, item.meeting),
+                        )
                 : undefined
             }
           />
