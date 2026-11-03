@@ -4,6 +4,7 @@ export * from './Chip';
 export * from './ConfirmDialog';
 export * from './DatePickerDialog';
 export * from './Field';
+export * from './HeaderAction';
 export * from './IconButton';
 export * from './OverflowMenu';
 export * from './ScreenHeader';

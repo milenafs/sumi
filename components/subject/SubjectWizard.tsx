@@ -169,6 +169,7 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
                   <InfoRow
                     key={`${m.weekday}-${m.start}-${index}`}
                     label={WEEKDAY_NAMES[m.weekday]}
+                    noWrap
                     value={`${m.start}–${m.end}${m.location ? ` · ${m.location}` : ''}`}
                   />
                 ))

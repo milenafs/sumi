@@ -8,7 +8,7 @@ import { FaultMeter } from '@/components/subject/FaultMeter';
 import { InfoCard, InfoRow } from '@/components/subject/InfoCard';
 import { AppText } from '@/components/ui/AppText';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
-import { IconButton } from '@/components/ui/IconButton';
+import { HeaderAction } from '@/components/ui/HeaderAction';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { TextButton } from '@/components/ui/TextButton';
@@ -52,7 +52,18 @@ export default function SubjectScreen() {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader title="Visualizar Matéria" />
+      <ScreenHeader
+        title="Visualizar Matéria"
+        action={
+          <HeaderAction
+            icon="pencil"
+            label="Editar matéria"
+            onPress={() =>
+              router.push({ pathname: '/subject/[id]/edit', params: { id: subject.id } })
+            }
+          />
+        }
+      />
 
       <ScrollView
         bounces
@@ -68,13 +79,6 @@ export default function SubjectScreen() {
             </AppText>
             <AppText style={styles.name}>{subject.name}</AppText>
           </View>
-          <IconButton
-            icon="pencil"
-            label="Editar matéria"
-            onPress={() =>
-              router.push({ pathname: '/subject/[id]/edit', params: { id: subject.id } })
-            }
-          />
         </InfoCard>
 
         <SectionLabel>INFORMAÇÕES</SectionLabel>
@@ -93,6 +97,7 @@ export default function SubjectScreen() {
               <InfoRow
                 key={`${meeting.weekday}-${meeting.start}-${index}`}
                 label={WEEKDAY_NAMES[meeting.weekday]}
+                noWrap
                 value={`${meeting.start}–${meeting.end}${
                   meeting.location ? ` · ${meeting.location}` : ''
                 }`}

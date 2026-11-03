@@ -17,12 +17,21 @@ export function InfoCard({
  * One label/value pair. Rows are told apart by spacing and weight rather than
  * by rules — a stack of hairlines made the cards look like a table.
  */
-export function InfoRow({ label, value }: { label: string; value: React.ReactNode }) {
+export function InfoRow({
+  label,
+  value,
+  noWrap = false,
+}: {
+  label: string;
+  value: React.ReactNode;
+  /** Keep the value on one line (class times); it is cut short rather than wrapped. */
+  noWrap?: boolean;
+}) {
   return (
     <View style={styles.row}>
-      <AppText style={styles.label}>{label}</AppText>
+      <AppText style={[styles.label, noWrap && styles.labelFixed]}>{label}</AppText>
       {typeof value === 'string' || typeof value === 'number' ? (
-        <AppText weight="medium" style={styles.value}>
+        <AppText weight="medium" numberOfLines={noWrap ? 1 : undefined} style={styles.value}>
           {String(value)}
         </AppText>
       ) : (
@@ -53,6 +62,10 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     color: Palette.textMuted,
+  },
+  // Never squeezed by a long value, so a weekday keeps its own line.
+  labelFixed: {
+    flexShrink: 0,
   },
   value: {
     flexShrink: 1,
