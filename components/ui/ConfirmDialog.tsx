@@ -79,9 +79,11 @@ const styles = StyleSheet.create({
     borderRadius: 28,
     backgroundColor: Palette.surface,
   },
-  // Material 3 dialog: Headline Small over Body Medium.
+  // Dialog text: a 20sp title over Body Medium (14sp).
   title: {
-    ...Type.headlineSmall,
+    // 20sp: the title size of the usual Android alert dialog.
+    fontSize: 20,
+    lineHeight: 26,
     color: Palette.text,
   },
   message: {
