@@ -41,10 +41,18 @@ export function DayStrip({ days, selected, withClasses, onSelect }: DayStripProp
             }`}
             onPress={() => onSelect(index)}
             style={styles.day}>
-            <AppText style={[styles.weekday, active && styles.weekdayActive]}>
+            <AppText
+              weight={index === 0 ? 'bold' : 'regular'}
+              style={[styles.weekday, (active || index === 0) && styles.weekdayActive]}>
               {index === 0 ? 'Hoje' : WEEKDAY_SHORT[weekday]}
             </AppText>
-            <View style={[styles.number, active && styles.numberActive]}>
+            <View
+              style={[
+                styles.number,
+                // Today keeps a ring even when another day is selected.
+                index === 0 && !active && styles.numberToday,
+                active && styles.numberActive,
+              ]}>
               <AppText
                 weight="semibold"
                 style={[styles.numberLabel, active && styles.numberLabelActive]}>
@@ -98,6 +106,12 @@ const styles = StyleSheet.create({
     // one later can leave the corners square on Android.
     backgroundColor: 'transparent',
     overflow: 'hidden',
+    // Always there (transparent), so the ring on today doesn't shift the number.
+    borderWidth: 2,
+    borderColor: 'transparent',
+  },
+  numberToday: {
+    borderColor: Palette.onBrand,
   },
   numberActive: {
     backgroundColor: Palette.onBrand,
