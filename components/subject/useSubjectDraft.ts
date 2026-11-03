@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 
 import type { CatalogSubject } from '@/lib/catalog';
-import { defaultAllowedFaults, formatFaults } from '@/lib/faults';
-import type { Meeting, Subject } from '@/lib/types';
+import { defaultAllowedFaults, effectiveFaultMode, formatFaults, hasSplitDays } from '@/lib/faults';
+import type { FaultMode, Meeting, Subject } from '@/lib/types';
 import { useSubjects } from '@/store/subjects';
 
 export type SubjectDraft = Omit<Subject, 'id' | 'createdAt' | 'archived'>;
@@ -18,6 +18,8 @@ export function useSubjectDraft(initial?: Subject) {
   const [credits, setCredits] = useState(initial ? String(initial.credits) : '');
   const [professor, setProfessor] = useState(initial?.professor ?? '');
   const [meetings, setMeetings] = useState<Meeting[]>(initial?.meetings ?? []);
+  // How a day with several classes counts. Asked of the student only when it matters.
+  const [faultMode, setFaultModeState] = useState<FaultMode | undefined>(initial?.faultMode);
   // Only stop auto-filling once the student types their own limit.
   const [allowedOverride, setAllowedOverride] = useState<string | null>(
     initial ? formatFaults(initial.allowedFaults) : null,
@@ -37,9 +39,11 @@ export function useSubjectDraft(initial?: Subject) {
     }
   };
 
+  const split = hasSplitDays(meetings);
+  const effectiveMode = effectiveFaultMode(meetings, faultMode);
   const suggestedAllowed = useMemo(
-    () => defaultAllowedFaults(meetings, settings.maxFaultPercent),
-    [meetings, settings.maxFaultPercent],
+    () => defaultAllowedFaults(meetings, settings.maxFaultPercent, effectiveMode),
+    [meetings, settings.maxFaultPercent, effectiveMode],
   );
   const allowedValue = allowedOverride ?? formatFaults(suggestedAllowed);
 
@@ -52,6 +56,12 @@ export function useSubjectDraft(initial?: Subject) {
     ? `Você já tem ${duplicate.code} (${duplicate.name}). Cada matéria só pode ser cadastrada uma vez.`
     : undefined;
 
+  /** Picking how to count lets the suggested limit follow it again. */
+  const setFaultMode = (mode: FaultMode) => {
+    setFaultModeState(mode);
+    setAllowedOverride(null);
+  };
+
   const toDraft = (): SubjectDraft => ({
     code: code.trim().toUpperCase(),
     name: name.trim(),
@@ -59,6 +69,8 @@ export function useSubjectDraft(initial?: Subject) {
     professor: professor.trim() || undefined,
     meetings,
     allowedFaults: Number.isFinite(parsedAllowed) ? parsedAllowed : suggestedAllowed,
+    // Only meaningful when a day has several classes; otherwise both count the same.
+    faultMode: split ? faultMode : undefined,
   });
 
   return {
@@ -75,6 +87,14 @@ export function useSubjectDraft(initial?: Subject) {
     setMeetings,
     allowedValue,
     setAllowedOverride,
+    /** Some day has more than one class: the student must say how faults count. */
+    split,
+    faultMode,
+    /** How faults actually count for the schedule as it stands. */
+    effectiveMode,
+    setFaultMode,
+    /** The question applies and has not been answered. */
+    needsFaultMode: split && faultMode === undefined,
     applyCatalogSubject,
     /** Set when the code belongs to another subject: the message to show. */
     codeError,

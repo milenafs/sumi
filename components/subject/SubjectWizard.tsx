@@ -3,6 +3,7 @@ import { BackHandler, StyleSheet, View } from 'react-native';
 import Animated, { SlideInRight } from 'react-native-reanimated';
 
 import { CatalogSearch } from '@/components/subject/CatalogSearch';
+import { FaultModeQuestion } from '@/components/subject/FaultModeQuestion';
 import { InfoCard, InfoRow } from '@/components/subject/InfoCard';
 import { MeetingsEditor } from '@/components/subject/MeetingsEditor';
 import { useSubjectDraft, type SubjectDraft } from '@/components/subject/useSubjectDraft';
@@ -16,6 +17,7 @@ import type { CatalogSubject } from '@/lib/catalog';
 import { WEEKDAY_NAMES } from '@/lib/date';
 import {
   SEMESTER_WEEKS,
+  faultSlotsPerWeek,
   defaultAllowedFaults,
   formatFaults,
   totalMeetings,
@@ -68,6 +70,7 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
   };
 
   const hasMeetings = draft.meetings.length > 0;
+  const slots = faultSlotsPerWeek(draft.meetings, draft.effectiveMode);
 
   return (
     <View style={styles.wrapper}>
@@ -134,13 +137,24 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
           <View style={styles.fields}>
             <StepTitle
               title="Quantas faltas você pode ter?"
-              hint="A falta é contada por dia de aula: se você falta num dia em que a matéria tem aula, é 1 falta — mesmo que a aula dure duas horas."
+              hint={
+                draft.split
+                  ? 'Esta matéria tem aulas em lugares diferentes no mesmo dia. Escolha abaixo como contar as faltas.'
+                  : 'A falta é contada por aula: se você falta num dia em que a matéria tem aula, é 1 falta — mesmo que a aula dure duas horas.'
+              }
             />
+            {draft.split ? (
+              <FaultModeQuestion
+                meetings={draft.meetings}
+                value={draft.faultMode}
+                onChange={draft.setFaultMode}
+              />
+            ) : null}
             <Field
               label="Faltas permitidas"
               hint={
                 hasMeetings
-                  ? `${draft.meetings.length} ${draft.meetings.length === 1 ? 'aula' : 'aulas'} por semana × ${SEMESTER_WEEKS} semanas = ${totalMeetings(draft.meetings)} dias de aula no semestre. ${formatFaults(draft.maxFaultPercent)}% disso dá ${formatFaults(defaultAllowedFaults(draft.meetings, draft.maxFaultPercent))} faltas. Mude se a sua matéria tiver outro limite.`
+                  ? `${slots} ${slots === 1 ? 'aula' : 'aulas'} por semana × ${SEMESTER_WEEKS} semanas = ${totalMeetings(draft.meetings, draft.effectiveMode)} aulas no semestre. ${formatFaults(draft.maxFaultPercent)}% disso dá ${formatFaults(defaultAllowedFaults(draft.meetings, draft.maxFaultPercent, draft.effectiveMode))} faltas. Mude se a sua matéria tiver outro limite.`
                   : `Sem horários não dá para calcular. Digite o limite da sua matéria, se já souber — o padrão é ${formatFaults(draft.maxFaultPercent)}% das aulas.`
               }
               value={draft.allowedValue}
@@ -162,6 +176,12 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
               <InfoRow label="Créditos" value={draft.credits.trim() || '—'} />
               <InfoRow label="Professor" value={draft.professor.trim() || '—'} />
               <InfoRow label="Faltas permitidas" value={draft.allowedValue} />
+              {draft.split ? (
+                <InfoRow
+                  label="Contagem"
+                  value={draft.faultMode === 'class' ? 'Uma falta por aula' : 'Uma falta por dia'}
+                />
+              ) : null}
             </InfoCard>
             <InfoCard>
               {hasMeetings ? (
@@ -188,7 +208,11 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
       {step > 0 ? (
         <View style={styles.actions}>
           {step < LAST_STEP ? (
-            <Button label="Continuar" onPress={next} disabled={step === 1 && !draft.isComplete} />
+            <Button
+              label="Continuar"
+              onPress={next}
+              disabled={(step === 1 && !draft.isComplete) || (step === 3 && draft.needsFaultMode)}
+            />
           ) : (
             <Button label="Criar matéria" onPress={() => onSubmit(draft.toDraft())} />
           )}
@@ -198,6 +222,9 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
                 ? 'Troque o código para continuar.'
                 : 'Preencha o código e o nome para continuar.'}
             </AppText>
+          ) : null}
+          {step === 3 && draft.needsFaultMode ? (
+            <AppText style={styles.hint}>Escolha como contar as faltas para continuar.</AppText>
           ) : null}
           <TextButton label="Voltar" tone="muted" onPress={back} />
         </View>

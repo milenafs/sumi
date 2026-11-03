@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { CodeField } from '@/components/subject/CodeField';
+import { FaultModeQuestion } from '@/components/subject/FaultModeQuestion';
 import { MeetingsEditor } from '@/components/subject/MeetingsEditor';
 import { useSubjectDraft, type SubjectDraft } from '@/components/subject/useSubjectDraft';
 import { AppText } from '@/components/ui/AppText';
@@ -68,6 +69,13 @@ export function SubjectForm({ initial, submitLabel, onSubmit, onCancel }: Subjec
 
       <View style={styles.section}>
         <SectionLabel>LIMITE DE FALTAS</SectionLabel>
+        {draft.split ? (
+          <FaultModeQuestion
+            meetings={draft.meetings}
+            value={draft.faultMode}
+            onChange={draft.setFaultMode}
+          />
+        ) : null}
         <Field
           label="Faltas permitidas"
           hint={`${formatFaults(draft.maxFaultPercent)}% das aulas do semestre, calculado a partir dos horários.`}
@@ -80,7 +88,7 @@ export function SubjectForm({ initial, submitLabel, onSubmit, onCancel }: Subjec
       <Button
         label={submitLabel}
         onPress={() => onSubmit(draft.toDraft())}
-        disabled={!draft.isComplete}
+        disabled={!draft.isComplete || draft.needsFaultMode}
         style={styles.submit}
       />
       {draft.isComplete ? null : (
@@ -90,6 +98,9 @@ export function SubjectForm({ initial, submitLabel, onSubmit, onCancel }: Subjec
             : 'Preencha o código e o nome da matéria.'}
         </AppText>
       )}
+      {draft.isComplete && draft.needsFaultMode ? (
+        <AppText style={styles.hint}>Escolha como contar as faltas para salvar.</AppText>
+      ) : null}
       {onCancel ? <TextButton label="Cancelar" tone="muted" onPress={onCancel} /> : null}
     </View>
   );
