@@ -73,6 +73,8 @@ export function CatalogSearch({ isAdded, onPick, onManual }: CatalogSearchProps)
             Confira o código ou tente parte do nome. Se a matéria não está na lista, você pode
             cadastrá-la na mão.
           </AppText>
+          {/* Right under the message, where the student is looking. */}
+          <TextButton label="Não achei — cadastrar na mão" icon="pencil" onPress={onManual} />
         </View>
       ) : (
         <View style={styles.list}>
@@ -114,8 +116,6 @@ export function CatalogSearch({ isAdded, onPick, onManual }: CatalogSearchProps)
           })}
         </View>
       )}
-
-      <TextButton label="Não achei — cadastrar na mão" icon="pencil" onPress={onManual} />
     </View>
   );
 }
