@@ -1,12 +1,22 @@
+import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { Platform, Share } from 'react-native';
 
-/** What a saved signature looks like: a PNG in a data URI. */
+/** What a drawn signature looks like: a PNG in a data URI. */
 export const SIGNATURE_PREFIX = 'data:image/png;base64,';
 
+/** An uploaded image is kept as is, so it is stored as a data URI of its own type. */
+const DATA_URI = /^data:(image\/[a-z0-9.+-]+);base64,/i;
+const MAX_UPLOAD_BYTES = 1_500_000;
+
+const EXTENSIONS: Record<string, string> = {
+  'image/png': 'png',
+  'image/jpeg': 'jpg',
+  'image/webp': 'webp',
+};
+
 const SHARE_MESSAGE = 'Minha Assinatura';
-const FILE_NAME = 'minha-assinatura.png';
 
 type SvgRef = { toDataURL: (callback: (base64: string) => void, options?: object) => void } | null;
 
@@ -34,6 +44,44 @@ export function svgToPng(ref: SvgRef): Promise<string> {
   });
 }
 
+export type UploadResult =
+  | { status: 'picked'; dataUri: string }
+  | { status: 'cancelled' }
+  | { status: 'too-big' };
+
+function readAsDataUri(uri: string): Promise<string> {
+  return fetch(uri)
+    .then((response) => response.blob())
+    .then(
+      (blob) =>
+        new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result));
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        }),
+    );
+}
+
+/** Lets the student pick a picture of their signature instead of drawing it. */
+export async function pickSignatureImage(): Promise<UploadResult> {
+  const picked = await DocumentPicker.getDocumentAsync({
+    type: ['image/png', 'image/jpeg', 'image/webp'],
+    copyToCacheDirectory: true,
+  });
+  const asset = picked.assets?.[0];
+  if (picked.canceled || !asset) return { status: 'cancelled' };
+
+  if (asset.size !== undefined && asset.size > MAX_UPLOAD_BYTES) return { status: 'too-big' };
+
+  const mime = asset.mimeType && asset.mimeType in EXTENSIONS ? asset.mimeType : 'image/png';
+  const dataUri =
+    Platform.OS === 'web'
+      ? await readAsDataUri(asset.uri)
+      : `data:${mime};base64,${await new File(asset.uri).base64()}`;
+  return { status: 'picked', dataUri };
+}
+
 export type ShareResult = 'shared' | 'unavailable';
 
 /**
@@ -47,9 +95,10 @@ export type ShareResult = 'shared' | 'unavailable';
 export async function shareSignature(dataUri: string): Promise<ShareResult> {
   if (Platform.OS === 'web') return 'unavailable';
 
-  const file = new File(Paths.cache, FILE_NAME);
+  const mime = DATA_URI.exec(dataUri)?.[1].toLowerCase() ?? 'image/png';
+  const file = new File(Paths.cache, `minha-assinatura.${EXTENSIONS[mime] ?? 'png'}`);
   file.create({ overwrite: true });
-  await file.write(dataUri.replace(SIGNATURE_PREFIX, ''), { encoding: 'base64' });
+  await file.write(dataUri.replace(DATA_URI, ''), { encoding: 'base64' });
   const uri = file.uri;
 
   if (Platform.OS === 'ios') {
@@ -59,9 +108,9 @@ export async function shareSignature(dataUri: string): Promise<ShareResult> {
 
   if (!(await Sharing.isAvailableAsync())) return 'unavailable';
   await Sharing.shareAsync(uri, {
-    mimeType: 'image/png',
+    mimeType: mime,
     dialogTitle: SHARE_MESSAGE,
-    UTI: 'public.png',
+    UTI: mime === 'image/png' ? 'public.png' : 'public.image',
   });
   return 'shared';
 }

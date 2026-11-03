@@ -11,6 +11,10 @@ export type TextButtonProps = {
   onPress: () => void;
   icon?: IconSymbolName;
   tone?: TextButtonTone;
+  /** Smaller text, icon and padding, for rows with several buttons side by side. */
+  compact?: boolean;
+  /** Show only the icon; the label is still what a screen reader says. */
+  hideLabel?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -25,19 +29,37 @@ const TONES: Record<TextButtonTone, string> = {
  * secondary actions that shouldn't compete with a screen's main button —
  * "Adicionar horário", "Adicionar matéria", "Excluir matéria".
  */
-export function TextButton({ label, onPress, icon, tone = 'brand', style }: TextButtonProps) {
+export function TextButton({
+  label,
+  onPress,
+  icon,
+  tone = 'brand',
+  compact = false,
+  hideLabel = false,
+  style,
+}: TextButtonProps) {
   const color = TONES[tone];
 
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       onPress={onPress}
       hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-      style={({ pressed }) => [styles.button, pressed && styles.pressed, style]}>
-      {icon ? <IconSymbol name={icon} size={18} color={color} /> : null}
-      <AppText weight="medium" style={[styles.label, { color }]}>
-        {label}
-      </AppText>
+      style={({ pressed }) => [
+        styles.button,
+        compact && styles.buttonCompact,
+        pressed && styles.pressed,
+        style,
+      ]}>
+      {icon ? (
+        <IconSymbol name={icon} size={hideLabel ? 24 : compact ? 16 : 18} color={color} />
+      ) : null}
+      {hideLabel ? null : (
+        <AppText weight="medium" style={[styles.label, compact && styles.labelCompact, { color }]}>
+          {label}
+        </AppText>
+      )}
     </Pressable>
   );
 }
@@ -55,10 +77,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: 20,
   },
+  buttonCompact: {
+    gap: 4,
+    paddingHorizontal: 6,
+  },
   pressed: {
     opacity: 0.6,
   },
   label: {
     ...Type.labelLarge,
+  },
+  labelCompact: {
+    ...Type.labelMedium,
   },
 });

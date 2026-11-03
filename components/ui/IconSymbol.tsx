@@ -32,6 +32,7 @@ const MAPPING = {
   'note.text': 'edit-note',
   'exclamationmark.bubble': 'bug-report',
   gearshape: 'settings',
+  'photo.badge.plus': 'add-photo-alternate',
   'ellipsis.vertical': 'more-vert',
   clock: 'schedule',
   'hand.draw': 'swipe',

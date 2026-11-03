@@ -6,7 +6,7 @@ import { SignaturePad } from '@/components/profile/SignaturePad';
 import { AppText } from '@/components/ui/AppText';
 import { TextButton } from '@/components/ui/TextButton';
 import { CardShadow, Palette } from '@/constants/theme';
-import { shareSignature } from '@/lib/signature';
+import { pickSignatureImage, shareSignature } from '@/lib/signature';
 
 export type SignatureFieldProps = {
   /** The saved signature as a data URI, or undefined when there is none. */
@@ -18,6 +18,20 @@ export function SignatureField({ value, onChange }: SignatureFieldProps) {
   const [drawing, setDrawing] = useState(false);
   const [viewing, setViewing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+
+  const upload = async () => {
+    try {
+      const result = await pickSignatureImage();
+      if (result.status === 'too-big') {
+        setNotice('A imagem é grande demais. Use uma de até 1,5 MB.');
+      } else if (result.status === 'picked') {
+        setNotice(null);
+        onChange(result.dataUri);
+      }
+    } catch {
+      setNotice('Não foi possível ler a imagem.');
+    }
+  };
 
   const share = async () => {
     if (!value) return;
@@ -48,15 +62,12 @@ export function SignatureField({ value, onChange }: SignatureFieldProps) {
       ) : null}
 
       <View style={styles.actions}>
-        <TextButton
-          label={value ? 'Substituir' : 'Adicionar'}
-          icon={value ? 'pencil' : 'plus'}
-          onPress={() => setDrawing(true)}
-        />
+        <TextButton hideLabel label="Desenhar" icon="pencil" onPress={() => setDrawing(true)} />
+        <TextButton hideLabel label="Enviar imagem" icon="photo.badge.plus" onPress={upload} />
         {value ? (
           <>
-            <TextButton label="Ver" icon="eye" onPress={() => setViewing(true)} />
-            <TextButton label="Compartilhar" icon="square.and.arrow.up" onPress={share} />
+            <TextButton hideLabel label="Ver" icon="eye" onPress={() => setViewing(true)} />
+            <TextButton hideLabel label="Compartilhar" icon="square.and.arrow.up" onPress={share} />
           </>
         ) : null}
       </View>
@@ -124,9 +135,9 @@ const styles = StyleSheet.create({
   },
   actions: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
+    justifyContent: 'space-around',
   },
   notice: {
     fontSize: 11,
