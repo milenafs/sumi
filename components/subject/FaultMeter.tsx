@@ -11,12 +11,13 @@ import {
   remainingFaults,
   statusFor,
 } from '@/lib/faults';
-import type { Meeting } from '@/lib/types';
+import type { FaultMode, Meeting } from '@/lib/types';
 
 export type FaultMeterProps = {
   faults: number;
   allowed: number;
   meetings: Meeting[];
+  mode?: FaultMode;
   /** The attendance the course requires, for the legend. */
   minAttendancePercent: number;
 };
@@ -32,13 +33,14 @@ export function FaultMeter({
   faults,
   allowed,
   meetings,
+  mode,
   minAttendancePercent,
 }: FaultMeterProps) {
   const status = statusFor(faults, allowed);
   const color = StatusPalette[status];
   const left = remainingFaults(faults, allowed);
   const progress = faultProgress(faults, allowed);
-  const frequency = Math.round(attendanceRate(faults, meetings) * 100);
+  const frequency = Math.round(attendanceRate(faults, meetings, mode) * 100);
 
   const width = useSharedValue(progress);
   useEffect(() => {

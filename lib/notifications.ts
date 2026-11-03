@@ -3,6 +3,7 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
 import { timeToMinutes } from '@/lib/date';
+import { faultSlot } from '@/lib/faults';
 import type { Settings, Subject } from '@/lib/types';
 
 /**
@@ -13,7 +14,9 @@ import type { Settings, Subject } from '@/lib/types';
  */
 export const notificationsSupported =
   Platform.OS !== 'web' &&
-  !(Platform.OS === 'android' && Constants.executionEnvironment === ExecutionEnvironment.StoreClient);
+  !(
+    Platform.OS === 'android' && Constants.executionEnvironment === ExecutionEnvironment.StoreClient
+  );
 
 export const CHECKIN_CATEGORY = 'sumi.checkin';
 export const ACTION_MISSED = 'missed';
@@ -27,6 +30,8 @@ const ASK_AFTER = 15;
 export type NotificationData = {
   kind: 'reminder' | 'checkin';
   subjectId: string;
+  /** Start time of the class, when each class of the day has its own fault. */
+  meetingStart?: string;
 };
 
 export function configureNotifications() {
@@ -123,7 +128,11 @@ export async function syncSchedule(subjects: Subject[], settings: Settings): Pro
           content: {
             title: `${subject.code} começa em ${REMIND_BEFORE} min`,
             body: `${subject.name}${where}`,
-            data: { kind: 'reminder', subjectId: subject.id },
+            data: {
+              kind: 'reminder',
+              subjectId: subject.id,
+              meetingStart: faultSlot(subject, meeting),
+            },
           },
           trigger: {
             type: Notifications.SchedulableTriggerInputTypes.WEEKLY,
@@ -142,7 +151,11 @@ export async function syncSchedule(subjects: Subject[], settings: Settings): Pro
             title: `Está faltando ${subject.code}?`,
             body: `A aula começou às ${meeting.start}${where}.`,
             categoryIdentifier: CHECKIN_CATEGORY,
-            data: { kind: 'checkin', subjectId: subject.id },
+            data: {
+              kind: 'checkin',
+              subjectId: subject.id,
+              meetingStart: faultSlot(subject, meeting),
+            },
           },
           trigger: {
             type: Notifications.SchedulableTriggerInputTypes.WEEKLY,

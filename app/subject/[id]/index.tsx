@@ -109,6 +109,7 @@ export default function SubjectScreen() {
         <SectionLabel>FALTAS</SectionLabel>
         <InfoCard>
           <FaultMeter
+            mode={subject.faultMode ?? 'day'}
             faults={faults}
             allowed={subject.allowedFaults}
             meetings={subject.meetings}
@@ -116,7 +117,9 @@ export default function SubjectScreen() {
           />
           <FaultHistory
             absences={absences}
-            onAdd={(date) => addAbsence(subject.id, date)}
+            meetings={subject.meetings}
+            perClass={subject.faultMode === 'class'}
+            onAdd={(date, meetingStart) => addAbsence(subject.id, date, meetingStart)}
             onRemove={removeAbsence}
             onNote={setAbsenceNote}
           />

@@ -2,29 +2,60 @@ import { useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
+import { ChoiceDialog } from '@/components/ui/ChoiceDialog';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { DatePickerDialog } from '@/components/ui/DatePickerDialog';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { PromptDialog } from '@/components/ui/PromptDialog';
 import { TextButton } from '@/components/ui/TextButton';
 import { Palette } from '@/constants/theme';
-import { formatDayMonth, formatWeekdayDayMonth } from '@/lib/date';
-import type { Absence } from '@/lib/types';
+import { formatDayMonth, formatWeekdayDayMonth, fromISODate } from '@/lib/date';
+import type { Absence, Meeting } from '@/lib/types';
 
 export type FaultHistoryProps = {
   absences: Absence[];
-  onAdd: (date: string) => void;
+  /** The subject's classes: each one of a day has its own fault. */
+  meetings: Meeting[];
+  /** Each class of a day has its own fault; otherwise the day counts as one. */
+  perClass: boolean;
+  /** `meetingStart` is the class missed; absent for a subject with no schedule that day. */
+  onAdd: (date: string, meetingStart?: string) => void;
   onRemove: (absenceId: string) => void;
   /** Writes (or clears, when empty) the note on one absence. */
   onNote: (absenceId: string, note: string) => void;
 };
 
-export function FaultHistory({ absences, onAdd, onRemove, onNote }: FaultHistoryProps) {
+export function FaultHistory({
+  absences,
+  meetings,
+  perClass,
+  onAdd,
+  onRemove,
+  onNote,
+}: FaultHistoryProps) {
   const [picking, setPicking] = useState(false);
   const [pending, setPending] = useState<Absence | null>(null);
   const [noting, setNoting] = useState<Absence | null>(null);
-  // A day can only be missed once, so days with a fault are off the calendar.
-  const takenDates = useMemo(() => new Set(absences.map((absence) => absence.date)), [absences]);
+  // Which day's classes are all taken, so the calendar can rule that day out.
+  const takenDates = useMemo(
+    () =>
+      new Set(
+        absences
+          .map((absence) => absence.date)
+          .filter((date) => !perClass || freeClasses(date, meetings, absences).length === 0),
+      ),
+    [absences, meetings, perClass],
+  );
+  // Several classes left on the day picked: ask which one was missed.
+  const [choosing, setChoosing] = useState<{ date: string; options: Meeting[] } | null>(null);
+
+  const addOn = (date: string) => {
+    const dayClasses = meetings.filter((meeting) => meeting.weekday === fromISODate(date).getDay());
+    const free = freeClasses(date, meetings, absences);
+    if (!perClass || dayClasses.length === 0) onAdd(date);
+    else if (free.length === 1) onAdd(date, free[0].start);
+    else setChoosing({ date, options: free });
+  };
 
   return (
     <View style={styles.wrapper}>
@@ -47,7 +78,10 @@ export function FaultHistory({ absences, onAdd, onRemove, onNote }: FaultHistory
           {absences.map((absence) => (
             <View key={absence.id} style={styles.item}>
               <View style={styles.itemText}>
-                <AppText style={styles.date}>{formatWeekdayDayMonth(absence.date)}</AppText>
+                <AppText style={styles.date}>
+                  {formatWeekdayDayMonth(absence.date)}
+                  {slotOf(absence, meetings) ? ` · ${slotOf(absence, meetings)}` : ''}
+                </AppText>
                 {absence.note ? <AppText style={styles.note}>{absence.note}</AppText> : null}
               </View>
               <Pressable
@@ -111,11 +145,51 @@ export function FaultHistory({ absences, onAdd, onRemove, onNote }: FaultHistory
         onCancel={() => setPicking(false)}
         onSelect={(date) => {
           setPicking(false);
-          onAdd(date);
+          addOn(date);
+        }}
+      />
+
+      <ChoiceDialog
+        visible={choosing !== null}
+        title="Qual aula você faltou?"
+        message={choosing ? formatWeekdayDayMonth(choosing.date) : ''}
+        options={(choosing?.options ?? []).map((meeting) => ({
+          value: meeting.start,
+          label: classLabel(meeting),
+        }))}
+        onCancel={() => setChoosing(null)}
+        onSelect={(start) => {
+          if (choosing) onAdd(choosing.date, start);
+          setChoosing(null);
         }}
       />
     </View>
   );
+}
+
+const classLabel = (meeting: Meeting) =>
+  `${meeting.start}–${meeting.end}${meeting.location ? ` · ${meeting.location}` : ''}`;
+
+/** The classes of that day with no fault yet. A fault saved without a class covers them all. */
+function freeClasses(date: string, meetings: Meeting[], absences: Absence[]): Meeting[] {
+  const onDay = absences.filter((absence) => absence.date === date);
+  if (onDay.some((absence) => absence.meetingStart === undefined)) return [];
+  const weekday = fromISODate(date).getDay();
+  return meetings.filter(
+    (meeting) =>
+      meeting.weekday === weekday &&
+      !onDay.some((absence) => absence.meetingStart === meeting.start),
+  );
+}
+
+/** Which class a fault was for, shown only when the day had more than one. */
+function slotOf(absence: Absence, meetings: Meeting[]): string | null {
+  if (!absence.meetingStart) return null;
+  const weekday = fromISODate(absence.date).getDay();
+  const onDay = meetings.filter((meeting) => meeting.weekday === weekday);
+  if (onDay.length < 2) return null;
+  const meeting = onDay.find((candidate) => candidate.start === absence.meetingStart);
+  return meeting ? classLabel(meeting) : absence.meetingStart;
 }
 
 const styles = StyleSheet.create({

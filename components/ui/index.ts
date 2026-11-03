@@ -1,6 +1,7 @@
 export * from './AppText';
 export * from './Button';
 export * from './Chip';
+export * from './ChoiceDialog';
 export * from './ConfirmDialog';
 export * from './DatePickerDialog';
 export * from './Field';
