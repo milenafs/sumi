@@ -29,6 +29,9 @@ export function Chip({ label, icon, color = Palette.brand, filled }: ChipProps) 
 
 const styles = StyleSheet.create({
   chip: {
+    // Shrinks with the row, so a long room name is cut short instead of
+    // running under the badge beside it.
+    flexShrink: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -42,6 +45,7 @@ const styles = StyleSheet.create({
     height: 11,
   },
   label: {
+    flexShrink: 1,
     fontSize: 10,
     lineHeight: 13,
     letterSpacing: 0.4,
