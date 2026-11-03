@@ -9,14 +9,14 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.sumi.app"
+      "bundleIdentifier": "app.milenafs.sumi"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#1f41bb"
       },
-      "package": "com.sumi.app"
+      "package": "app.milenafs.sumi"
     },
     "web": {
       "bundler": "metro",
@@ -50,6 +50,11 @@
     "experiments": {
       "typedRoutes": true
     },
-    "primaryColor": "#1f41bb"
+    "primaryColor": "#1f41bb",
+    "extra": {
+      "eas": {
+        "projectId": "7051200b-71c6-4d55-9562-0e3437e67e5f"
+      }
+    }
   }
 }
