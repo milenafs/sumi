@@ -1,4 +1,4 @@
-import type { Absence, Meeting, Subject } from './types';
+import type { Absence, FaultMode, Meeting, Subject } from './types';
 
 export type FaultStatus = 'green' | 'yellow' | 'red' | 'black';
 
@@ -8,19 +8,74 @@ export const SEMESTER_WEEKS = 15;
 /** Unicamp allows missing a quarter of a subject; other places differ. */
 export const DEFAULT_MAX_FAULT_PERCENT = 25;
 
+/** How many days a week the subject has class. */
+export function classDaysPerWeek(meetings: Meeting[]): number {
+  return new Set(meetings.map((meeting) => meeting.weekday)).size;
+}
+
+const placeOf = (meeting: Meeting) => (meeting.location ?? '').trim().toLowerCase();
+
 /**
- * That share of the semester's meetings. A subject meeting twice a week is
- * 30 classes, so at 25% it allows 7.5 faults.
+ * The days with classes in more than one place (say 08–09 in one room and
+ * 09–12 in another), with those classes, in weekday order. Those are the days
+ * where the student may want each class to have its own fault. Back-to-back
+ * blocks in the same room are just one longer class.
+ */
+export function splitDays(meetings: Meeting[]): Meeting[][] {
+  const byDay = new Map<number, Meeting[]>();
+  for (const meeting of meetings) {
+    byDay.set(meeting.weekday, [...(byDay.get(meeting.weekday) ?? []), meeting]);
+  }
+  return [...byDay.entries()]
+    .filter(([, day]) => new Set(day.map(placeOf).filter(Boolean)).size > 1)
+    .sort(([a], [b]) => a - b)
+    .map(([, day]) => [...day].sort((x, y) => x.start.localeCompare(y.start)));
+}
+
+/** Whether some day has classes in different places — the case that needs a choice. */
+export function hasSplitDays(meetings: Meeting[]): boolean {
+  return splitDays(meetings).length > 0;
+}
+
+/**
+ * How faults count for a schedule: the student's choice when a day has classes
+ * in different places (each class until they say), otherwise one per day.
+ */
+export function effectiveFaultMode(meetings: Meeting[], chosen?: FaultMode): FaultMode {
+  return hasSplitDays(meetings) ? (chosen ?? 'class') : 'day';
+}
+
+/**
+ * The fault slots in a week: every class when each has its own fault, every
+ * day with class when the day counts as one.
+ */
+export function faultSlotsPerWeek(meetings: Meeting[], mode: FaultMode = 'class'): number {
+  return mode === 'day' ? classDaysPerWeek(meetings) : meetings.length;
+}
+
+/**
+ * That share of the semester's fault slots. A subject with two a week is 30,
+ * so at 25% it allows 7.5 faults.
  */
 export function defaultAllowedFaults(
   meetings: Meeting[],
   maxFaultPercent: number = DEFAULT_MAX_FAULT_PERCENT,
+  mode: FaultMode = 'class',
 ): number {
-  return meetings.length * SEMESTER_WEEKS * (maxFaultPercent / 100);
+  return totalMeetings(meetings, mode) * (maxFaultPercent / 100);
 }
 
-export function totalMeetings(meetings: Meeting[]): number {
-  return meetings.length * SEMESTER_WEEKS;
+/** Fault slots in the semester. */
+export function totalMeetings(meetings: Meeting[], mode: FaultMode = 'class'): number {
+  return faultSlotsPerWeek(meetings, mode) * SEMESTER_WEEKS;
+}
+
+/**
+ * What identifies a class on a given day when a fault is recorded: its start
+ * time when each class has its own fault, nothing when the day counts as one.
+ */
+export function faultSlot(subject: Subject, meeting: Meeting): string | undefined {
+  return subject.faultMode === 'class' ? meeting.start : undefined;
 }
 
 export function faultCount(absences: Absence[], subjectId: string): number {
@@ -54,8 +109,12 @@ export function remainingFaults(faults: number, allowed: number): number {
 }
 
 /** Attendance so far, as a percentage of the semester's meetings. */
-export function attendanceRate(faults: number, meetings: Meeting[]): number {
-  const total = totalMeetings(meetings);
+export function attendanceRate(
+  faults: number,
+  meetings: Meeting[],
+  mode: FaultMode = 'class',
+): number {
+  const total = totalMeetings(meetings, mode);
   if (total <= 0) return 1;
   return Math.max(0, 1 - faults / total);
 }

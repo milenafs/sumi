@@ -21,14 +21,14 @@ configureNotifications();
 export function NotificationBridge() {
   const { ready, subjects, settings, addAbsence, hasAbsenceOn } = useSubjects();
   // Kept in a ref so the listener is registered once and still sees fresh data.
-  const record = useRef<(subjectId: string, date: string) => void>(() => {});
+  const record = useRef<(subjectId: string, date: string, meetingStart?: string) => void>(() => {});
 
   // Refreshed after every render, never during one — React may run a render
   // that it then throws away.
   useEffect(() => {
-    record.current = (subjectId, date) => {
-      if (hasAbsenceOn(subjectId, date)) return;
-      addAbsence(subjectId, date);
+    record.current = (subjectId, date, meetingStart) => {
+      if (hasAbsenceOn(subjectId, date, meetingStart)) return;
+      addAbsence(subjectId, date, meetingStart);
     };
   });
 
@@ -65,7 +65,11 @@ export function NotificationBridge() {
       const data = response.notification.request.content.data as Partial<NotificationData>;
       if (!data?.subjectId) return;
       // Date the notification fired, not "now" — the app may open much later.
-      record.current(data.subjectId, toISODate(new Date(response.notification.date)));
+      record.current(
+        data.subjectId,
+        toISODate(new Date(response.notification.date)),
+        data.meetingStart,
+      );
     };
 
     // Catches the answer that launched the app from a cold start.

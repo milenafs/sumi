@@ -29,15 +29,45 @@ export function soonestWeekday(meetings: Meeting[], from: Date): Weekday | null 
   return null;
 }
 
-/** Every class that happens on `weekday`, earliest first. Archived subjects are left out. */
+/**
+ * Joins classes that run one right after the other (08–09, then 09–12) into a
+ * single block, listing each room once. Used when one fault covers the whole
+ * day: the student sees one card for what is, to them, one class.
+ */
+export function mergeBackToBack(meetings: Meeting[]): Meeting[] {
+  const sorted = [...meetings].sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
+  const merged: Meeting[] = [];
+  for (const meeting of sorted) {
+    const last = merged[merged.length - 1];
+    if (last && last.end === meeting.start) {
+      const places = [last.location, meeting.location].flatMap((place) =>
+        place ? place.split(' · ') : [],
+      );
+      merged[merged.length - 1] = {
+        ...last,
+        end: meeting.end,
+        location: [...new Set(places)].join(' · '),
+      };
+    } else {
+      merged.push({ ...meeting });
+    }
+  }
+  return merged;
+}
+
+/**
+ * Every class that happens on `weekday`, earliest first. Archived subjects are
+ * left out. A subject whose faults count per day shows back-to-back classes as
+ * one; one that counts per class keeps each of them.
+ */
 export function classesOn(subjects: Subject[], weekday: Weekday): AgendaItem[] {
   return subjects
     .filter((subject) => !subject.archived)
-    .flatMap((subject) =>
-      subject.meetings
-        .filter((meeting) => meeting.weekday === weekday)
-        .map((meeting) => ({ subject, meeting })),
-    )
+    .flatMap((subject) => {
+      const onDay = subject.meetings.filter((meeting) => meeting.weekday === weekday);
+      const shown = subject.faultMode === 'class' ? onDay : mergeBackToBack(onDay);
+      return shown.map((meeting) => ({ subject, meeting }));
+    })
     .sort((a, b) => timeToMinutes(a.meeting.start) - timeToMinutes(b.meeting.start));
 }
 

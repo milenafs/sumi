@@ -26,14 +26,30 @@ export type Subject = {
   archived: boolean;
   /** The subject's own colour (see lib/subjectColors). Optional: older data has none. */
   color?: string;
+  /**
+   * How faults are counted when a day has classes in different places
+   * (back-to-back blocks in different rooms): 'class' gives each its own fault, 'day'
+   * makes the whole day one. Unset means 'day', how every subject worked before
+   * the question existed.
+   */
+  faultMode?: FaultMode;
   createdAt: string;
 };
+
+export type FaultMode = 'class' | 'day';
 
 export type Absence = {
   id: string;
   subjectId: string;
   /** "YYYY-MM-DD" in local time. */
   date: string;
+  /**
+   * Which class of that day it was — the start time of the meeting ("09:00").
+   * Back-to-back blocks in different rooms are separate classes, each with its
+   * own fault. Absent on faults saved before this existed, which stand for the
+   * whole day.
+   */
+  meetingStart?: string;
   /** Why the class was missed — written by hand, optional. */
   note?: string;
   createdAt: string;

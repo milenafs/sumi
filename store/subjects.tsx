@@ -26,7 +26,8 @@ type SubjectsContextValue = {
   getSubject: (id: string) => Subject | undefined;
   faultsOf: (subjectId: string) => number;
   absencesOf: (subjectId: string) => Absence[];
-  hasAbsenceOn: (subjectId: string, date: string) => boolean;
+  /** Whether that class (`meetingStart`) on that day has a fault; without it, any fault that day. */
+  hasAbsenceOn: (subjectId: string, date: string, meetingStart?: string) => boolean;
   /** The subject already using this code, if any (`exceptId` skips one — the one being edited). */
   findSubjectByCode: (code: string, exceptId?: string) => Subject | undefined;
   /** Returns the existing subject, unchanged, when the code is already taken. */
@@ -34,9 +35,9 @@ type SubjectsContextValue = {
   updateSubject: (id: string, patch: Partial<SubjectDraft>) => void;
   removeSubject: (id: string) => void;
   setArchived: (id: string, archived: boolean) => void;
-  addAbsence: (subjectId: string, date?: string) => void;
+  addAbsence: (subjectId: string, date?: string, meetingStart?: string) => void;
   removeAbsence: (absenceId: string) => void;
-  removeAbsenceOn: (subjectId: string, date: string) => void;
+  removeAbsenceOn: (subjectId: string, date: string, meetingStart?: string) => void;
   setAbsenceNote: (absenceId: string, note: string) => void;
   updateProfile: (patch: Partial<Profile>) => void;
   updateSettings: (patch: Partial<Settings>) => void;
@@ -45,6 +46,19 @@ type SubjectsContextValue = {
 };
 
 const SubjectsContext = createContext<SubjectsContextValue | null>(null);
+
+/**
+ * Whether a fault stands for the class starting at `meetingStart`. A fault
+ * saved without one covers the whole day, and asking without one matches any
+ * fault that day.
+ */
+function coversClass(absence: Absence, meetingStart?: string): boolean {
+  return (
+    absence.meetingStart === undefined ||
+    meetingStart === undefined ||
+    absence.meetingStart === meetingStart
+  );
+}
 
 export function SubjectsProvider({ children }: { children: React.ReactNode }) {
   const [data, setData] = useState<AppData>(emptyData);
@@ -84,8 +98,13 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
   );
 
   const hasAbsenceOn = useCallback(
-    (subjectId: string, date: string) =>
-      data.absences.some((absence) => absence.subjectId === subjectId && absence.date === date),
+    (subjectId: string, date: string, meetingStart?: string) =>
+      data.absences.some(
+        (absence) =>
+          absence.subjectId === subjectId &&
+          absence.date === date &&
+          coversClass(absence, meetingStart),
+      ),
     [data.absences],
   );
 
@@ -149,21 +168,30 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  // A class can only be missed on a day that has happened, and only once per
-  // subject. Checked against the latest state, so two quick swipes or a
-  // notification answer can't double-count. ISO dates compare as plain text.
-  const addAbsence = useCallback((subjectId: string, date = todayISO()) => {
+  // A class can only be missed on a day that has happened, and only once.
+  // Checked against the latest state, so two quick taps or a notification answer
+  // can't double-count. ISO dates compare as plain text.
+  const addAbsence = useCallback((subjectId: string, date = todayISO(), meetingStart?: string) => {
     if (date > todayISO()) return;
     setData((current) => {
       const already = current.absences.some(
-        (absence) => absence.subjectId === subjectId && absence.date === date,
+        (absence) =>
+          absence.subjectId === subjectId &&
+          absence.date === date &&
+          coversClass(absence, meetingStart),
       );
       if (already) return current;
       return {
         ...current,
         absences: [
           ...current.absences,
-          { id: createId(), subjectId, date, createdAt: new Date().toISOString() },
+          {
+            id: createId(),
+            subjectId,
+            date,
+            ...(meetingStart ? { meetingStart } : {}),
+            createdAt: new Date().toISOString(),
+          },
         ],
       };
     });
@@ -176,13 +204,17 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
     }));
   }, []);
 
-  /** Undoing a swipe drops the most recent fault recorded on that date. */
-  const removeAbsenceOn = useCallback((subjectId: string, date: string) => {
+  /** Undoing a mark drops the most recent fault recorded for that class and day. */
+  const removeAbsenceOn = useCallback((subjectId: string, date: string, meetingStart?: string) => {
     setData((current) => {
       let index = -1;
       for (let i = current.absences.length - 1; i >= 0; i -= 1) {
         const absence = current.absences[i];
-        if (absence.subjectId === subjectId && absence.date === date) {
+        if (
+          absence.subjectId === subjectId &&
+          absence.date === date &&
+          coversClass(absence, meetingStart)
+        ) {
           index = i;
           break;
         }
