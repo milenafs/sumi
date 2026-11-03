@@ -16,7 +16,7 @@ import { checkForUpdate, installedVersion, type Release } from '@/lib/appUpdate'
 import { exportBackup, pickBackup } from '@/lib/backup';
 import { subscribeCatalog } from '@/lib/catalog';
 import { getCatalogInfo, syncCatalog, type CatalogInfo } from '@/lib/catalogUpdate';
-import { formatDayMonth } from '@/lib/date';
+import { formatDayMonthYear } from '@/lib/date';
 import { DEFAULT_MAX_FAULT_PERCENT } from '@/lib/faults';
 import {
   notificationsGranted,
@@ -195,9 +195,7 @@ export default function SettingsScreen() {
             <InfoRow label="Turmas" value={catalog?.count ?? '—'} />
             <InfoRow
               label="Atualizado em"
-              value={
-                catalog?.updatedAt ? formatDayMonth(catalog.updatedAt.slice(0, 10)) : 'Veio com o app'
-              }
+              value={catalog ? formatDayMonthYear(catalog.updatedAt.slice(0, 10)) : '—'}
             />
             <AppText style={styles.about}>
               A lista de matérias vem junto com o app e funciona sem internet. Quando o semestre

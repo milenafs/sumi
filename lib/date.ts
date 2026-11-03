@@ -55,6 +55,10 @@ export function formatDayMonth(iso: string): string {
   return `${date.getDate()} de ${MONTH_NAMES[date.getMonth()]}`;
 }
 
+export function formatDayMonthYear(iso: string): string {
+  return `${formatDayMonth(iso)} de ${fromISODate(iso).getFullYear()}`;
+}
+
 export function weekdayOf(date: Date): Weekday {
   return date.getDay() as Weekday;
 }

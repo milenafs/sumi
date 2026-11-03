@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { File, Paths } from 'expo-file-system';
 import { Platform } from 'react-native';
 
+import bundledVersion from '@/assets/data/catalog-version.json';
 import {
   applyCatalog,
   catalogSemester,
@@ -51,8 +52,8 @@ type CatalogMeta = {
 export type CatalogInfo = {
   semester: string;
   count: number;
-  /** Absent while the app is still on the catalogue it shipped with. */
-  updatedAt?: string;
+  /** When this catalogue was generated: the download's date, or the one it shipped with. */
+  updatedAt: string;
 };
 
 /** The downloaded catalogue, kept where the system won't clear it. None on web. */
@@ -90,7 +91,8 @@ export async function getCatalogInfo(): Promise<CatalogInfo> {
   return {
     semester: catalogSemester(),
     count: catalogSize(),
-    updatedAt: meta?.semester === catalogSemester() ? meta.updatedAt : undefined,
+    // Until one is downloaded, the date the bundled catalogue was generated.
+    updatedAt: meta?.semester === catalogSemester() ? meta.updatedAt : bundledVersion.generatedAt,
   };
 }
 
