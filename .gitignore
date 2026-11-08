@@ -13,6 +13,8 @@ expo-env.d.ts
 .kotlin/
 *.orig.*
 *.jks
+# Written by `eas credentials`; holds the keystore passwords in plain text.
+credentials.json
 *.p8
 *.p12
 *.key
