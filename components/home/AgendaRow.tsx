@@ -22,7 +22,11 @@ export function AgendaRow({ start, end, live = false, children }: AgendaRowProps
         <AppText style={styles.end}>{end}</AppText>
         {live ? (
           <View style={styles.live}>
-            <AppText weight="bold" style={styles.liveLabel}>
+            <AppText
+              weight="bold"
+              numberOfLines={1}
+              allowFontScaling={false}
+              style={styles.liveLabel}>
               AGORA
             </AppText>
           </View>
@@ -59,7 +63,8 @@ const styles = StyleSheet.create({
   },
   live: {
     marginTop: 4,
-    paddingHorizontal: 5,
+    // Tight sides: the label has to fit the 44 dp time column on one line.
+    paddingHorizontal: 3,
     paddingVertical: 1,
     borderRadius: Radius.chip,
     backgroundColor: withAlpha(Palette.brand, 0.14),
@@ -67,7 +72,7 @@ const styles = StyleSheet.create({
   liveLabel: {
     fontSize: 9,
     lineHeight: 13,
-    letterSpacing: 0.5,
+    letterSpacing: 0.3,
     color: Palette.brandDeep,
   },
   card: {
