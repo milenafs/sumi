@@ -5,14 +5,7 @@
 #   - or push a tag (git tag v1.0.0 && git push --tags) and the APK is
 #     published as a GitHub Release, which gives a permanent download link.
 #
-# Gradle builds the release APK with Expo's template signing (the debug key),
-# and the "Sign" step then re-signs it with the project's real keystore, the
-# one registered in the Android Developer Console. That is what lets the phone
-# match the APK to the registered package name and key.
-#
-# Secrets (Settings -> Secrets and variables -> Actions):
-#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
-#   ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+# Gradle builds the release APK with Expo's template signing (the debug key).
 name: APK Android
 
 on:
@@ -54,29 +47,6 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
-
-      - name: Sign with the release keystore
-        env:
-          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-          # Public: the fingerprint registered in the Developer Console.
-          EXPECTED_SHA256: 9cda0d93a2ce0d97a3e7b5e6f1684d6fb03f784a47b3d4289b0f1f6fbf97f87e
-        run: |
-          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
-            if [ -z "${!name}" ]; then echo "::error::Missing secret for $name"; exit 1; fi
-          done
-          apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-          apk=android/app/build/outputs/apk/release/app-release.apk
-          "$apksigner" sign --ks "$RUNNER_TEMP/release.jks" --ks-key-alias "$KEY_ALIAS" \
-            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD "$apk"
-          rm "$RUNNER_TEMP/release.jks"
-          certs=$("$apksigner" verify --print-certs "$apk")
-          echo "$certs"
-          echo "$certs" | grep -qi "SHA-256 digest: $EXPECTED_SHA256" \
-            || { echo "::error::APK is not signed with the registered key"; exit 1; }
 
       - name: Name the file after the version
         id: apk

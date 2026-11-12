@@ -16,7 +16,8 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#1f41bb"
       },
-      "package": "app.milenafs.sumi"
+      "package": "app.milenafs.sumi",
+      "permissions": ["android.permission.USE_EXACT_ALARM"]
     },
     "web": {
       "bundler": "metro",
@@ -50,11 +51,6 @@
     "experiments": {
       "typedRoutes": true
     },
-    "primaryColor": "#1f41bb",
-    "extra": {
-      "eas": {
-        "projectId": "7051200b-71c6-4d55-9562-0e3437e67e5f"
-      }
-    }
+    "primaryColor": "#1f41bb"
   }
 }
