@@ -16,10 +16,16 @@ export function AgendaRow({ start, end, live = false, children }: AgendaRowProps
   return (
     <View style={styles.row}>
       <View style={styles.time}>
-        <AppText weight="semibold" style={[styles.start, live && styles.startLive]}>
+        <AppText
+          weight="semibold"
+          numberOfLines={1}
+          allowFontScaling={false}
+          style={[styles.start, live && styles.startLive]}>
           {start}
         </AppText>
-        <AppText style={styles.end}>{end}</AppText>
+        <AppText numberOfLines={1} allowFontScaling={false} style={styles.end}>
+          {end}
+        </AppText>
         {live ? (
           <View style={styles.live}>
             <AppText
@@ -45,7 +51,7 @@ const styles = StyleSheet.create({
   },
   // Lines up with the card's first row of text rather than its top edge.
   time: {
-    width: 44,
+    width: 52,
     alignItems: 'center',
     paddingTop: 14,
     gap: 1,
@@ -63,8 +69,8 @@ const styles = StyleSheet.create({
   },
   live: {
     marginTop: 4,
-    // Tight sides: the label has to fit the 44 dp time column on one line.
-    paddingHorizontal: 3,
+    // Tight sides: the label has to fit the 52 dp time column on one line.
+    paddingHorizontal: 4,
     paddingVertical: 1,
     borderRadius: Radius.chip,
     backgroundColor: withAlpha(Palette.brand, 0.14),
