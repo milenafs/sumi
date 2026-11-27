@@ -3,8 +3,8 @@
  * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
  */
 
-const tintColorLight = '#007BFF'; // Blue for light mode
-const tintColorDark = '#4A90E2'; // Blue for dark mode
+const tintColorLight = '#4663ce'; // Palette.brand
+const tintColorDark = '#4663ce'; // Palette.brand (the app is light-only)
 
 export const Colors = {
   light: {

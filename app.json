@@ -38,7 +38,7 @@
       [
         "expo-notifications",
         {
-          "color": "#447dce",
+          "color": "#4663ce",
           "defaultChannel": "aulas"
         }
       ],
