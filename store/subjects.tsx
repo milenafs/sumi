@@ -15,7 +15,7 @@ import { nextColor } from '@/lib/subjectColors';
 import { createId, emptyData, loadData, saveData } from '@/lib/storage';
 import type { AppData, Absence, Profile, Settings, Subject } from '@/lib/types';
 
-type SubjectDraft = Omit<Subject, 'id' | 'createdAt' | 'archived'>;
+type SubjectDraft = Omit<Subject, 'id' | 'createdAt' | 'archived' | 'archivedAt'>;
 
 type SubjectsContextValue = {
   ready: boolean;
@@ -35,6 +35,8 @@ type SubjectsContextValue = {
   updateSubject: (id: string, patch: Partial<SubjectDraft>) => void;
   removeSubject: (id: string) => void;
   setArchived: (id: string, archived: boolean) => void;
+  /** Ends the semester for these subjects at once: archived today, faults kept. */
+  archiveSubjects: (ids: string[]) => void;
   addAbsence: (subjectId: string, date?: string, meetingStart?: string) => void;
   removeAbsence: (absenceId: string) => void;
   removeAbsenceOn: (subjectId: string, date: string, meetingStart?: string) => void;
@@ -163,7 +165,21 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
     setData((current) => ({
       ...current,
       subjects: current.subjects.map((subject) =>
-        subject.id === id ? { ...subject, archived } : subject,
+        subject.id === id
+          ? { ...subject, archived, archivedAt: archived ? todayISO() : undefined }
+          : subject,
+      ),
+    }));
+  }, []);
+
+  const archiveSubjects = useCallback((ids: string[]) => {
+    if (ids.length === 0) return;
+    const closing = new Set(ids);
+    const today = todayISO();
+    setData((current) => ({
+      ...current,
+      subjects: current.subjects.map((subject) =>
+        closing.has(subject.id) ? { ...subject, archived: true, archivedAt: today } : subject,
       ),
     }));
   }, []);
@@ -264,6 +280,7 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
       updateSubject,
       removeSubject,
       setArchived,
+      archiveSubjects,
       addAbsence,
       removeAbsence,
       removeAbsenceOn,
@@ -284,6 +301,7 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
       updateSubject,
       removeSubject,
       setArchived,
+      archiveSubjects,
       addAbsence,
       removeAbsence,
       removeAbsenceOn,

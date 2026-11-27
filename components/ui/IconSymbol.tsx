@@ -39,6 +39,10 @@ const MAPPING = {
   'arrow.down.circle': 'file-download',
   'tray.and.arrow.up': 'upload',
   'tray.and.arrow.down': 'download',
+  'flag.checkered': 'flag',
+  sparkles: 'auto-awesome',
+  'arrow.uturn.backward': 'undo',
+  'questionmark.circle': 'help-outline',
 } as const satisfies Record<string, MaterialIconName>;
 
 /**

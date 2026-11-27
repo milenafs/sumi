@@ -22,15 +22,15 @@ import { Palette } from '@/constants/theme';
  * reads on the page background — and with the face split out of the body so
  * the eyes can move.
  */
-const BODY =
+export const GHOST_BODY =
   'M170 440 A330 330 0 0 1 830 440 L830 760 A110 110 0 0 1 610 760 ' +
   'A110 110 0 0 1 390 760 A110 110 0 0 1 170 760 Z';
 
-const EYE_W = 92;
-const EYE_H = 140;
-const EYE_Y = 400;
-const EYE_LEFT = 378;
-const EYE_RIGHT = 622;
+export const EYE_W = 92;
+export const EYE_H = 140;
+export const EYE_Y = 400;
+export const EYE_LEFT = 378;
+export const EYE_RIGHT = 622;
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 
@@ -151,7 +151,7 @@ export function AnimatedGhost({ mood, size = 72 }: AnimatedGhostProps) {
 
       <Animated.View style={body}>
         <Svg width={width} height={height} viewBox="120 80 760 820">
-          <Path d={BODY} fill={Palette.brand} />
+          <Path d={GHOST_BODY} fill={Palette.brand} />
 
           {mood === 'curious' ? (
             <>

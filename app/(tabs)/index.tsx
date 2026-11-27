@@ -10,6 +10,7 @@ import { AgendaRow } from '@/components/home/AgendaRow';
 import { ClassCard } from '@/components/home/ClassCard';
 import { DayStrip } from '@/components/home/DayStrip';
 import { HomeHeader } from '@/components/home/HomeHeader';
+import { SemesterEndCard } from '@/components/home/SemesterEndCard';
 import { UpdateBanner } from '@/components/home/UpdateBanner';
 import { useNow } from '@/components/home/useNow';
 import { FloatingActionButton } from '@/components/ui/FloatingActionButton';
@@ -157,6 +158,7 @@ export default function HomeScreen() {
             contentContainerStyle={styles.body}
             showsVerticalScrollIndicator={false}>
             <UpdateBanner />
+            <SemesterEndCard />
 
             {!ready ? null : subjects.length === 0 ? (
               <NoSubjectsState onAdd={() => router.push('/subject/new')} />

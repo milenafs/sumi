@@ -22,8 +22,13 @@ export type Subject = {
   meetings: Meeting[];
   /** Defaults to 25% of the semester's meetings; editable per subject. */
   allowedFaults: number;
-  /** Set by "Passei na matéria" — hidden from Home, kept in Perfil. */
+  /** Set by "Encerrar semestre" — hidden from Home and reminders, kept in Perfil. */
   archived: boolean;
+  /**
+   * "YYYY-MM-DD" the subject was archived. Subjects closed together share it,
+   * which is how the recap finds the last semester once nothing is active.
+   */
+  archivedAt?: string;
   /** The subject's own colour (see lib/subjectColors). Optional: older data has none. */
   color?: string;
   /**
@@ -72,6 +77,11 @@ export type Settings = {
   askAfter: boolean;
   /** How much of a subject may be missed, in percent. 25 at Unicamp. */
   maxFaultPercent: number;
+  /**
+   * The end-of-semester stretch (see lib/semester) whose "Encerrar semestre?"
+   * card on Home was dismissed or answered, so it doesn't ask again.
+   */
+  semesterPromptDone?: string;
 };
 
 export type AppData = {
