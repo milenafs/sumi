@@ -38,13 +38,22 @@
       [
         "expo-notifications",
         {
-          "color": "#447dce",
+          "color": "#4663ce",
           "defaultChannel": "aulas"
         }
       ],
       "expo-font",
       "expo-image",
       "expo-sharing",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": false,
+          "savePhotosPermission": "O Sumi salva o resumo do semestre nas suas fotos.",
+          "isAccessMediaLocationEnabled": false,
+          "granularPermissions": ["photo"]
+        }
+      ],
       "expo-status-bar",
       "expo-web-browser"
     ],

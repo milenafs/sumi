@@ -52,6 +52,8 @@ export default function RootLayout() {
             <Stack.Screen name="subject/new" />
             <Stack.Screen name="subject/[id]/index" />
             <Stack.Screen name="subject/[id]/edit" />
+            <Stack.Screen name="semester/end" />
+            <Stack.Screen name="semester/recap" />
             <Stack.Screen name="+not-found" />
           </Stack>
           <StatusBar style="light" />

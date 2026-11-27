@@ -6,7 +6,7 @@
 import { Platform, type TextStyle } from 'react-native';
 
 export const Palette = {
-  brand: '#447dce',
+  brand: '#4663ce',
   brandDeep: '#1f41bb',
   background: '#f6f5f9',
   surface: '#ffffff',
@@ -105,7 +105,7 @@ export const InputReset = Platform.select({
   default: undefined,
 });
 
-/** `#447dce` + 0.12 -> `rgba(68,125,206,0.12)`. Non-hex colours pass through. */
+/** `#4663ce` + 0.12 -> `rgba(70,99,206,0.12)`. Non-hex colours pass through. */
 export function withAlpha(color: string, alpha: number): string {
   const hex = color.replace('#', '');
   if (hex.length !== 3 && hex.length !== 6) return color;

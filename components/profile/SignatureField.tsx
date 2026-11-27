@@ -45,11 +45,6 @@ export function SignatureField({ value, onChange }: SignatureFieldProps) {
 
   return (
     <View style={styles.wrapper}>
-      <View style={styles.header}>
-        <AppText style={styles.label}>
-          Salve sua assinatura única para compartilhar com os amigos depois.
-        </AppText>
-      </View>
 
       {value ? (
         <Pressable
@@ -104,18 +99,6 @@ const styles = StyleSheet.create({
   wrapper: {
     width: '100%',
     gap: 8,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
-  },
-  label: {
-    flex: 1,
-    fontSize: 12,
-    lineHeight: 17,
-    color: Palette.textMuted,
   },
   preview: {
     width: '100%',
