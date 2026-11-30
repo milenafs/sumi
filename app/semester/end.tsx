@@ -133,7 +133,7 @@ export default function EndSemesterScreen() {
           archiveSubjects(ids);
           const window = semesterEndWindow();
           if (window) updateSettings({ semesterPromptDone: window });
-          router.replace({ pathname: '/semester/recap', params: { ids: ids.join(',') } });
+          router.replace('/semester/recap');
         }}
       />
     </View>
