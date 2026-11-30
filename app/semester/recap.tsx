@@ -1,6 +1,5 @@
-import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type Svg from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,38 +7,31 @@ import { RecapCard } from '@/components/recap/RecapCard';
 import { AppText } from '@/components/ui/AppText';
 import { IconButton } from '@/components/ui/IconButton';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
+import { Toast, useToast } from '@/components/ui/Toast';
 import { Palette, Spacing } from '@/constants/theme';
-import { fromISODate, todayISO } from '@/lib/date';
-import { buildRecap, lastSemesterSubjects } from '@/lib/recap';
+import { buildRecap, semesterSubjects } from '@/lib/recap';
 import { saveImage, shareImage, svgToPng } from '@/lib/shareImage';
-import { semesterLabel } from '@/lib/semester';
 import { useSubjects } from '@/store/subjects';
 
+/** Space kept above and below the card. */
+const CARD_MARGIN = 16;
+
 export default function RecapScreen() {
-  const { ids } = useLocalSearchParams<{ ids?: string }>();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { subjects, absences } = useSubjects();
   const card = useRef<Svg>(null);
   const [busy, setBusy] = useState(false);
-  const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null);
+  const { toast, show } = useToast();
+  // The room between the header and the buttons, so the whole card fits without scrolling.
+  const [area, setArea] = useState<{ width: number; height: number } | null>(null);
 
   // The subjects just closed, when coming from "Encerrar semestre"; otherwise
   // the current semester, or the last one closed.
-  const picked = useMemo(() => {
-    const wanted = ids ? new Set(ids.split(',')) : null;
-    return wanted
-      ? subjects.filter((subject) => wanted.has(subject.id))
-      : lastSemesterSubjects(subjects);
-  }, [ids, subjects]);
+  // Everything from this semester, running and closed.
+  const { label: period, subjects: picked } = useMemo(() => semesterSubjects(subjects), [subjects]);
 
   const recap = useMemo(() => buildRecap(picked, absences), [picked, absences]);
-
-  const period = useMemo(() => {
-    const dates = picked.map((subject) => subject.archivedAt).filter(Boolean) as string[];
-    const date = fromISODate(dates.sort().pop() ?? todayISO());
-    return semesterLabel(date);
-  }, [picked]);
 
   // Both buttons draw the card to a PNG first; one at a time.
   const withImage = async (action: (png: string) => Promise<void>) => {
@@ -48,7 +40,7 @@ export default function RecapScreen() {
     try {
       await action(await svgToPng(card.current));
     } catch {
-      setNotice({ text: 'Não foi possível gerar a imagem.', error: true });
+      show({ text: 'Não foi possível gerar a imagem.', tone: 'error' });
     } finally {
       setBusy(false);
     }
@@ -57,24 +49,27 @@ export default function RecapScreen() {
   const share = () =>
     withImage(async (png) => {
       const result = await shareImage(png, { baseName: 'meu-semestre', caption: 'Meu semestre' });
-      setNotice(
-        result === 'shared'
-          ? null
-          : { text: 'Compartilhar só funciona no aplicativo do celular.', error: true },
-      );
+      if (result !== 'shared') {
+        show({ text: 'Compartilhar só funciona no aplicativo do celular.', tone: 'error' });
+      }
     });
 
   const save = () =>
     withImage(async (png) => {
       const result = await saveImage(png, 'meu-semestre');
-      setNotice(
+      show(
         result === 'saved'
-          ? { text: 'Imagem salva nas suas fotos.', error: false }
-          : { text: 'Permita o acesso às fotos para salvar a imagem.', error: true },
+          ? { text: 'Imagem salva nas suas fotos', tone: 'success' }
+          : { text: 'Permita o acesso às fotos para salvar a imagem.', tone: 'error' },
       );
     });
 
-  const cardWidth = Math.min(width - Spacing.lg * 2, 420);
+  // As wide as the screen allows, but never taller than the room above the buttons.
+  const cardWidth = Math.min(
+    width - Spacing.lg * 2,
+    420,
+    area ? ((area.height - CARD_MARGIN * 2) * 9) / 16 : 0,
+  );
 
   return (
     <View style={styles.screen}>
@@ -87,14 +82,18 @@ export default function RecapScreen() {
           </AppText>
         </View>
       ) : (
-        <ScrollView
-          contentContainerStyle={[styles.body, { paddingBottom: 32 + insets.bottom }]}
-          showsVerticalScrollIndicator={false}>
-          <View style={styles.cardShadow}>
-            <RecapCard ref={card} recap={recap} period={period} width={cardWidth} />
+        <>
+          <View style={styles.cardArea} onLayout={(event) => setArea(event.nativeEvent.layout)}>
+            {area && cardWidth > 0 ? (
+              <View style={styles.cardShadow}>
+                <RecapCard ref={card} recap={recap} period={period} width={cardWidth} />
+              </View>
+            ) : null}
           </View>
 
-          <View style={styles.actions}>
+          {/* Fixed under the card and above the system navigation bar, never scrolled away. */}
+          <View style={[styles.footer, { paddingBottom: Spacing.lg + insets.bottom }]}>
+            <Toast toast={toast} style={styles.toast} />
             <IconButton
               icon="tray.and.arrow.down"
               label="Salvar imagem"
@@ -112,12 +111,7 @@ export default function RecapScreen() {
               style={[styles.action, busy && styles.busy]}
             />
           </View>
-          {notice ? (
-            <AppText style={[styles.notice, notice.error && styles.noticeError]}>
-              {notice.text}
-            </AppText>
-          ) : null}
-        </ScrollView>
+        </>
       )}
     </View>
   );
@@ -128,11 +122,10 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: Palette.background,
   },
-  body: {
-    paddingTop: 24,
-    paddingHorizontal: Spacing.lg,
-    gap: Spacing.lg,
+  cardArea: {
+    flex: 1,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   cardShadow: {
     borderRadius: 16,
@@ -140,10 +133,16 @@ const styles = StyleSheet.create({
     elevation: 4,
     backgroundColor: Palette.brandDeep,
   },
-  actions: {
+  footer: {
     flexDirection: 'row',
     justifyContent: 'center',
     gap: Spacing.lg,
+    paddingTop: 4,
+  },
+  // Floats just above the buttons.
+  toast: {
+    bottom: '100%',
+    marginBottom: 12,
   },
   action: {
     width: 52,
@@ -154,14 +153,6 @@ const styles = StyleSheet.create({
   },
   busy: {
     opacity: 0.5,
-  },
-  notice: {
-    fontSize: 12,
-    color: Palette.textMuted,
-    textAlign: 'center',
-  },
-  noticeError: {
-    color: Palette.danger,
   },
   empty: {
     flex: 1,
