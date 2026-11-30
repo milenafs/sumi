@@ -662,7 +662,7 @@
           "weekday": 6,
           "start": "08:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -678,7 +678,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -694,7 +694,7 @@
           "weekday": 6,
           "start": "14:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -710,13 +710,13 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 4,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -732,13 +732,13 @@
           "weekday": 3,
           "start": "08:00",
           "end": "10:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 5,
           "start": "08:00",
           "end": "10:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -776,13 +776,13 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 4,
           "start": "08:00",
           "end": "10:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -972,7 +972,7 @@
           "weekday": 4,
           "start": "16:00",
           "end": "17:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -988,7 +988,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "15:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1004,7 +1004,7 @@
           "weekday": 5,
           "start": "10:00",
           "end": "11:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1020,7 +1020,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "15:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1036,7 +1036,7 @@
           "weekday": 4,
           "start": "16:00",
           "end": "17:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1052,7 +1052,7 @@
           "weekday": 4,
           "start": "16:00",
           "end": "17:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1068,7 +1068,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "15:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1084,7 +1084,7 @@
           "weekday": 4,
           "start": "10:00",
           "end": "11:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1100,7 +1100,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "15:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1116,7 +1116,7 @@
           "weekday": 5,
           "start": "08:00",
           "end": "09:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1148,13 +1148,13 @@
           "weekday": 2,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 5,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1349,7 +1349,7 @@
       "credits": 5,
       "unit": "REIT",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -1358,7 +1358,7 @@
       "credits": 5,
       "unit": "REIT",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -1367,13 +1367,13 @@
       "credits": 2,
       "unit": "REIT",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": [
         {
           "weekday": 2,
           "start": "14:00",
           "end": "15:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1383,13 +1383,13 @@
       "credits": 2,
       "unit": "REIT",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": [
         {
           "weekday": 2,
           "start": "16:00",
           "end": "17:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1399,13 +1399,13 @@
       "credits": 2,
       "unit": "REIT",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": [
         {
           "weekday": 3,
           "start": "19:00",
           "end": "20:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1415,13 +1415,13 @@
       "credits": 2,
       "unit": "REIT",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": [
         {
           "weekday": 3,
           "start": "21:00",
           "end": "22:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1437,7 +1437,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "17:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -1469,7 +1469,7 @@
           "weekday": 6,
           "start": "16:00",
           "end": "17:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -6781,7 +6781,7 @@
           "weekday": 6,
           "start": "08:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -7848,7 +7848,7 @@
           "weekday": 2,
           "start": "10:00",
           "end": "11:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 2,
@@ -7892,7 +7892,7 @@
           "weekday": 2,
           "start": "16:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -8542,7 +8542,7 @@
           "weekday": 5,
           "start": "19:00",
           "end": "23:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -12516,7 +12516,7 @@
           "weekday": 5,
           "start": "14:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -13443,13 +13443,13 @@
       "credits": 3,
       "unit": "FECFAU",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": [
         {
           "weekday": 6,
           "start": "08:00",
           "end": "10:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -32384,7 +32384,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -32400,7 +32400,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -32416,7 +32416,7 @@
           "weekday": 3,
           "start": "19:00",
           "end": "23:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -32432,7 +32432,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -34721,7 +34721,7 @@
       "credits": 2,
       "unit": "FEM",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": [
         {
           "weekday": 6,
@@ -35819,7 +35819,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -47514,7 +47514,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -47708,7 +47708,7 @@
           "weekday": 2,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 4,
@@ -47730,7 +47730,7 @@
           "weekday": 2,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 4,
@@ -51689,7 +51689,7 @@
           "weekday": 2,
           "start": "19:00",
           "end": "21:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52429,7 +52429,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52438,7 +52438,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52447,7 +52447,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52456,7 +52456,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "DP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52465,7 +52465,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52474,7 +52474,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "EF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52483,7 +52483,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "FE",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52492,7 +52492,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "LA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52501,7 +52501,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "MC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52510,7 +52510,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "MH",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52519,7 +52519,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "MN",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52528,7 +52528,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "MR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52537,7 +52537,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "RG",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52546,7 +52546,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "SC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52555,7 +52555,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "TP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52564,7 +52564,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "YF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52591,7 +52591,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -52647,7 +52647,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52679,7 +52679,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52695,7 +52695,7 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52727,7 +52727,7 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52743,7 +52743,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52759,7 +52759,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52807,7 +52807,7 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52823,7 +52823,7 @@
           "weekday": 5,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52839,7 +52839,7 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52855,7 +52855,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52871,7 +52871,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52903,7 +52903,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52919,7 +52919,7 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52935,7 +52935,7 @@
           "weekday": 5,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52951,7 +52951,7 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52976,7 +52976,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -52992,7 +52992,7 @@
           "weekday": 6,
           "start": "16:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -53008,7 +53008,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -53024,7 +53024,7 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -53040,7 +53040,7 @@
           "weekday": 5,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -53050,7 +53050,7 @@
       "credits": 6,
       "unit": "IFCH",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": [
         {
           "weekday": 3,
@@ -53113,7 +53113,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54254,7 +54254,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54281,7 +54281,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54290,7 +54290,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54299,7 +54299,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "F",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54335,7 +54335,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "J",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54362,7 +54362,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54389,7 +54389,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54398,7 +54398,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54416,7 +54416,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "G",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54425,7 +54425,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "H",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54434,7 +54434,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "I",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54443,7 +54443,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "J",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54452,7 +54452,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "K",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54461,7 +54461,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "R",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54470,7 +54470,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54479,7 +54479,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54497,7 +54497,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54506,7 +54506,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54515,7 +54515,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "F",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54524,7 +54524,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "G",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54533,7 +54533,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "H",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54542,7 +54542,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54551,7 +54551,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54569,7 +54569,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54578,7 +54578,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54587,7 +54587,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "F",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54596,7 +54596,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "G",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54605,7 +54605,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "H",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54754,7 +54754,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "M",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54763,7 +54763,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "N",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54772,7 +54772,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "O",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54799,7 +54799,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "R",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54808,7 +54808,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54817,7 +54817,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54826,7 +54826,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54835,7 +54835,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54844,7 +54844,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54853,7 +54853,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "F",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54862,7 +54862,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "G",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54871,7 +54871,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "H",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54880,7 +54880,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "I",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54889,7 +54889,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "J",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54898,7 +54898,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "K",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54907,7 +54907,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "L",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54916,7 +54916,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "M",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54925,7 +54925,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "N",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54934,7 +54934,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "O",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54943,7 +54943,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "P",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54952,7 +54952,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "Q",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -54961,7 +54961,7 @@
       "credits": 8,
       "unit": "IFCH",
       "turma": "R",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55141,7 +55141,7 @@
       "credits": 12,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55177,7 +55177,7 @@
       "credits": 12,
       "unit": "IFCH",
       "turma": "I",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55222,7 +55222,7 @@
       "credits": 12,
       "unit": "IFCH",
       "turma": "N",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55330,7 +55330,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "K",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55339,7 +55339,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "L",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55348,7 +55348,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "M",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55366,7 +55366,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "O",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55375,7 +55375,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "P",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55384,7 +55384,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "Q",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55393,7 +55393,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "R",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55402,7 +55402,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "S",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -55411,7 +55411,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56141,7 +56141,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56366,7 +56366,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56393,7 +56393,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CB",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56402,7 +56402,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56447,7 +56447,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56456,7 +56456,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "DR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56465,7 +56465,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56474,7 +56474,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56492,7 +56492,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56510,7 +56510,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JN",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56519,7 +56519,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56528,7 +56528,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56537,7 +56537,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56546,7 +56546,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56555,7 +56555,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56564,7 +56564,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "PM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56573,7 +56573,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "PP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56591,7 +56591,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56600,7 +56600,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56609,7 +56609,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56627,7 +56627,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56654,7 +56654,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CB",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56663,7 +56663,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56708,7 +56708,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56717,7 +56717,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "DR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56726,7 +56726,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56735,7 +56735,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56753,7 +56753,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56771,7 +56771,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JN",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56780,7 +56780,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56789,7 +56789,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56798,7 +56798,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56807,7 +56807,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56816,7 +56816,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56825,7 +56825,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "PM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56834,7 +56834,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "PP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56843,7 +56843,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56852,7 +56852,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56861,7 +56861,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56870,7 +56870,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56888,7 +56888,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56915,7 +56915,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CB",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56924,7 +56924,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56969,7 +56969,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56978,7 +56978,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "DR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56987,7 +56987,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -56996,7 +56996,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57014,7 +57014,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57032,7 +57032,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JN",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57041,7 +57041,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57050,7 +57050,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57059,7 +57059,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57068,7 +57068,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57077,7 +57077,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57086,7 +57086,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "PM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57095,7 +57095,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "PP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57113,7 +57113,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57122,7 +57122,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -57131,7 +57131,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -59061,7 +59061,7 @@
           "weekday": 4,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -62987,7 +62987,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -62996,7 +62996,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63005,7 +63005,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63023,7 +63023,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AJ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63032,7 +63032,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AK",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63041,7 +63041,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63050,7 +63050,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63059,7 +63059,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AV",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63077,7 +63077,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "BC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63086,7 +63086,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63095,7 +63095,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63104,7 +63104,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63113,7 +63113,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "ED",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63122,7 +63122,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "EL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63131,7 +63131,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63140,7 +63140,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FQ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63149,7 +63149,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "IF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63167,7 +63167,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63176,7 +63176,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63185,7 +63185,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63194,7 +63194,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JV",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63203,7 +63203,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63212,7 +63212,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LE",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63221,7 +63221,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LG",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63230,7 +63230,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63239,7 +63239,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63248,7 +63248,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63257,7 +63257,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MJ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63266,7 +63266,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63275,7 +63275,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63284,7 +63284,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63293,7 +63293,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NN",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63302,7 +63302,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "OA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63311,7 +63311,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "OT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63320,7 +63320,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "PF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63329,7 +63329,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RI",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63338,7 +63338,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63347,7 +63347,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63356,7 +63356,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63365,7 +63365,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63374,7 +63374,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63383,7 +63383,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63401,7 +63401,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63410,7 +63410,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63419,7 +63419,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "VC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63428,7 +63428,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "WR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63446,7 +63446,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63455,7 +63455,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63482,7 +63482,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AJ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63491,7 +63491,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AK",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63500,7 +63500,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63509,7 +63509,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63518,7 +63518,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AV",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63536,7 +63536,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "BC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63545,7 +63545,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63554,7 +63554,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63563,7 +63563,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63572,7 +63572,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63581,7 +63581,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "ED",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63590,7 +63590,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "EL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63599,7 +63599,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63608,7 +63608,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FQ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63617,7 +63617,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "IF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63626,7 +63626,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63635,7 +63635,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63644,7 +63644,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63653,7 +63653,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63662,7 +63662,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JV",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63671,7 +63671,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63680,7 +63680,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LE",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63689,7 +63689,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LG",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63698,7 +63698,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63707,7 +63707,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63716,7 +63716,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63725,7 +63725,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MJ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63734,7 +63734,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63743,7 +63743,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63752,7 +63752,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63761,7 +63761,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NN",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63770,7 +63770,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "OA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63779,7 +63779,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "OT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63788,7 +63788,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "PF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63797,7 +63797,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RI",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63806,7 +63806,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63815,7 +63815,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63824,7 +63824,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63833,7 +63833,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63842,7 +63842,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63851,7 +63851,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63860,7 +63860,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63869,7 +63869,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63878,7 +63878,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63887,7 +63887,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "VC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63896,7 +63896,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "WR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63914,7 +63914,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63923,7 +63923,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AB",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63932,7 +63932,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63941,7 +63941,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63959,7 +63959,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AJ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63968,7 +63968,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AK",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63977,7 +63977,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63986,7 +63986,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -63995,7 +63995,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AV",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64004,7 +64004,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64013,7 +64013,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "BC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64022,7 +64022,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64031,7 +64031,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64040,7 +64040,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64049,7 +64049,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64058,7 +64058,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "ED",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64067,7 +64067,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "EL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64076,7 +64076,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64085,7 +64085,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FQ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64094,7 +64094,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "IF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64103,7 +64103,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64112,7 +64112,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64121,7 +64121,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64130,7 +64130,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64139,7 +64139,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JV",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64148,7 +64148,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64157,7 +64157,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LE",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64166,7 +64166,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LG",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64175,7 +64175,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64184,7 +64184,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64193,7 +64193,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64202,7 +64202,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MJ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64211,7 +64211,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64220,7 +64220,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64229,7 +64229,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64238,7 +64238,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NN",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64247,7 +64247,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "OA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64256,7 +64256,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "OT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64265,7 +64265,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "PF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64274,7 +64274,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RI",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64283,7 +64283,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64292,7 +64292,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64301,7 +64301,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64310,7 +64310,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64319,7 +64319,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64328,7 +64328,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64337,7 +64337,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64346,7 +64346,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64355,7 +64355,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64364,7 +64364,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "VC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64373,7 +64373,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "WR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64391,7 +64391,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64400,7 +64400,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AB",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64409,7 +64409,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64418,7 +64418,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64436,7 +64436,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AJ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64445,7 +64445,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AK",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64454,7 +64454,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64463,7 +64463,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64472,7 +64472,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "AV",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64490,7 +64490,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "BC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64499,7 +64499,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64508,7 +64508,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "CT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64517,7 +64517,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64526,7 +64526,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64535,7 +64535,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "ED",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64544,7 +64544,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "EL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64553,7 +64553,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64562,7 +64562,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "FQ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64571,7 +64571,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "IF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64580,7 +64580,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64589,7 +64589,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64598,7 +64598,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64607,7 +64607,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64616,7 +64616,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "JV",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64625,7 +64625,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64634,7 +64634,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LE",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64643,7 +64643,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LG",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64652,7 +64652,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64661,7 +64661,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "LT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64670,7 +64670,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64679,7 +64679,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MJ",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64688,7 +64688,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64697,7 +64697,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "MS",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64706,7 +64706,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64715,7 +64715,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "NN",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64724,7 +64724,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "OA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64733,7 +64733,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "OT",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64742,7 +64742,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "PF",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64751,7 +64751,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RI",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64760,7 +64760,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RL",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64769,7 +64769,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64778,7 +64778,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "RO",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64787,7 +64787,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64796,7 +64796,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SM",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64805,7 +64805,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "SP",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64814,7 +64814,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TA",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64823,7 +64823,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TD",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64832,7 +64832,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "TR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64841,7 +64841,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "VC",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -64850,7 +64850,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "WR",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66371,7 +66371,7 @@
       "credits": 4,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66727,7 +66727,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "A",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66736,7 +66736,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66745,7 +66745,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66754,7 +66754,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66763,7 +66763,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66772,7 +66772,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "F",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66781,7 +66781,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "G",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66790,7 +66790,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "H",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66826,7 +66826,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66835,7 +66835,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66880,7 +66880,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "B",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66889,7 +66889,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66898,7 +66898,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66907,7 +66907,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66925,7 +66925,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "G",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -66934,7 +66934,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "H",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67002,7 +67002,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67020,7 +67020,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "F",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67065,7 +67065,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67074,7 +67074,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67101,7 +67101,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "G",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67110,7 +67110,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "H",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67137,7 +67137,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67155,7 +67155,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67164,7 +67164,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "F",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67182,7 +67182,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "H",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67209,7 +67209,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "C",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67218,7 +67218,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "D",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67227,7 +67227,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "E",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67236,7 +67236,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "F",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67245,7 +67245,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "G",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67254,7 +67254,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "H",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67263,7 +67263,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "I",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -67272,7 +67272,7 @@
       "credits": 2,
       "unit": "IFCH",
       "turma": "J",
-      "professor": null,
+      "professor": "A definir",
       "meetings": []
     },
     {
@@ -68972,7 +68972,7 @@
           "weekday": 3,
           "start": "21:00",
           "end": "23:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 5,
@@ -72105,7 +72105,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -75867,7 +75867,7 @@
           "weekday": 4,
           "start": "16:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 5,
@@ -76523,7 +76523,7 @@
           "weekday": 4,
           "start": "08:00",
           "end": "10:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 6,
@@ -78408,7 +78408,7 @@
           "weekday": 5,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -78848,7 +78848,7 @@
           "weekday": 5,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -79084,7 +79084,7 @@
           "weekday": 5,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -80352,7 +80352,7 @@
           "weekday": 2,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -80432,7 +80432,7 @@
           "weekday": 2,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -80512,7 +80512,7 @@
           "weekday": 2,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -80592,7 +80592,7 @@
           "weekday": 2,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -82598,7 +82598,7 @@
           "weekday": 6,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -82710,7 +82710,7 @@
           "weekday": 5,
           "start": "08:00",
           "end": "10:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -82726,7 +82726,7 @@
           "weekday": 5,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -83102,7 +83102,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -84853,7 +84853,7 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -89431,13 +89431,13 @@
           "weekday": 2,
           "start": "08:00",
           "end": "10:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 4,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
@@ -89864,7 +89864,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "16:00",
-          "location": null
+          "location": "A definir"
         },
         {
           "weekday": 4,
@@ -89959,7 +89959,7 @@
           "weekday": 5,
           "start": "16:00",
           "end": "18:00",
-          "location": null
+          "location": "A definir"
         }
       ]
     },
