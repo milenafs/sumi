@@ -14,8 +14,10 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { TextButton } from '@/components/ui/TextButton';
 import { Palette, Spacing, StatusPalette } from '@/constants/theme';
+import { inferTurma } from '@/lib/catalog';
 import { WEEKDAY_NAMES } from '@/lib/date';
 import { formatFaults, statusFor } from '@/lib/faults';
+import { subjectTerm, termLabel } from '@/lib/semester';
 import { useSubjects } from '@/store/subjects';
 
 export default function SubjectScreen() {
@@ -88,6 +90,17 @@ export default function SubjectScreen() {
         <InfoCard>
           <InfoRow label="Créditos" value={subject.credits} />
           <InfoRow label="Faltas permitidas" value={formatFaults(subject.allowedFaults)} />
+          <InfoRow
+            label="Turma"
+            value={
+              subject.turma ||
+              subject.catalog?.turma ||
+              // Saved before turmas were kept: the catalogue can usually tell which it was.
+              inferTurma({ ...subject, term: subjectTerm(subject) }) ||
+              '—'
+            }
+          />
+          <InfoRow label="Semestre" value={termLabel(subjectTerm(subject))} />
           <InfoRow label="Professor" value={subject.professor || '—'} />
         </InfoCard>
 

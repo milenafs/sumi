@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 
 import { catalogSemester, offeringFingerprint, type CatalogSubject } from '@/lib/catalog';
+import { laterTerm, subjectTerm, termOf } from '@/lib/semester';
 import { defaultAllowedFaults, effectiveFaultMode, formatFaults, hasSplitDays } from '@/lib/faults';
 import type { CatalogLink, FaultMode, Meeting, Subject } from '@/lib/types';
 import { useSubjects } from '@/store/subjects';
@@ -17,6 +18,7 @@ export function useSubjectDraft(initial?: Subject) {
   const [name, setName] = useState(initial?.name ?? '');
   const [credits, setCredits] = useState(initial ? String(initial.credits) : '');
   const [professor, setProfessor] = useState(initial?.professor ?? '');
+  const [turma, setTurma] = useState(initial?.turma ?? '');
   const [meetings, setMeetings] = useState<Meeting[]>(initial?.meetings ?? []);
   // How a day with several classes counts. Asked of the student only when it matters.
   const [faultMode, setFaultModeState] = useState<FaultMode | undefined>(initial?.faultMode);
@@ -28,6 +30,17 @@ export function useSubjectDraft(initial?: Subject) {
   // The turma it came from, so a later catalogue can say what changed.
   const [catalogLink, setCatalogLink] = useState<CatalogLink | undefined>(initial?.catalog);
 
+  // The semester it belongs to: the catalogue's, or today's if that is later,
+  // unless the student says otherwise (a subject planned for the next one).
+  const [term, setTermState] = useState(() =>
+    initial ? subjectTerm(initial) : laterTerm(catalogSemester(), termOf()),
+  );
+  const [termChosen, setTermChosen] = useState(false);
+  const setTerm = (next: string) => {
+    setTermChosen(true);
+    setTermState(next);
+  };
+
   /** Picking a subject from the semester's catalogue fills the rest. */
   const applyCatalogSubject = (subject: CatalogSubject) => {
     setCatalogLink({
@@ -36,10 +49,14 @@ export function useSubjectDraft(initial?: Subject) {
       turma: subject.turma,
       seen: offeringFingerprint(subject),
     });
+    // A catalogue older than today's semester must not date the subject in the
+    // past — and a semester the student picked by hand is theirs to keep.
+    if (!termChosen && !initial) setTermState(laterTerm(catalogSemester(), termOf()));
     setCode(subject.code);
     setName(subject.name);
     setCredits(String(subject.credits));
     setProfessor(subject.professor ?? '');
+    setTurma(subject.turma ?? '');
     // A turma listed without a schedule must not wipe the one already typed.
     if (subject.meetings.length > 0) {
       setMeetings(subject.meetings.map((meeting) => ({ ...meeting })));
@@ -78,12 +95,14 @@ export function useSubjectDraft(initial?: Subject) {
     name: name.trim(),
     credits: Number(credits.replace(',', '.')) || 0,
     professor: professor.trim() || undefined,
+    turma: turma.trim().toUpperCase() || undefined,
     meetings,
     allowedFaults: Number.isFinite(parsedAllowed) ? parsedAllowed : suggestedAllowed,
     // Only meaningful when a day has several classes; otherwise both count the same.
     faultMode: split ? faultMode : undefined,
     // A code typed over the picked one is a different subject: drop the link.
     catalog: catalogLink?.code.toUpperCase() === finalCode ? catalogLink : undefined,
+    term,
   });
 
   return {
@@ -96,6 +115,10 @@ export function useSubjectDraft(initial?: Subject) {
     setCredits,
     professor,
     setProfessor,
+    turma,
+    setTurma,
+    term,
+    setTerm,
     meetings,
     setMeetings,
     allowedValue,

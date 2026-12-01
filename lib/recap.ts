@@ -8,7 +8,7 @@ import {
   totalMeetings,
   type FaultStatus,
 } from './faults';
-import { semesterLabel } from './semester';
+import { subjectTerm, termLabel, termOf } from './semester';
 import { subjectColor } from './subjectColors';
 import type { Absence, Subject, Weekday } from './types';
 
@@ -110,32 +110,21 @@ export function buildRecap(subjects: Subject[], absences: Absence[]): Recap {
   };
 }
 
-/**
- * The semester to sum up, and its subjects: the ones still running plus every
- * one closed in the same semester — closing some subjects early doesn't drop
- * them from the recap. When nothing belongs to the current semester (early in
- * the year, before new subjects are added), it is the last semester closed.
- */
+/** Every subject of a semester, running and closed alike. */
+export function termSubjects(subjects: Subject[], term: string): Subject[] {
+  return subjects.filter((subject) => subjectTerm(subject) === term);
+}
+
+/** The semester to recap: the most recent one any subject belongs to. */
+export function recapTerm(subjects: Subject[], today: Date = new Date()): string {
+  return subjects.map(subjectTerm).sort().at(-1) ?? termOf(today);
+}
+
+/** The subjects of the semester to recap, with its name. Closing some early doesn't drop them. */
 export function semesterSubjects(
   subjects: Subject[],
   today: Date = new Date(),
-): { label: string; subjects: Subject[] } {
-  const current = semesterLabel(today);
-  // Running subjects belong to today's semester; closed ones to the one they were closed in.
-  const semesterOf = (subject: Subject) =>
-    !subject.archived
-      ? current
-      : subject.archivedAt
-        ? semesterLabel(fromISODate(subject.archivedAt))
-        : null;
-
-  const inCurrent = subjects.filter((subject) => semesterOf(subject) === current);
-  if (inCurrent.length > 0) return { label: current, subjects: inCurrent };
-
-  const latest = subjects
-    .filter((subject) => subject.archived && subject.archivedAt)
-    .sort((a, b) => (b.archivedAt ?? '').localeCompare(a.archivedAt ?? ''))[0];
-  if (!latest) return { label: current, subjects: [] };
-  const label = semesterOf(latest) as string;
-  return { label, subjects: subjects.filter((subject) => semesterOf(subject) === label) };
+): { term: string; label: string; subjects: Subject[] } {
+  const term = recapTerm(subjects, today);
+  return { term, label: termLabel(term), subjects: termSubjects(subjects, term) };
 }

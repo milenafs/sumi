@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -12,7 +12,7 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { Palette, Spacing } from '@/constants/theme';
 import { formatFaults } from '@/lib/faults';
-import { semesterEndWindow } from '@/lib/semester';
+import { activeBefore, semesterEndWindow, subjectTerm } from '@/lib/semester';
 import { subjectColor } from '@/lib/subjectColors';
 import { useSubjects } from '@/store/subjects';
 
@@ -34,10 +34,13 @@ export default function EndSemesterScreen() {
   const insets = useSafeAreaInsets();
   const { subjects, faultsOf, archiveSubjects, updateSettings } = useSubjects();
   const active = useMemo(() => subjects.filter((subject) => !subject.archived), [subjects]);
+  // From a prompt about subjects of a semester that is over ("before 2027/1"):
+  // only those start ticked.
+  const { before } = useLocalSearchParams<{ before?: string }>();
 
   // Everything starts ticked: at the end of a semester that is the usual case.
   const [selected, setSelected] = useState<Set<string>>(
-    () => new Set(active.map((subject) => subject.id)),
+    () => new Set((before ? activeBefore(active, before) : active).map((subject) => subject.id)),
   );
   const [confirming, setConfirming] = useState(false);
 
@@ -133,7 +136,14 @@ export default function EndSemesterScreen() {
           archiveSubjects(ids);
           const window = semesterEndWindow();
           if (window) updateSettings({ semesterPromptDone: window });
-          router.replace('/semester/recap');
+          // Closing every subject ends the semester: show its recap, to share.
+          // Closing only some is just tidying up, so back to where they were.
+          if (allChosen) {
+            const term = chosen.map(subjectTerm).sort().at(-1) as string;
+            router.replace({ pathname: '/semester/recap', params: { term } });
+          } else {
+            router.back();
+          }
         }}
       />
     </View>

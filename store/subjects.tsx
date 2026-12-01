@@ -10,6 +10,8 @@ import React, {
 
 import { todayISO } from '@/lib/date';
 import { faultCount } from '@/lib/faults';
+import { catalogSemester } from '@/lib/catalog';
+import { laterTerm, termOf } from '@/lib/semester';
 import { findSubjectByCode } from '@/lib/subjectCode';
 import { nextColor } from '@/lib/subjectColors';
 import { createId, emptyData, loadData, saveData } from '@/lib/storage';
@@ -128,6 +130,9 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
         ...draft,
         id: createId(),
         archived: false,
+        // Typed by hand, it still belongs to the semester the catalogue is on (or
+        // today's, if that is later) — the same one the add-subject guard checks.
+        term: draft.term ?? laterTerm(catalogSemester(), termOf()),
         // A colour nobody else has, so the new subject stands out from the rest.
         color: draft.color ?? nextColor(data.subjects.map((existing) => existing.color)),
         createdAt: new Date().toISOString(),
@@ -164,14 +169,22 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const setArchived = useCallback((id: string, archived: boolean) => {
-    setData((current) => ({
-      ...current,
-      subjects: current.subjects.map((subject) =>
-        subject.id === id
-          ? { ...subject, archived, archivedAt: archived ? todayISO() : undefined }
-          : subject,
-      ),
-    }));
+    setData((current) => {
+      // Two running subjects with one code would collide: a closed subject
+      // stays closed while its code is in use again (the student repeated it).
+      const subject = current.subjects.find((candidate) => candidate.id === id);
+      if (subject && !archived && findSubjectByCode(current.subjects, subject.code, id)) {
+        return current;
+      }
+      return {
+        ...current,
+        subjects: current.subjects.map((candidate) =>
+          candidate.id === id
+            ? { ...candidate, archived, archivedAt: archived ? todayISO() : undefined }
+            : candidate,
+        ),
+      };
+    });
   }, []);
 
   const archiveSubjects = useCallback((ids: string[]) => {

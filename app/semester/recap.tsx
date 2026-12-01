@@ -1,3 +1,4 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type Svg from 'react-native-svg';
@@ -9,7 +10,8 @@ import { IconButton } from '@/components/ui/IconButton';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Toast, useToast } from '@/components/ui/Toast';
 import { Palette, Spacing } from '@/constants/theme';
-import { buildRecap, semesterSubjects } from '@/lib/recap';
+import { buildRecap, semesterSubjects, termSubjects } from '@/lib/recap';
+import { termLabel } from '@/lib/semester';
 import { saveImage, shareImage, svgToPng } from '@/lib/shareImage';
 import { useSubjects } from '@/store/subjects';
 
@@ -19,6 +21,9 @@ const CARD_MARGIN = 16;
 export default function RecapScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  // Set when opened for a particular semester ("2026/2"): from Perfil, or right
+  // after closing one. Otherwise the current semester, or the latest there is.
+  const { term } = useLocalSearchParams<{ term?: string }>();
   const { subjects, absences } = useSubjects();
   const card = useRef<Svg>(null);
   const [busy, setBusy] = useState(false);
@@ -29,7 +34,13 @@ export default function RecapScreen() {
   // The subjects just closed, when coming from "Encerrar semestre"; otherwise
   // the current semester, or the last one closed.
   // Everything from this semester, running and closed.
-  const { label: period, subjects: picked } = useMemo(() => semesterSubjects(subjects), [subjects]);
+  const { label: period, subjects: picked } = useMemo(
+    () =>
+      term
+        ? { label: termLabel(term), subjects: termSubjects(subjects, term) }
+        : semesterSubjects(subjects),
+    [subjects, term],
+  );
 
   const recap = useMemo(() => buildRecap(picked, absences), [picked, absences]);
 
