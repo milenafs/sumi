@@ -19,6 +19,8 @@ export type Subject = {
   name: string;
   credits: number;
   professor?: string;
+  /** The DAC class letter(s), e.g. "A" or "AB". Filled in from the catalogue. */
+  turma?: string;
   meetings: Meeting[];
   /** Defaults to 25% of the semester's meetings; editable per subject. */
   allowedFaults: number;
@@ -43,6 +45,12 @@ export type Subject = {
    * typed by hand, created before this existed, or whose code was changed.
    */
   catalog?: CatalogLink;
+  /**
+   * The semester it belongs to, "2026/2". From the catalogue when the subject
+   * was picked from it, otherwise from the day it was added. Older subjects
+   * have none and fall back to their creation date (lib/semester).
+   */
+  term?: string;
   createdAt: string;
 };
 
@@ -100,6 +108,8 @@ export type Settings = {
    * card on Home was dismissed or answered, so it doesn't ask again.
    */
   semesterPromptDone?: string;
+  /** The semester ("2027/1") whose "matérias do semestre passado" card was dismissed. */
+  stalePromptDone?: string;
 };
 
 export type AppData = {

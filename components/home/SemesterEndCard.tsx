@@ -4,22 +4,20 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Palette, Radius, Type } from '@/constants/theme';
-import { semesterEndWindow } from '@/lib/semester';
+import { semesterEndWindow, staleSubjects, termLabel, termOf, subjectTerm } from '@/lib/semester';
 import { useSubjects } from '@/store/subjects';
 
-/**
- * At the end of June and of November, Home asks whether the semester is over
- * and offers to close it and show the recap. Answering either way — closing
- * it or "Agora não" — keeps it quiet until the next semester ends.
- */
-export function SemesterEndCard() {
-  const router = useRouter();
-  const { ready, subjects, settings, updateSettings } = useSubjects();
+type PromptProps = {
+  title: string;
+  body: string;
+  dismissLabel: string;
+  actionLabel: string;
+  onDismiss: () => void;
+  onAction: () => void;
+};
 
-  const window = semesterEndWindow();
-  const hasActive = subjects.some((subject) => !subject.archived);
-  if (!ready || !window || !hasActive || settings.semesterPromptDone === window) return null;
-
+/** The quiet grey question both cards share. */
+function Prompt({ title, body, dismissLabel, actionLabel, onDismiss, onAction }: PromptProps) {
   return (
     <View style={styles.card}>
       <View style={styles.top}>
@@ -28,12 +26,9 @@ export function SemesterEndCard() {
         </View>
         <View style={styles.text}>
           <AppText weight="semibold" style={styles.title}>
-            O semestre acabou?
+            {title}
           </AppText>
-          <AppText style={styles.body}>
-            Encerre as matérias que terminaram e veja o resumo do seu semestre, pronto para
-            compartilhar.
-          </AppText>
+          <AppText style={styles.body}>{body}</AppText>
         </View>
       </View>
 
@@ -41,22 +36,70 @@ export function SemesterEndCard() {
         <Pressable
           accessibilityRole="button"
           hitSlop={8}
-          onPress={() => updateSettings({ semesterPromptDone: window })}
+          onPress={onDismiss}
           style={({ pressed }) => [styles.secondary, pressed && styles.pressed]}>
           <AppText weight="medium" style={styles.secondaryLabel}>
-            Agora não
+            {dismissLabel}
           </AppText>
         </Pressable>
         <Pressable
           accessibilityRole="button"
-          onPress={() => router.push('/semester/end')}
+          onPress={onAction}
           style={({ pressed }) => [styles.primary, pressed && styles.pressed]}>
           <AppText weight="medium" style={styles.primaryLabel}>
-            Encerrar semestre
+            {actionLabel}
           </AppText>
         </Pressable>
       </View>
     </View>
+  );
+}
+
+/**
+ * Asks whether a semester is over, in two situations. A new semester has begun
+ * and subjects from the one before are still running: "Essas matérias já
+ * terminaram?". Or it is the end of June or of November: "O semestre acabou?".
+ * Either way it only asks — nothing is closed until the student says so — and
+ * answering or dismissing keeps it quiet until the next time.
+ */
+export function SemesterEndCard() {
+  const router = useRouter();
+  const { ready, subjects, settings, updateSettings } = useSubjects();
+  if (!ready) return null;
+
+  const now = termOf();
+  const stale = staleSubjects(subjects);
+  if (stale.length > 0 && settings.stalePromptDone !== now) {
+    const terms = [...new Set(stale.map(subjectTerm))].sort();
+    const codes = stale.slice(0, 3).map((subject) => subject.code);
+    const more = stale.length - codes.length;
+    return (
+      <Prompt
+        title="Essas matérias já terminaram?"
+        body={`${codes.join(', ')}${more > 0 ? ` e mais ${more}` : ''} ${
+          stale.length === 1 ? 'é' : 'são'
+        } do ${terms.map(termLabel).join(' e do ')}. Encerre para ver o resumo e deixar a Home só com o semestre atual.`}
+        dismissLabel="Ainda não"
+        actionLabel="Encerrar"
+        onDismiss={() => updateSettings({ stalePromptDone: now })}
+        onAction={() => router.push({ pathname: '/semester/end', params: { before: now } })}
+      />
+    );
+  }
+
+  const window = semesterEndWindow();
+  const hasActive = subjects.some((subject) => !subject.archived);
+  if (!window || !hasActive || settings.semesterPromptDone === window) return null;
+
+  return (
+    <Prompt
+      title="O semestre acabou?"
+      body="Encerre as matérias que terminaram e veja o resumo do seu semestre, pronto para compartilhar."
+      dismissLabel="Agora não"
+      actionLabel="Encerrar semestre"
+      onDismiss={() => updateSettings({ semesterPromptDone: window })}
+      onAction={() => router.push('/semester/end')}
+    />
   );
 }
 

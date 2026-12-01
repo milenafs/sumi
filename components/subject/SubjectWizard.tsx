@@ -6,6 +6,7 @@ import { CatalogSearch } from '@/components/subject/CatalogSearch';
 import { FaultModeQuestion } from '@/components/subject/FaultModeQuestion';
 import { InfoCard, InfoRow } from '@/components/subject/InfoCard';
 import { MeetingsEditor } from '@/components/subject/MeetingsEditor';
+import { SemesterField } from '@/components/subject/SemesterField';
 import { useSubjectDraft, type SubjectDraft } from '@/components/subject/useSubjectDraft';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
@@ -15,6 +16,7 @@ import { TextButton } from '@/components/ui/TextButton';
 import { Palette, Spacing, Type } from '@/constants/theme';
 import type { CatalogSubject } from '@/lib/catalog';
 import { WEEKDAY_NAMES } from '@/lib/date';
+import { termLabel } from '@/lib/semester';
 import {
   SEMESTER_WEEKS,
   faultSlotsPerWeek,
@@ -120,6 +122,14 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
               onChangeText={draft.setProfessor}
               placeholder="—"
             />
+            <Field
+              label="Turma"
+              value={draft.turma}
+              onChangeText={draft.setTurma}
+              autoCapitalize="characters"
+              placeholder="—"
+            />
+            <SemesterField value={draft.term} onChange={draft.setTerm} />
           </View>
         ) : null}
 
@@ -175,6 +185,8 @@ export function SubjectWizard({ onSubmit }: SubjectWizardProps) {
               <InfoRow label="Nome" value={draft.name.trim()} />
               <InfoRow label="Créditos" value={draft.credits.trim() || '—'} />
               <InfoRow label="Professor" value={draft.professor.trim() || '—'} />
+              <InfoRow label="Turma" value={draft.turma.trim().toUpperCase() || '—'} />
+              <InfoRow label="Semestre" value={termLabel(draft.term)} />
               <InfoRow label="Faltas permitidas" value={draft.allowedValue} />
               {draft.split ? (
                 <InfoRow

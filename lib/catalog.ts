@@ -186,6 +186,37 @@ export function findInCatalog(code: string): CatalogSubject | undefined {
 }
 
 /**
+ * The turma of a subject saved without one: the only offering of its code, in
+ * the loaded catalogue's semester, with the same weekly schedule (rooms aside)
+ * and professor. Undefined when it isn't clear-cut — a wrong guess is worse
+ * than a dash.
+ */
+export function inferTurma(subject: {
+  code: string;
+  term: string;
+  professor?: string;
+  meetings: Meeting[];
+}): string | undefined {
+  if (subject.term !== semester || subject.meetings.length === 0) return undefined;
+  const slots = (meetings: Meeting[]) =>
+    meetings
+      .map((m) => `${m.weekday}${m.start}${m.end}`)
+      .sort()
+      .join('|');
+  const wanted = slots(subject.meetings);
+  const needle = normalize(subject.code);
+  const professor = subject.professor ? normalize(subject.professor) : undefined;
+
+  const matches = subjects.filter(
+    (offering) =>
+      normalize(offering.code) === needle &&
+      slots(offering.meetings) === wanted &&
+      (!professor || !offering.professor || normalize(offering.professor) === professor),
+  );
+  return matches.length === 1 ? matches[0].turma : undefined;
+}
+
+/**
  * Matches on code or name, so "calculo" finds MA111 as readily as "ma1".
  * Exact code matches come first — typing a full code shows its turmas before
  * anything that merely contains those letters.

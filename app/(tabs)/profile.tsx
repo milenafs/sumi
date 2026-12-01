@@ -12,8 +12,9 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { TextButton } from '@/components/ui/TextButton';
 import { Palette, Spacing, withAlpha } from '@/constants/theme';
-import { fromISODate } from '@/lib/date';
-import { semesterLabel } from '@/lib/semester';
+import { formatFaults } from '@/lib/faults';
+import { recapTerm } from '@/lib/recap';
+import { subjectTerm, termLabel } from '@/lib/semester';
 import { subjectColor } from '@/lib/subjectColors';
 import type { Subject } from '@/lib/types';
 import { useSubjects } from '@/store/subjects';
@@ -46,7 +47,8 @@ function ActionRow({
 
 export default function ProfileScreen() {
   const router = useRouter();
-  const { profile, subjects, faultsOf, updateProfile, setArchived } = useSubjects();
+  const { profile, subjects, faultsOf, updateProfile, setArchived, findSubjectByCode } =
+    useSubjects();
 
   const active = useMemo(() => subjects.filter((subject) => !subject.archived), [subjects]);
   // Which semesters under "Matérias concluídas" are open. All start closed.
@@ -59,17 +61,22 @@ export default function ProfileScreen() {
       return next;
     });
 
-  // Closed subjects, grouped by the semester they were closed in, most recent first.
+  // A new semester has begun once a subject of a newer one exists.
+  const newestTerm = useMemo(() => recapTerm(subjects), [subjects]);
+
+  // Closed subjects, grouped by the semester they belong to, most recent first.
   const archivedBySemester = useMemo(() => {
     const groups = new Map<string, Subject[]>();
     const closed = subjects
       .filter((subject) => subject.archived)
-      .sort((a, b) => (b.archivedAt ?? '').localeCompare(a.archivedAt ?? ''));
+      .sort(
+        (a, b) =>
+          subjectTerm(b).localeCompare(subjectTerm(a)) ||
+          (b.archivedAt ?? '').localeCompare(a.archivedAt ?? ''),
+      );
     for (const subject of closed) {
-      const label = subject.archivedAt
-        ? semesterLabel(fromISODate(subject.archivedAt))
-        : 'Sem data';
-      groups.set(label, [...(groups.get(label) ?? []), subject]);
+      const term = subjectTerm(subject);
+      groups.set(term, [...(groups.get(term) ?? []), subject]);
     }
     return [...groups.entries()];
   }, [subjects]);
@@ -150,15 +157,15 @@ export default function ProfileScreen() {
         {archivedBySemester.length > 0 ? (
           <>
             <SectionLabel>MATÉRIAS CONCLUÍDAS</SectionLabel>
-            {archivedBySemester.map(([semester, group]) => (
-              <InfoCard key={semester}>
+            {archivedBySemester.map(([term, group]) => (
+              <InfoCard key={term}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityState={{ expanded: openSemesters.has(semester) }}
-                  onPress={() => toggleSemester(semester)}
+                  accessibilityState={{ expanded: openSemesters.has(term) }}
+                  onPress={() => toggleSemester(term)}
                   style={({ pressed }) => [styles.semesterHeader, pressed && styles.pressed]}>
                   <AppText weight="semibold" style={styles.semesterTitle}>
-                    {semester}
+                    {termLabel(term)}
                   </AppText>
                   <AppText style={styles.semesterCount}>
                     {`${group.length} ${group.length === 1 ? 'matéria' : 'matérias'}`}
@@ -167,10 +174,21 @@ export default function ProfileScreen() {
                     name="chevron.right"
                     size={20}
                     color={Palette.muted}
-                    style={openSemesters.has(semester) && styles.chevronOpen}
+                    style={openSemesters.has(term) && styles.chevronOpen}
                   />
                 </Pressable>
-                {openSemesters.has(semester) &&
+                {openSemesters.has(term) ? (
+                  <TextButton
+                    compact
+                    label="Resumo do semestre"
+                    icon="sparkles"
+                    onPress={() =>
+                      router.push({ pathname: '/semester/recap', params: { term } })
+                    }
+                    style={styles.recapLink}
+                  />
+                ) : null}
+                {openSemesters.has(term) &&
                   group.map((subject) => (
                     <View key={subject.id} style={styles.archivedRow}>
                       <View style={[styles.dot, { backgroundColor: subjectColor(subject) }]} />
@@ -182,12 +200,22 @@ export default function ProfileScreen() {
                           {subject.name}
                         </AppText>
                       </View>
-                      <TextButton
-                        compact
-                        label="Reativar"
-                        icon="arrow.uturn.backward"
-                        onPress={() => setArchived(subject.id, false)}
-                      />
+                      {/* A subject closed by mistake can come back, until a newer semester
+                          has begun (one from a semester that is over would just sit on
+                          Home as last semester's) or its code is running again. */}
+                      {subjectTerm(subject) >= newestTerm &&
+                      !findSubjectByCode(subject.code, subject.id) ? (
+                        <TextButton
+                          compact
+                          label="Reativar"
+                          icon="arrow.uturn.backward"
+                          onPress={() => setArchived(subject.id, false)}
+                        />
+                      ) : (
+                        <AppText style={styles.archivedFaults}>
+                          {`${formatFaults(faultsOf(subject.id))}/${formatFaults(subject.allowedFaults)} faltas`}
+                        </AppText>
+                      )}
                     </View>
                   ))}
               </InfoCard>
@@ -275,6 +303,13 @@ const styles = StyleSheet.create({
   archivedCode: {
     fontSize: 13,
     color: Palette.text,
+  },
+  recapLink: {
+    alignSelf: 'flex-start',
+  },
+  archivedFaults: {
+    fontSize: 11,
+    color: Palette.textMuted,
   },
   archivedName: {
     fontSize: 11,

@@ -6,9 +6,10 @@ export function normalizeCode(code: string): string {
 }
 
 /**
- * The subject that already uses `code`, if any. `exceptId` leaves one subject
- * out, so a subject being edited doesn't clash with itself. Archived subjects
- * count: they come back if un-archived, and two with one code would collide.
+ * The running subject that already uses `code`, if any. `exceptId` leaves one
+ * subject out, so a subject being edited doesn't clash with itself. Closed
+ * subjects don't count: a student can take a subject again, and the old one is
+ * history. (Bringing one back is refused while a running one has its code.)
  */
 export function findSubjectByCode(
   subjects: Subject[],
@@ -18,6 +19,7 @@ export function findSubjectByCode(
   const wanted = normalizeCode(code);
   if (!wanted) return undefined;
   return subjects.find(
-    (subject) => subject.id !== exceptId && normalizeCode(subject.code) === wanted,
+    (subject) =>
+      !subject.archived && subject.id !== exceptId && normalizeCode(subject.code) === wanted,
   );
 }

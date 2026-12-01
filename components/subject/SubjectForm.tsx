@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { CodeField } from '@/components/subject/CodeField';
 import { FaultModeQuestion } from '@/components/subject/FaultModeQuestion';
 import { MeetingsEditor } from '@/components/subject/MeetingsEditor';
+import { SemesterField } from '@/components/subject/SemesterField';
 import { useSubjectDraft, type SubjectDraft } from '@/components/subject/useSubjectDraft';
 import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
@@ -56,6 +57,14 @@ export function SubjectForm({ initial, submitLabel, onSubmit, onCancel }: Subjec
         onChangeText={draft.setProfessor}
         placeholder="—"
       />
+      <Field
+        label="Turma"
+        value={draft.turma}
+        onChangeText={draft.setTurma}
+        autoCapitalize="characters"
+        placeholder="—"
+      />
+      <SemesterField value={draft.term} onChange={draft.setTerm} />
 
       <View style={styles.section}>
         <SectionLabel>HORÁRIOS</SectionLabel>
