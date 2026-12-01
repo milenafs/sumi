@@ -114,6 +114,53 @@ export function catalogSize(): number {
   return subjects.length;
 }
 
+/** Bumped on every swap, so screens can redraw with useSyncExternalStore. */
+let revision = 0;
+
+export function catalogRevision(): number {
+  return revision;
+}
+
+/**
+ * What the student copies from an offering, boiled down to a short string.
+ * Equal strings mean nothing they could see changed.
+ */
+export function offeringFingerprint(offering: CatalogSubject): string {
+  const meetings = [...offering.meetings]
+    .sort((a, b) => a.weekday - b.weekday || a.start.localeCompare(b.start))
+    .map((m) => `${m.weekday}${m.start}${m.end}${m.location}`);
+  const raw = JSON.stringify([
+    offering.name,
+    offering.credits,
+    offering.professor ?? '',
+    meetings,
+  ]);
+  // FNV-1a: only needs to tell versions of one offering apart, not resist anyone.
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < raw.length; i++) {
+    hash ^= raw.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16).padStart(8, '0');
+}
+
+/**
+ * The offering a subject was filled in from, if the loaded catalogue is the
+ * same semester and still lists it exactly once.
+ */
+export function findOffering(
+  offeringSemester: string,
+  code: string,
+  turma?: string,
+): CatalogSubject | undefined {
+  if (offeringSemester !== semester) return undefined;
+  const needle = normalize(code);
+  const matches = subjects.filter(
+    (subject) => normalize(subject.code) === needle && subject.turma === turma,
+  );
+  return matches.length === 1 ? matches[0] : undefined;
+}
+
 /** Swaps in a downloaded catalogue. Returns how many offerings it holds. */
 export function applyCatalog(file: CatalogFile): number {
   if (!file?.semester || !Array.isArray(file.subjects) || file.subjects.length === 0) {
@@ -121,6 +168,7 @@ export function applyCatalog(file: CatalogFile): number {
   }
   semester = file.semester;
   subjects = file.subjects.map(toCatalogSubject);
+  revision += 1;
   listeners.forEach((listener) => listener());
   return subjects.length;
 }

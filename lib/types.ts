@@ -38,7 +38,25 @@ export type Subject = {
    * the question existed.
    */
   faultMode?: FaultMode;
+  /**
+   * The catalogue offering this subject was filled in from. Unset for subjects
+   * typed by hand, created before this existed, or whose code was changed.
+   */
+  catalog?: CatalogLink;
   createdAt: string;
+};
+
+/** Points a subject at its turma in the catalogue, to notice when DAC changes it. */
+export type CatalogLink = {
+  /** "2027/1": only that semester's catalogue can speak for this turma. */
+  semester: string;
+  code: string;
+  turma?: string;
+  /**
+   * The offering's fingerprint the last time the student applied or ignored
+   * it. A different one means the catalogue changed since.
+   */
+  seen: string;
 };
 
 export type FaultMode = 'class' | 'day';
