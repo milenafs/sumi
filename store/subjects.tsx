@@ -14,6 +14,7 @@ import { findSubjectByCode } from '@/lib/subjectCode';
 import { nextColor } from '@/lib/subjectColors';
 import { createId, emptyData, loadData, saveData } from '@/lib/storage';
 import type { AppData, Absence, Profile, Settings, Subject } from '@/lib/types';
+import { refreshWidget } from '@/widget';
 
 type SubjectDraft = Omit<Subject, 'id' | 'createdAt' | 'archived' | 'archivedAt'>;
 
@@ -78,7 +79,8 @@ export function SubjectsProvider({ children }: { children: React.ReactNode }) {
   // Persist every change, but never the empty pre-hydration state.
   useEffect(() => {
     if (!hydrated.current) return;
-    void saveData(data);
+    // The widget reads storage, so redraw it once the save is done.
+    void saveData(data).then(() => refreshWidget(data));
   }, [data]);
 
   const getSubject = useCallback(
