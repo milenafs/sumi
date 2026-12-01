@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { CatalogChangeNote } from '@/components/subject/CatalogChangeNote';
 import { FaultHistory } from '@/components/subject/FaultHistory';
 import { FaultMeter } from '@/components/subject/FaultMeter';
 import { InfoCard, InfoRow } from '@/components/subject/InfoCard';
@@ -80,6 +81,8 @@ export default function SubjectScreen() {
             <AppText style={styles.name}>{subject.name}</AppText>
           </View>
         </InfoCard>
+
+        <CatalogChangeNote subject={subject} />
 
         <SectionLabel>INFORMAÇÕES</SectionLabel>
         <InfoCard>

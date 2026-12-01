@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 
-import type { CatalogSubject } from '@/lib/catalog';
+import { catalogSemester, offeringFingerprint, type CatalogSubject } from '@/lib/catalog';
 import { defaultAllowedFaults, effectiveFaultMode, formatFaults, hasSplitDays } from '@/lib/faults';
-import type { FaultMode, Meeting, Subject } from '@/lib/types';
+import type { CatalogLink, FaultMode, Meeting, Subject } from '@/lib/types';
 import { useSubjects } from '@/store/subjects';
 
 export type SubjectDraft = Omit<Subject, 'id' | 'createdAt' | 'archived'>;
@@ -25,8 +25,17 @@ export function useSubjectDraft(initial?: Subject) {
     initial ? formatFaults(initial.allowedFaults) : null,
   );
 
+  // The turma it came from, so a later catalogue can say what changed.
+  const [catalogLink, setCatalogLink] = useState<CatalogLink | undefined>(initial?.catalog);
+
   /** Picking a subject from the semester's catalogue fills the rest. */
   const applyCatalogSubject = (subject: CatalogSubject) => {
+    setCatalogLink({
+      semester: catalogSemester(),
+      code: subject.code,
+      turma: subject.turma,
+      seen: offeringFingerprint(subject),
+    });
     setCode(subject.code);
     setName(subject.name);
     setCredits(String(subject.credits));
@@ -62,8 +71,10 @@ export function useSubjectDraft(initial?: Subject) {
     setAllowedOverride(null);
   };
 
+  const finalCode = code.trim().toUpperCase();
+
   const toDraft = (): SubjectDraft => ({
-    code: code.trim().toUpperCase(),
+    code: finalCode,
     name: name.trim(),
     credits: Number(credits.replace(',', '.')) || 0,
     professor: professor.trim() || undefined,
@@ -71,6 +82,8 @@ export function useSubjectDraft(initial?: Subject) {
     allowedFaults: Number.isFinite(parsedAllowed) ? parsedAllowed : suggestedAllowed,
     // Only meaningful when a day has several classes; otherwise both count the same.
     faultMode: split ? faultMode : undefined,
+    // A code typed over the picked one is a different subject: drop the link.
+    catalog: catalogLink?.code.toUpperCase() === finalCode ? catalogLink : undefined,
   });
 
   return {
