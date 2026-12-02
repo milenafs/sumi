@@ -1578,7 +1578,7 @@
           "weekday": 6,
           "start": "14:00",
           "end": "18:00",
-          "location": "A definir"
+          "location": "AP01"
         }
       ]
     },
@@ -5073,22 +5073,6 @@
       "name": "Temas Transversais no Ensino de Biologia I",
       "credits": 4,
       "unit": "IB",
-      "turma": "A",
-      "professor": "Ana De Medeiros Arnt",
-      "meetings": [
-        {
-          "weekday": 4,
-          "start": "16:00",
-          "end": "18:00",
-          "location": "IB12"
-        }
-      ]
-    },
-    {
-      "code": "BD692",
-      "name": "Temas Transversais no Ensino de Biologia I",
-      "credits": 4,
-      "unit": "IB",
       "turma": "B",
       "professor": "Ana De Medeiros Arnt",
       "meetings": [
@@ -5097,6 +5081,22 @@
           "start": "19:00",
           "end": "21:00",
           "location": "IB05"
+        }
+      ]
+    },
+    {
+      "code": "BD692",
+      "name": "Temas Transversais no Ensino de Biologia I",
+      "credits": 4,
+      "unit": "IB",
+      "turma": "C",
+      "professor": "A definir",
+      "meetings": [
+        {
+          "weekday": 4,
+          "start": "14:00",
+          "end": "16:00",
+          "location": "A definir"
         }
       ]
     },
@@ -5127,14 +5127,14 @@
       "name": "Temas Transversais no Ensino de Biologia II",
       "credits": 4,
       "unit": "IB",
-      "turma": "B",
-      "professor": "Ana De Medeiros Arnt; Lais Rosa Viana",
+      "turma": "C",
+      "professor": "A definir",
       "meetings": [
         {
           "weekday": 5,
-          "start": "21:00",
-          "end": "23:00",
-          "location": "IB12"
+          "start": "19:00",
+          "end": "21:00",
+          "location": "A definir"
         }
       ]
     },
@@ -27061,22 +27061,6 @@
       ]
     },
     {
-      "code": "EG908",
-      "name": "Redes Ópticas",
-      "credits": 4,
-      "unit": "FEEC",
-      "turma": "A",
-      "professor": "Fabiano Fruett",
-      "meetings": [
-        {
-          "weekday": 6,
-          "start": "08:00",
-          "end": "12:00",
-          "location": "PE24"
-        }
-      ]
-    },
-    {
       "code": "EG918",
       "name": "Comunicações Móveis",
       "credits": 4,
@@ -37113,7 +37097,7 @@
           "weekday": 3,
           "start": "19:00",
           "end": "23:00",
-          "location": "ED09"
+          "location": "ED03"
         }
       ]
     },
@@ -72167,7 +72151,7 @@
       "credits": 4,
       "unit": "CEL",
       "turma": "D",
-      "professor": "Tania Regina Gomes Soares",
+      "professor": "Cynthia Pires Amaral",
       "meetings": [
         {
           "weekday": 3,
@@ -105889,7 +105873,7 @@
           "weekday": 5,
           "start": "14:00",
           "end": "18:00",
-          "location": "A definir"
+          "location": "UL31"
         }
       ]
     },
@@ -105937,7 +105921,7 @@
           "weekday": 5,
           "start": "08:00",
           "end": "12:00",
-          "location": "A definir"
+          "location": "UL55"
         }
       ]
     },
@@ -105953,7 +105937,7 @@
           "weekday": 3,
           "start": "08:00",
           "end": "10:00",
-          "location": "A definir"
+          "location": "CC00"
         }
       ]
     },
@@ -105969,7 +105953,7 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": "A definir"
+          "location": "CC00"
         }
       ]
     },
@@ -105985,7 +105969,7 @@
           "weekday": 3,
           "start": "10:00",
           "end": "12:00",
-          "location": "A definir"
+          "location": "LP10"
         }
       ]
     },
@@ -106001,7 +105985,7 @@
           "weekday": 4,
           "start": "14:00",
           "end": "16:00",
-          "location": "A definir"
+          "location": "SI03"
         },
         {
           "weekday": 6,
@@ -106029,7 +106013,7 @@
           "weekday": 4,
           "start": "10:00",
           "end": "12:00",
-          "location": "AC02"
+          "location": "AC03"
         }
       ]
     },
@@ -106051,7 +106035,7 @@
           "weekday": 4,
           "start": "10:00",
           "end": "12:00",
-          "location": "PB05"
+          "location": "SI05"
         }
       ]
     },
@@ -106067,13 +106051,13 @@
           "weekday": 2,
           "start": "08:00",
           "end": "12:00",
-          "location": "A definir"
+          "location": "SM01"
         },
         {
           "weekday": 4,
           "start": "10:00",
           "end": "12:00",
-          "location": "A definir"
+          "location": "SI08"
         }
       ]
     },
@@ -106117,13 +106101,13 @@
           "weekday": 2,
           "start": "14:00",
           "end": "16:00",
-          "location": "A definir"
+          "location": "SI04"
         },
         {
           "weekday": 5,
           "start": "14:00",
           "end": "18:00",
-          "location": "A definir"
+          "location": "CB07"
         }
       ]
     },
@@ -106139,13 +106123,13 @@
           "weekday": 2,
           "start": "14:00",
           "end": "16:00",
-          "location": "A definir"
+          "location": "SI03"
         },
         {
           "weekday": 5,
           "start": "14:00",
           "end": "18:00",
-          "location": "A definir"
+          "location": "CB05"
         }
       ]
     },
@@ -106161,19 +106145,19 @@
           "weekday": 2,
           "start": "14:00",
           "end": "16:00",
-          "location": "A definir"
+          "location": "SA11"
         },
         {
           "weekday": 4,
           "start": "14:00",
           "end": "16:00",
-          "location": "A definir"
+          "location": "SA11"
         },
         {
           "weekday": 6,
           "start": "14:00",
           "end": "16:00",
-          "location": "A definir"
+          "location": "SA11"
         }
       ]
     },
@@ -106205,7 +106189,7 @@
           "weekday": 4,
           "start": "10:00",
           "end": "12:00",
-          "location": "A definir"
+          "location": "SM01"
         }
       ]
     },
@@ -106291,7 +106275,7 @@
           "weekday": 6,
           "start": "14:00",
           "end": "18:00",
-          "location": "A definir"
+          "location": "AP01"
         }
       ]
     }
