@@ -90,3 +90,7 @@ O workflow compila o APK e o anexa a um GitHub Release. Ele usa a chave de debug
 do projeto, o que basta para instalar direto no celular.
 
 O catálogo de matérias do semestre fica em `assets/data/subjects-catalog.json`.
+
+## Licença
+
+[MIT](LICENSE)
