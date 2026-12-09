@@ -1288,7 +1288,7 @@
           "weekday": 5,
           "start": "10:00",
           "end": "12:00",
-          "location": "A definir"
+          "location": "PC17"
         }
       ]
     },
@@ -13037,7 +13037,7 @@
           "weekday": 3,
           "start": "14:00",
           "end": "18:00",
-          "location": "SM03"
+          "location": "PB09"
         }
       ]
     },
@@ -27732,7 +27732,7 @@
           "weekday": 6,
           "start": "19:00",
           "end": "23:00",
-          "location": "PB04"
+          "location": "ED03"
         }
       ]
     },
@@ -106073,7 +106073,7 @@
           "weekday": 2,
           "start": "10:00",
           "end": "12:00",
-          "location": "A definir"
+          "location": "SA11"
         },
         {
           "weekday": 4,
@@ -106085,7 +106085,7 @@
           "weekday": 6,
           "start": "10:00",
           "end": "12:00",
-          "location": "A definir"
+          "location": "SA11"
         }
       ]
     },
