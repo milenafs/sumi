@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sumi — controle de faltas para quem estuda na Unicamp</title>
+    <meta name="description" content="Chega de contar falta de cabeça. O Sumi mostra quantas vezes ainda dá para faltar em cada matéria." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="docs/icon.png" />
+    <meta property="og:title" content="Sumi" />
+    <meta property="og:description" content="O controle de faltas para quem estuda na Unicamp." />
+    <meta property="og:image" content="docs/icon.png" />
+    <style>
+      :root {
+        --brand: #1f41bb;
+        --ink: #202124;
+        --muted: #5f6368;
+        --line: #dadce0;
+        --soft: #f1f3f4;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; font: 14px/1.6 "Google Sans Text", Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+      a { color: var(--brand); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+
+      .bar { border-bottom: 1px solid var(--line); }
+      .bar div { max-width: 1040px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 10px; font-size: 18px; color: var(--muted); }
+      .bar img { width: 28px; height: 28px; border-radius: 7px; }
+
+      main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+
+      .hero { display: flex; gap: 28px; align-items: flex-start; }
+      .hero > img { width: 128px; height: 128px; border-radius: 28px; flex: none; }
+      .hero h1 { margin: 0 0 4px; font-size: 32px; line-height: 1.2; font-weight: 500; }
+      .hero .by { color: var(--muted); }
+      .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+      .badges span { background: var(--soft); border-radius: 6px; padding: 3px 10px; font-size: 13px; color: var(--muted); }
+      .btn { display: inline-block; background: var(--brand); color: #fff; font-weight: 500; font-size: 14px; padding: 10px 24px; border-radius: 999px; }
+      .btn:hover { text-decoration: none; filter: brightness(1.12); box-shadow: 0 1px 3px rgba(60,64,67,.35); }
+
+      nav.tabs { display: flex; gap: 32px; margin: 36px 0 28px; border-bottom: 1px solid var(--line); }
+      nav.tabs a { padding: 12px 2px; color: var(--muted); font-weight: 500; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+      nav.tabs a:first-child { color: var(--brand); border-color: var(--brand); }
+      nav.tabs a:hover { text-decoration: none; color: var(--ink); }
+
+      .shots { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+      .shots img { height: 460px; width: auto; flex: none; border-radius: 12px; border: 1px solid var(--line); scroll-snap-align: start; background: var(--soft); }
+
+      .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 56px; margin-top: 32px; }
+      h2 { margin: 0 0 12px; font-size: 20px; font-weight: 500; }
+      section + section { margin-top: 36px; }
+      .lead { font-size: 16px; }
+      ul, ol { padding-left: 1.3em; margin: 0; } li { margin: 8px 0; }
+
+      aside h2 { font-size: 16px; }
+      aside dl { margin: 0; }
+      aside dt { color: var(--muted); font-size: 12px; margin-top: 16px; }
+      aside dd { margin: 2px 0 0; font-size: 14px; }
+
+      .practices { border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+      .practices p { margin: 0 0 8px; } .practices p:last-child { margin: 0; }
+      footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+
+      @media (max-width: 760px) {
+        .cols { grid-template-columns: 1fr; gap: 28px; }
+        .hero { flex-direction: column; gap: 16px; }
+        .hero > img { width: 96px; height: 96px; border-radius: 22px; }
+        .shots img { height: 380px; }
+        nav.tabs { gap: 20px; overflow-x: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar"><div><img src="docs/icon.png" alt="" />Sumi</div></div>
+
+    <main>
+      <div class="hero">
+        <img src="docs/icon.png" alt="Ícone do Sumi" />
+        <div>
+          <h1>Sumi</h1>
+          <div class="by">Oferecido por <a href="https://github.com/milenafs">milenafs</a></div>
+          <div class="badges">
+            <span>Educação</span>
+            <span>Grátis</span>
+            <span>Sem anúncios</span>
+            <span>Android</span>
+          </div>
+          <a class="btn" href="https://github.com/milenafs/sumi/releases/download/v1.0.0/sumi-1.0.0.apk">Baixar para Android</a>
+        </div>
+      </div>
+
+      <nav class="tabs">
+        <a href="#visao-geral">Visão geral</a>
+        <a href="#privacidade">Práticas de privacidade</a>
+        <a href="#instalar">Como instalar</a>
+        <a href="https://github.com/milenafs/sumi/issues">Suporte</a>
+      </nav>
+
+      <div class="shots" aria-label="Capturas de tela">
+        <img src="docs/home.png" alt="Aulas de hoje" />
+        <img src="docs/materia.png" alt="Medidor de faltas da matéria" />
+        <img src="docs/perfil.png" alt="Grade da semana" />
+      </div>
+
+      <div class="cols">
+        <div>
+          <section id="visao-geral">
+            <h2>Visão geral</h2>
+            <p class="lead">
+              <b>Chega de contar falta de cabeça.</b> O controle de faltas para quem estuda na Unicamp.
+            </p>
+            <p>
+              Reprovar por falta dói mais do que reprovar por nota: não tem prova de recuperação. Cada matéria tem um
+              limite (25% de ausência) e, lá pelo meio do semestre, ninguém lembra mais quantas faltas já gastou. O Sumi
+              guarda essa conta por você e mostra, a qualquer hora, <b>quantas vezes ainda dá para faltar</b>.
+            </p>
+            <ul>
+              <li><b>Suas aulas de hoje, num relance.</b> Horário, sala e quanto do limite já foi usado. Marque <i>Presente</i> ou <i>Faltei</i> no próprio card.</li>
+              <li><b>Medidor de faltas.</b> Verde, amarelo, vermelho: você vê o perigo chegando antes dele chegar.</li>
+              <li><b>Aviso antes e depois da aula.</b> Uma notificação 10 minutos antes e outra 15 minutos depois, perguntando se você faltou.</li>
+              <li><b>Histórico com datas.</b> Cada falta guarda o dia, e você pode anotar o motivo.</li>
+              <li><b>Cadastro rápido.</b> Digite o código da matéria e o Sumi preenche nome, turma, professor e horários a partir do catálogo da DAC.</li>
+              <li><b>Grade da semana</b> no seu perfil, com uma cor para cada matéria.</li>
+              <li><b>Faltas por aula ou por dia.</b> Dois blocos seguidos em salas diferentes contam como duas faltas ou como uma, você escolhe.</li>
+              <li><b>Backup.</b> Exporte e importe seus dados quando trocar de celular.</li>
+            </ul>
+          </section>
+
+          <section id="privacidade">
+            <h2>Práticas de privacidade</h2>
+            <div class="practices">
+              <p>O Sumi <b>não coleta nem transmite</b> seus dados.</p>
+              <p>Tudo fica só no seu celular. Não tem login, não tem servidor, não tem anúncio, não tem rastreamento.</p>
+            </div>
+          </section>
+
+          <section id="instalar">
+            <h2>Como instalar</h2>
+            <ol>
+              <li><a href="https://github.com/milenafs/sumi/releases/download/v1.0.0/sumi-1.0.0.apk">Baixe o arquivo <code>.apk</code></a> (ou veja todas as versões na <a href="https://github.com/milenafs/sumi/releases">página de releases</a>).</li>
+              <li>Abra o arquivo no celular e permita a instalação de apps desta origem, se o Android pedir.</li>
+            </ol>
+          </section>
+        </div>
+
+        <aside>
+          <h2>Detalhes</h2>
+          <dl>
+            <dt>Versão</dt><dd>1.0.0</dd>
+            <dt>Atualizado</dt><dd>2 de dezembro de 2026</dd>
+            <dt>Tamanho</dt><dd>103,7 MB</dd>
+            <dt>Idioma</dt><dd>Português (Brasil)</dd>
+            <dt>Licença</dt><dd><a href="https://github.com/milenafs/sumi/blob/main/LICENSE">MIT</a></dd>
+            <dt>Código-fonte</dt><dd><a href="https://github.com/milenafs/sumi">github.com/milenafs/sumi</a></dd>
+          </dl>
+        </aside>
+      </div>
+
+      <footer>Sumi é um projeto de código aberto e não é um app oficial da Unicamp.</footer>
+    </main>
+  </body>
+</html>
