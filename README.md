@@ -45,6 +45,8 @@ ainda dá para faltar**.
 - **Cadastro rápido.** Digite o código da matéria e o Sumi preenche nome, turma,
   professor e horários a partir do catálogo de oferecimento da DAC.
 - **Grade da semana** no seu perfil, com uma cor para cada matéria.
+- **A sua cor.** Escolha a cor do app em Configurações: telas, widget, resumo
+  do semestre e o ícone no celular acompanham.
 - **Faltas por aula ou por dia.** Dois blocos seguidos em salas diferentes
   contam como duas faltas ou como uma, você escolhe.
 - **Backup.** Exporte e importe seus dados quando trocar de celular.
@@ -82,11 +84,14 @@ O APK é gerado pelo GitHub Actions (`.github/workflows/android-apk.yml`). Para
 publicar uma versão nova:
 
 ```bash
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
-O workflow compila o APK e o anexa a um GitHub Release. Ele usa a chave de debug
+O workflow compila o APK e o anexa a um GitHub Release. A versão do app vem da
+tag, e os links de download deste README e da página do app são atualizados na
+`main` automaticamente (depois, faça `git pull`). O aviso de atualização dentro
+do app continua manual: edite o `release.json`. Ele usa a chave de debug
 do projeto, o que basta para instalar direto no celular.
 
 O catálogo de matérias do semestre fica em `assets/data/subjects-catalog.json`.

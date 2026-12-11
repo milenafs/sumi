@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { Field } from '@/components/ui/Field';
 import { CardShadow, Palette } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { catalogSemester, searchCatalog, type CatalogSubject } from '@/lib/catalog';
 
 export type CodeFieldProps = {
@@ -16,6 +17,7 @@ export type CodeFieldProps = {
 };
 
 export function CodeField({ value, onChangeText, onSelect, error }: CodeFieldProps) {
+  const theme = useTheme();
   // Picking collapses the list; typing again brings it back. A field that
   // already has a code (editing a subject) starts collapsed too.
   const [picked, setPicked] = useState(() => value.trim().length > 0);
@@ -71,7 +73,7 @@ export function CodeField({ value, onChangeText, onSelect, error }: CodeFieldPro
                   {subject.code}
                 </AppText>
                 {subject.turma ? (
-                  <AppText weight="bold" style={styles.turma}>
+                  <AppText weight="bold" style={[styles.turma, { color: theme.brand }]}>
                     {`Turma ${subject.turma}`}
                   </AppText>
                 ) : null}
@@ -115,7 +117,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
     borderRadius: 8,
     overflow: 'hidden',
-    color: Palette.brand,
     backgroundColor: Palette.background,
   },
   professor: {

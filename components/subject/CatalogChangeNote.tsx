@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { TextButton } from '@/components/ui/TextButton';
 import { Palette, Radius, withAlpha } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { catalogRevision, subscribeCatalog } from '@/lib/catalog';
 import { catalogUpdateFor, catalogUpdatePatch } from '@/lib/catalogChanges';
 import { formatFaults } from '@/lib/faults';
@@ -18,6 +19,7 @@ import { useSubjects } from '@/store/subjects';
  * "Ignorar" keeps it quiet until the catalogue changes again.
  */
 export function CatalogChangeNote({ subject }: { subject: Subject }) {
+  const theme = useTheme();
   const { settings, updateSubject } = useSubjects();
   // Redraw when a download swaps the catalogue in.
   useSyncExternalStore(subscribeCatalog, catalogRevision);
@@ -36,10 +38,10 @@ export function CatalogChangeNote({ subject }: { subject: Subject }) {
   }
 
   return (
-    <View style={styles.note}>
+    <View style={[styles.note, { backgroundColor: withAlpha(theme.brand, 0.12) }]}>
       <View style={styles.header}>
-        <IconSymbol name="arrow.down.circle" size={18} color={Palette.brandDeep} />
-        <AppText weight="semibold" style={styles.title}>
+        <IconSymbol name="arrow.down.circle" size={18} color={theme.brandDeep} />
+        <AppText weight="semibold" style={[styles.title, { color: theme.brandDeep }]}>
           O catálogo mudou esta turma
         </AppText>
       </View>
@@ -74,7 +76,6 @@ const styles = StyleSheet.create({
     gap: 10,
     padding: 14,
     borderRadius: Radius.cardLg,
-    backgroundColor: withAlpha(Palette.brand, 0.12),
   },
   header: {
     flexDirection: 'row',
@@ -83,7 +84,6 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 13,
-    color: Palette.brandDeep,
   },
   change: {
     gap: 1,

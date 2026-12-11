@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Type } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export type StepIndicatorProps = {
   /** Zero-based index of the current step. */
@@ -11,11 +12,12 @@ export type StepIndicatorProps = {
 
 /** "Passo 2 de 4 · Dados", over a bar split into one segment per step. */
 export function StepIndicator({ current, labels }: StepIndicatorProps) {
+  const theme = useTheme();
   return (
     <View style={styles.wrapper} accessibilityRole="progressbar">
       <View style={styles.bar}>
         {labels.map((label, index) => (
-          <View key={label} style={[styles.segment, index <= current && styles.segmentDone]} />
+          <View key={label} style={[styles.segment, index <= current && { backgroundColor: theme.brand }]} />
         ))}
       </View>
       <AppText style={styles.caption}>
@@ -41,9 +43,6 @@ const styles = StyleSheet.create({
     height: 4,
     borderRadius: 2,
     backgroundColor: Palette.divider,
-  },
-  segmentDone: {
-    backgroundColor: Palette.brand,
   },
   caption: {
     ...Type.labelMedium,

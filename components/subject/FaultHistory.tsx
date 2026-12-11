@@ -9,6 +9,7 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import { PromptDialog } from '@/components/ui/PromptDialog';
 import { TextButton } from '@/components/ui/TextButton';
 import { Palette } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { formatDayMonth, formatWeekdayDayMonth, fromISODate } from '@/lib/date';
 import type { Absence, Meeting } from '@/lib/types';
 
@@ -33,6 +34,7 @@ export function FaultHistory({
   onRemove,
   onNote,
 }: FaultHistoryProps) {
+  const theme = useTheme();
   const [picking, setPicking] = useState(false);
   const [pending, setPending] = useState<Absence | null>(null);
   const [noting, setNoting] = useState<Absence | null>(null);
@@ -96,7 +98,7 @@ export function FaultHistory({
                 <IconSymbol
                   name="note.text"
                   size={18}
-                  color={absence.note ? Palette.brand : Palette.muted}
+                  color={absence.note ? theme.brand : Palette.muted}
                 />
               </Pressable>
               <Pressable

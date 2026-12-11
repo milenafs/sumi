@@ -14,6 +14,7 @@ export const emptyData: AppData = {
     // On from the start. The system permission is asked for on first launch
     // (see NotificationBridge); until it is granted, nothing is scheduled and
     // Configurações says so.
+    theme: 'azul',
     remindBefore: true,
     askAfter: true,
     maxFaultPercent: DEFAULT_MAX_FAULT_PERCENT,

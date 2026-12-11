@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-nat
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Type } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export type ButtonVariant = 'primary' | 'outline' | 'danger';
 
@@ -30,7 +31,8 @@ export function Button({
   disabled = false,
   style,
 }: ButtonProps) {
-  const tint = variant === 'danger' ? Palette.danger : Palette.brand;
+  const theme = useTheme();
+  const tint = variant === 'danger' ? Palette.danger : theme.brand;
   const filled = variant !== 'outline';
 
   return (
@@ -48,7 +50,7 @@ export function Button({
                 ? DISABLED_CONTAINER
                 : variant === 'danger'
                   ? Palette.danger
-                  : Palette.brandDeep,
+                  : theme.brandDeep,
             }
           : { borderWidth: 1, borderColor: disabled ? DISABLED_CONTAINER : Palette.muted },
         pressed && styles.pressed,

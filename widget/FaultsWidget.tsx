@@ -1,5 +1,6 @@
 import { FlexWidget, ListWidget, SvgWidget, TextWidget } from 'react-native-android-widget';
 
+import { themeOf } from '@/constants/theme';
 import { faultCount, formatFaults, statusFor, type FaultStatus } from '@/lib/faults';
 import type { AppData } from '@/lib/types';
 
@@ -12,7 +13,6 @@ export const FAULTS_WIDGET = 'Faults';
  */
 const Colors = {
   surface: '#ffffff',
-  brandDeep: '#1f41bb',
   text: '#1e1e1e',
   textMuted: '#8a8a8a',
 } as const;
@@ -25,7 +25,7 @@ const STATUS: Record<FaultStatus, `#${string}`> = {
 };
 
 /** assets/icons/ghost.svg, painted in the brand colour for a white widget. */
-const GHOST = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><path d="M170 440 A330 330 0 0 1 830 440 L830 760 A110 110 0 0 1 610 760 A110 110 0 0 1 390 760 A110 110 0 0 1 170 760 Z M332 376 A46 46 0 0 1 424 376 L424 424 A46 46 0 0 1 332 424 Z M576 376 A46 46 0 0 1 668 376 L668 424 A46 46 0 0 1 576 424 Z M451 580 A49 49 0 1 1 549 580 A49 49 0 1 1 451 580 Z" fill="${Colors.brandDeep}" fill-rule="evenodd"/></svg>`;
+const ghost = (color: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><path d="M170 440 A330 330 0 0 1 830 440 L830 760 A110 110 0 0 1 610 760 A110 110 0 0 1 390 760 A110 110 0 0 1 170 760 Z M332 376 A46 46 0 0 1 424 376 L424 424 A46 46 0 0 1 332 424 Z M576 376 A46 46 0 0 1 668 376 L668 424 A46 46 0 0 1 576 424 Z M451 580 A49 49 0 1 1 549 580 A49 49 0 1 1 451 580 Z" fill="${color}" fill-rule="evenodd"/></svg>`;
 
 /**
  * The home-screen widget: every active subject with its faults against the
@@ -33,6 +33,7 @@ const GHOST = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><
  */
 export function FaultsWidget({ data }: { data: AppData }) {
   const active = data.subjects.filter((subject) => !subject.archived);
+  const { brandDeep } = themeOf(data.settings.theme);
 
   return (
     <FlexWidget
@@ -47,10 +48,10 @@ export function FaultsWidget({ data }: { data: AppData }) {
       <FlexWidget
         clickAction="OPEN_APP"
         style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 8 }}>
-        <SvgWidget svg={GHOST} style={{ width: 20, height: 20, marginRight: 6 }} />
+        <SvgWidget svg={ghost(brandDeep)} style={{ width: 20, height: 20, marginRight: 6 }} />
         <TextWidget
           text="Faltas"
-          style={{ fontSize: 14, fontWeight: '600', color: Colors.brandDeep }}
+          style={{ fontSize: 14, fontWeight: '600', color: brandDeep }}
         />
       </FlexWidget>
 

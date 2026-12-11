@@ -17,7 +17,9 @@
         "backgroundColor": "#1f41bb"
       },
       "package": "app.milenafs.sumi",
-      "permissions": ["android.permission.USE_EXACT_ALARM"]
+      "permissions": [
+        "android.permission.USE_EXACT_ALARM"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -51,7 +53,9 @@
           "photosPermission": false,
           "savePhotosPermission": "O Sumi salva o resumo do semestre nas suas fotos.",
           "isAccessMediaLocationEnabled": false,
-          "granularPermissions": ["photo"]
+          "granularPermissions": [
+            "photo"
+          ]
         }
       ],
       "expo-status-bar",
@@ -73,6 +77,83 @@
             }
           ]
         }
+      ],
+      [
+        "expo-alternate-app-icons",
+        [
+          {
+            "name": "Ceu",
+            "ios": "./assets/images/icon-ceu.png",
+            "android": {
+              "foregroundImage": "./assets/images/adaptive-icon.png",
+              "backgroundColor": "#075783"
+            }
+          },
+          {
+            "name": "Petroleo",
+            "ios": "./assets/images/icon-petroleo.png",
+            "android": {
+              "foregroundImage": "./assets/images/adaptive-icon.png",
+              "backgroundColor": "#0f5a6b"
+            }
+          },
+          {
+            "name": "Roxo",
+            "ios": "./assets/images/icon-roxo.png",
+            "android": {
+              "foregroundImage": "./assets/images/adaptive-icon.png",
+              "backgroundColor": "#5a2ea6"
+            }
+          },
+          {
+            "name": "Magenta",
+            "ios": "./assets/images/icon-magenta.png",
+            "android": {
+              "foregroundImage": "./assets/images/adaptive-icon.png",
+              "backgroundColor": "#7d2273"
+            }
+          },
+          {
+            "name": "Rosa",
+            "ios": "./assets/images/icon-rosa.png",
+            "android": {
+              "foregroundImage": "./assets/images/adaptive-icon.png",
+              "backgroundColor": "#a01f60"
+            }
+          },
+          {
+            "name": "Ameixa",
+            "ios": "./assets/images/icon-ameixa.png",
+            "android": {
+              "foregroundImage": "./assets/images/adaptive-icon.png",
+              "backgroundColor": "#55284f"
+            }
+          },
+          {
+            "name": "Terracota",
+            "ios": "./assets/images/icon-terracota.png",
+            "android": {
+              "foregroundImage": "./assets/images/adaptive-icon.png",
+              "backgroundColor": "#833b1b"
+            }
+          },
+          {
+            "name": "Cafe",
+            "ios": "./assets/images/icon-cafe.png",
+            "android": {
+              "foregroundImage": "./assets/images/adaptive-icon.png",
+              "backgroundColor": "#594035"
+            }
+          },
+          {
+            "name": "Grafite",
+            "ios": "./assets/images/icon-grafite.png",
+            "android": {
+              "foregroundImage": "./assets/images/adaptive-icon.png",
+              "backgroundColor": "#303b4a"
+            }
+          }
+        ]
       ]
     ],
     "experiments": {

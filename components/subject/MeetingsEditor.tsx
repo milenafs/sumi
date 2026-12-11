@@ -7,6 +7,7 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import { TextButton } from '@/components/ui/TextButton';
 import { TimePickerDialog } from '@/components/ui/TimePickerDialog';
 import { CardShadow, Fonts, InputReset, Palette, Radius } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { WEEKDAY_NAMES, WEEKDAY_SHORT, addMinutesToTime, timeToMinutes } from '@/lib/date';
 import type { Meeting, Weekday } from '@/lib/types';
 
@@ -18,6 +19,7 @@ export type MeetingsEditorProps = {
 const emptyMeeting: Meeting = { weekday: 1, start: '08:00', end: '10:00', location: '' };
 
 export function MeetingsEditor({ meetings, onChange }: MeetingsEditorProps) {
+  const theme = useTheme();
   const [pendingIndex, setPendingIndex] = useState<number | null>(null);
   const pending = pendingIndex === null ? null : meetings[pendingIndex];
 
@@ -70,7 +72,7 @@ export function MeetingsEditor({ meetings, onChange }: MeetingsEditorProps) {
                   accessibilityRole="button"
                   accessibilityState={{ selected }}
                   onPress={() => update(index, { weekday: day as Weekday })}
-                  style={[styles.day, selected && styles.daySelected]}>
+                  style={[styles.day, selected && { backgroundColor: theme.brand }]}>
                   <AppText
                     weight="bold"
                     style={[styles.dayLabel, selected && styles.dayLabelSelected]}>
@@ -207,9 +209,6 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: Radius.card,
     backgroundColor: Palette.background,
-  },
-  daySelected: {
-    backgroundColor: Palette.brand,
   },
   dayLabel: {
     fontSize: 10,

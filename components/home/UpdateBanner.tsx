@@ -5,6 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/ui/AppText';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Palette, Radius, withAlpha } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { checkForUpdate, type Release } from '@/lib/appUpdate';
 
 /**
@@ -15,6 +16,7 @@ import { checkForUpdate, type Release } from '@/lib/appUpdate';
 export function UpdateBanner() {
   const [release, setRelease] = useState<Release | null>(null);
   const [dismissed, setDismissed] = useState(false);
+  const theme = useTheme();
 
   useEffect(() => {
     void checkForUpdate().then((result) => {
@@ -25,15 +27,15 @@ export function UpdateBanner() {
   if (!release || dismissed) return null;
 
   return (
-    <View style={styles.banner}>
-      <IconSymbol name="arrow.down.circle" size={18} color={Palette.brandDeep} />
+    <View style={[styles.banner, { backgroundColor: withAlpha(theme.brand, 0.12) }]}>
+      <IconSymbol name="arrow.down.circle" size={18} color={theme.brandDeep} />
       <Pressable
         accessibilityRole="button"
         style={styles.text}
         onPress={() => {
           void Linking.openURL(release.url);
         }}>
-        <AppText weight="semibold" style={styles.title}>
+        <AppText weight="semibold" style={[styles.title, { color: theme.brandDeep }]}>
           {`Versão ${release.version} disponível`}
         </AppText>
         <AppText numberOfLines={2} style={styles.subtitle}>
@@ -59,7 +61,6 @@ const styles = StyleSheet.create({
     padding: 12,
     marginBottom: 16,
     borderRadius: Radius.cardLg,
-    backgroundColor: withAlpha(Palette.brand, 0.12),
   },
   text: {
     flex: 1,
@@ -67,7 +68,6 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 12,
-    color: Palette.brandDeep,
   },
   subtitle: {
     fontSize: 11,

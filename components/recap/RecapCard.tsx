@@ -20,6 +20,7 @@ import {
   GHOST_BODY,
 } from '@/components/empty/AnimatedGhost';
 import { Fonts, Palette, StatusPalette } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { WEEKDAY_NAMES } from '@/lib/date';
 import { formatFaults } from '@/lib/faults';
 import type { Recap, RecapSubject } from '@/lib/recap';
@@ -74,10 +75,11 @@ const faultsLabel = (faults: number) =>
 
 /**
  * The Sumi ghost, the same shape as on the empty screens (AnimatedGhost) but
- * white with a blue face — the app icon's colours — so it stands out on the
- * blue card. `x`, `y` is its top-left corner; `size` its width.
+ * white with a face in the theme colour — the app icon's colours — so it
+ * stands out on the card. `x`, `y` is its top-left corner; `size` its width.
  */
 function Ghost({ x, y, size }: { x: number; y: number; size: number }) {
+  const theme = useTheme();
   const s = size / 760;
   return (
     <G>
@@ -97,7 +99,7 @@ function Ghost({ x, y, size }: { x: number; y: number; size: number }) {
           width={EYE_W}
           height={EYE_H}
           rx={EYE_W / 2}
-          fill={Palette.brandDeep}
+          fill={theme.brandDeep}
         />
         <Rect
           x={EYE_RIGHT - EYE_W / 2}
@@ -105,11 +107,11 @@ function Ghost({ x, y, size }: { x: number; y: number; size: number }) {
           width={EYE_W}
           height={EYE_H}
           rx={EYE_W / 2}
-          fill={Palette.brandDeep}
+          fill={theme.brandDeep}
         />
         <Path
           d="M430 575 Q500 645 570 575"
-          stroke={Palette.brandDeep}
+          stroke={theme.brandDeep}
           strokeWidth={30}
           strokeLinecap="round"
           fill="none"
@@ -226,6 +228,7 @@ function Tile({ x, y, value, label }: { x: number; y: number; value: string; lab
  * transparent in the PNG.
  */
 export function RecapCard({ recap, period, width, ref }: RecapCardProps) {
+  const theme = useTheme();
   const count = recap.subjects.length;
   const best = recap.mostAttended;
   // Only worth a card when it differs from the best one.
@@ -265,8 +268,8 @@ export function RecapCard({ recap, period, width, ref }: RecapCardProps) {
     <Svg ref={ref} width={width} height={(width * H) / W} viewBox={`0 0 ${W} ${H}`}>
       <Defs>
         <LinearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-          <Stop offset="0" stopColor={Palette.brandDeep} />
-          <Stop offset="1" stopColor={Palette.brand} />
+          <Stop offset="0" stopColor={theme.brandDeep} />
+          <Stop offset="1" stopColor={theme.brand} />
         </LinearGradient>
       </Defs>
 

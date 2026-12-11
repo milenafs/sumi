@@ -5,6 +5,7 @@ import Svg, { Path, Rect } from 'react-native-svg';
 import { AppText } from '@/components/ui/AppText';
 import { TextButton } from '@/components/ui/TextButton';
 import { Palette } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { svgToPng } from '@/lib/signature';
 
 export type SignaturePadProps = {
@@ -23,6 +24,7 @@ const STROKE_WIDTH = 3;
  * sits outside the app's GestureHandlerRootView.
  */
 export function SignaturePad({ visible, onCancel, onSave }: SignaturePadProps) {
+  const theme = useTheme();
   // The finished strokes and the one being drawn. The responder callbacks are
   // created once, so they only ever use functional updates — no refs needed.
   const [draw, setDraw] = useState<{ strokes: string[]; current: string }>({
@@ -120,6 +122,7 @@ export function SignaturePad({ visible, onCancel, onSave }: SignaturePadProps) {
               onPress={save}
               style={({ pressed }) => [
                 styles.save,
+                { backgroundColor: theme.brandDeep },
                 (pressed || strokes.length === 0 || saving) && styles.saveDimmed,
               ]}>
               <AppText weight="semibold" style={styles.saveLabel}>
@@ -190,7 +193,6 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     paddingHorizontal: 22,
     borderRadius: 10,
-    backgroundColor: Palette.brandDeep,
   },
   saveDimmed: {
     opacity: 0.5,

@@ -15,6 +15,7 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 /**
  * The Sumi ghost, drawn in the same 1000-unit box as assets/icons/ghost.svg
@@ -49,6 +50,7 @@ export type AnimatedGhostProps = {
 const FLOAT = 10;
 
 export function AnimatedGhost({ mood, size = 72 }: AnimatedGhostProps) {
+  const theme = useTheme();
   // Everything that is not the SVG scales with the ghost: 150 was the size the
   // letters were first drawn for.
   const scale = size / 150;
@@ -151,7 +153,7 @@ export function AnimatedGhost({ mood, size = 72 }: AnimatedGhostProps) {
 
       <Animated.View style={body}>
         <Svg width={width} height={height} viewBox="120 80 760 820">
-          <Path d={GHOST_BODY} fill={Palette.brand} />
+          <Path d={GHOST_BODY} fill={theme.brand} />
 
           {mood === 'curious' ? (
             <>
@@ -240,6 +242,7 @@ function FloatingLetter({
   scale: number;
   wobble?: boolean;
 }) {
+  const theme = useTheme();
   const progress = useSharedValue(0);
 
   useEffect(() => {
@@ -280,7 +283,7 @@ function FloatingLetter({
         weight="bold"
         style={{
           fontSize: size,
-          color: Palette.brand,
+          color: theme.brand,
           lineHeight: size * 1.1,
         }}>
         {letter}

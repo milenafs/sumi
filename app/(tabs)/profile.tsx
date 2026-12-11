@@ -12,6 +12,7 @@ import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { TextButton } from '@/components/ui/TextButton';
 import { Palette, Spacing, withAlpha } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { formatFaults } from '@/lib/faults';
 import { recapTerm } from '@/lib/recap';
 import { subjectTerm, termLabel } from '@/lib/semester';
@@ -29,13 +30,14 @@ function ActionRow({
   title: string;
   onPress: () => void;
 }) {
+  const theme = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
       style={({ pressed }) => [styles.actionRow, pressed && styles.pressed]}>
-      <View style={styles.actionIcon}>
-        <IconSymbol name={icon} size={18} color={Palette.brandDeep} />
+      <View style={[styles.actionIcon, { backgroundColor: withAlpha(theme.brand, 0.12) }]}>
+        <IconSymbol name={icon} size={18} color={theme.brandDeep} />
       </View>
       <AppText weight="medium" style={styles.actionTitle}>
         {title}
@@ -260,7 +262,6 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: withAlpha(Palette.brand, 0.12),
   },
   actionTitle: {
     flex: 1,

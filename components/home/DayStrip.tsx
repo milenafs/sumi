@@ -3,6 +3,7 @@ import Svg, { Circle } from 'react-native-svg';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Type } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { WEEKDAY_SHORT } from '@/lib/date';
 import type { Weekday } from '@/lib/types';
 
@@ -24,6 +25,7 @@ export type DayStripProps = {
  * not meet today is still visibly on the agenda, one tap away.
  */
 export function DayStrip({ days, selected, withClasses, onSelect }: DayStripProps) {
+  const theme = useTheme();
   return (
     <View style={styles.strip}>
       {days.map((date, index) => {
@@ -55,7 +57,7 @@ export function DayStrip({ days, selected, withClasses, onSelect }: DayStripProp
               ]}>
               <AppText
                 weight="semibold"
-                style={[styles.numberLabel, active && styles.numberLabelActive]}>
+                style={[styles.numberLabel, active && { color: theme.brandDeep }]}>
                 {date.getDate()}
               </AppText>
             </View>
@@ -119,9 +121,6 @@ const styles = StyleSheet.create({
   numberLabel: {
     ...Type.titleSmall,
     color: Palette.onBrand,
-  },
-  numberLabelActive: {
-    color: Palette.brandDeep,
   },
   // Always takes up its space, so the strip doesn't jump between days.
   dot: {

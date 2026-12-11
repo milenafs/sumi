@@ -11,14 +11,19 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { SectionLabel } from '@/components/ui/SectionLabel';
 import { Palette, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { formatFaults } from '@/lib/faults';
 import { activeBefore, semesterEndWindow, subjectTerm } from '@/lib/semester';
 import { subjectColor } from '@/lib/subjectColors';
 import { useSubjects } from '@/store/subjects';
 
 function Checkbox({ checked }: { checked: boolean }) {
+  const theme = useTheme();
   return (
-    <View style={[styles.box, checked && styles.boxChecked]}>
+    <View style={[
+        styles.box,
+        checked && { borderColor: theme.brandDeep, backgroundColor: theme.brandDeep },
+      ]}>
       {checked ? <IconSymbol name="checkmark" size={16} color={Palette.onBrand} /> : null}
     </View>
   );
@@ -218,10 +223,6 @@ const styles = StyleSheet.create({
     borderColor: Palette.muted,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  boxChecked: {
-    borderColor: Palette.brandDeep,
-    backgroundColor: Palette.brandDeep,
   },
   footer: {
     paddingTop: 12,

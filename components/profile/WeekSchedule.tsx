@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Radius, StaticCard, StatusPalette, Type, withAlpha } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { WEEKDAY_SHORT, timeToMinutes, weekdayOf } from '@/lib/date';
 import { formatFaults, statusFor } from '@/lib/faults';
 import { subjectColor } from '@/lib/subjectColors';
@@ -23,6 +24,7 @@ const BASE_DAYS: Weekday[] = [1, 2, 3, 4, 5, 6];
  * order it happens, tinted by how close that subject is to its fault limit.
  */
 export function WeekSchedule({ subjects, faultsOf, onSelect }: WeekScheduleProps) {
+  const theme = useTheme();
   const today = weekdayOf(new Date());
 
   const byDay = new Map<Weekday, Entry[]>();
@@ -48,7 +50,7 @@ export function WeekSchedule({ subjects, faultsOf, onSelect }: WeekScheduleProps
 
         return (
           <View key={day} style={styles.dayRow}>
-            <View style={[styles.dayLabel, isToday && styles.dayLabelToday]}>
+            <View style={[styles.dayLabel, isToday && { backgroundColor: theme.brand }]}>
               <AppText
                 weight="bold"
                 style={[styles.dayLabelText, isToday && styles.dayLabelTextToday]}>
@@ -168,9 +170,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 3,
     borderRadius: Radius.card,
-  },
-  dayLabelToday: {
-    backgroundColor: Palette.brand,
   },
   dayLabelText: {
     fontSize: 10,

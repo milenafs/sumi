@@ -5,9 +5,34 @@
 
 import { Platform, type TextStyle } from 'react-native';
 
+/**
+ * The app colours the student can pick in Configurações. `brand` and
+ * `brandDeep` both carry white text, so each has to stay dark enough for it.
+ * None is red, yellow or green: those mean "how close to the fault limit".
+ * `appIcon` names the launcher icon declared in app.json (null is the default
+ * one), whose background must match `brandDeep`.
+ */
+export const THEMES = {
+  azul: { label: 'Azul', brand: '#4663ce', brandDeep: '#1f41bb', appIcon: null },
+  ceu: { label: 'Céu', brand: '#0b74b5', brandDeep: '#075783', appIcon: 'Ceu' },
+  petroleo: { label: 'Petróleo', brand: '#1f7a8c', brandDeep: '#0f5a6b', appIcon: 'Petroleo' },
+  roxo: { label: 'Roxo', brand: '#7b52c4', brandDeep: '#5a2ea6', appIcon: 'Roxo' },
+  magenta: { label: 'Magenta', brand: '#a63a9a', brandDeep: '#7d2273', appIcon: 'Magenta' },
+  rosa: { label: 'Rosa', brand: '#c2447e', brandDeep: '#a01f60', appIcon: 'Rosa' },
+  ameixa: { label: 'Ameixa', brand: '#74436b', brandDeep: '#55284f', appIcon: 'Ameixa' },
+  terracota: { label: 'Terracota', brand: '#a9552f', brandDeep: '#833b1b', appIcon: 'Terracota' },
+  cafe: { label: 'Café', brand: '#7a5c4f', brandDeep: '#594035', appIcon: 'Cafe' },
+  grafite: { label: 'Grafite', brand: '#546170', brandDeep: '#303b4a', appIcon: 'Grafite' },
+} as const;
+
+export type ThemeId = keyof typeof THEMES;
+export type Theme = (typeof THEMES)[ThemeId];
+
+/** The picked theme, or the default for data that has none (or one this version doesn't know). */
+export const themeOf = (id?: ThemeId): Theme => (id && THEMES[id]) || THEMES.azul;
+
+/** The colours that don't change with the theme. */
 export const Palette = {
-  brand: '#4663ce',
-  brandDeep: '#1f41bb',
   background: '#f6f5f9',
   surface: '#ffffff',
   text: 'rgba(30,30,30,0.95)',

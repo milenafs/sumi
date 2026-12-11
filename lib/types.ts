@@ -1,3 +1,5 @@
+import type { ThemeId } from '@/constants/theme';
+
 /** 0 = Sunday … 6 = Saturday, matching Date#getDay. */
 export type Weekday = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -97,6 +99,8 @@ export type Profile = {
 
 /** Opt-in reminders. Both are off until the student turns them on. */
 export type Settings = {
+  /** The app colour, picked in Configurações. */
+  theme: ThemeId;
   /** Local notification 10 minutes before each class. */
   remindBefore: boolean;
   /** 15 minutes in, asks whether the class was missed. */
