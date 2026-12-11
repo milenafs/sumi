@@ -38,7 +38,18 @@ def edit_json(path, change):
     file.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
 
 
+def parts(version):
+    return [int(part) for part in version.split('.')]
+
+
 def main(version, size, notes=''):
+    # Two tags can be building at once, and the older one may finish last.
+    page = (ROOT / 'site/index.html').read_text(encoding='utf-8')
+    published = re.search(r'<dt>Versão</dt><dd>([\d.]+)</dd>', page)
+    if published and parts(version) < parts(published[1]):
+        print(f'{published[1]} is already published, {version} changes nothing')
+        return
+
     link = f'releases/download/v{version}/sumi-{version}.apk'
     today = datetime.now(timezone(timedelta(hours=-3)))  # Brasília
     date = f'{today.day} de {MONTHS[today.month - 1]} de {today.year}'
