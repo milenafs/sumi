@@ -13,7 +13,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import 'react-native-reanimated';
 
 import { NotificationBridge } from '@/components/notifications/NotificationBridge';
-import { AppIconSync } from '@/components/theme/AppIconSync';
+import { ThemeSync } from '@/components/theme/ThemeSync';
 import { Palette } from '@/constants/theme';
 import { bootCatalog } from '@/lib/catalogUpdate';
 import { SubjectsProvider } from '@/store/subjects';
@@ -46,7 +46,7 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SubjectsProvider>
         <NotificationBridge />
-        <AppIconSync />
+        <ThemeSync />
         <ThemeProvider value={navigationTheme}>
           <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right', animationDuration: 260 }}>
             <Stack.Screen name="(tabs)" />
