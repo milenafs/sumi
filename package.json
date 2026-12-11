@@ -1,7 +1,7 @@
 {
   "name": "sumi",
   "main": "index.js",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "license": "MIT",
   "scripts": {
     "start": "expo start",
