@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/milenafs/sumi/releases/download/v1.0.0/sumi-1.0.0.apk">
+  <a href="https://github.com/milenafs/sumi/releases/download/v1.1.0/sumi-1.1.0.apk">
     <img src="https://img.shields.io/badge/Baixar%20APK-Android-1f41bb?style=for-the-badge&logo=android&logoColor=white" alt="Baixar APK para Android" />
   </a>
 </p>
