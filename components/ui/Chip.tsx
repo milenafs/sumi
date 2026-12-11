@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, withAlpha } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export type ChipProps = {
   label: string;
@@ -13,14 +14,16 @@ export type ChipProps = {
   filled?: string;
 };
 
-export function Chip({ label, icon, color = Palette.brand, filled }: ChipProps) {
+export function Chip({ label, icon, color, filled }: ChipProps) {
+  const theme = useTheme();
+  const tint = color ?? theme.brand;
   return (
-    <View style={[styles.chip, { backgroundColor: filled ?? withAlpha(color, 0.12) }]}>
-      <Image source={icon} style={styles.icon} contentFit="contain" />
+    <View style={[styles.chip, { backgroundColor: filled ?? withAlpha(tint, 0.12) }]}>
+      <Image source={icon} style={styles.icon} contentFit="contain" tintColor={filled ? undefined : tint} />
       <AppText
         weight="bold"
         numberOfLines={1}
-        style={[styles.label, { color: filled ? Palette.onBrand : color }]}>
+        style={[styles.label, { color: filled ? Palette.onBrand : tint }]}>
         {label}
       </AppText>
     </View>

@@ -2,6 +2,7 @@ import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
+import { themeOf } from '@/constants/theme';
 import { timeToMinutes } from '@/lib/date';
 import { faultSlot } from '@/lib/faults';
 import type { Settings, Subject } from '@/lib/types';
@@ -115,6 +116,8 @@ export async function syncSchedule(subjects: Subject[], settings: Settings): Pro
 
   await ensureAndroidChannel();
   if (settings.askAfter) await ensureCheckinCategory();
+  // Each notification carries the app colour; a change of theme reschedules them all.
+  const color = themeOf(settings.theme).brand;
 
   for (const subject of subjects) {
     if (subject.archived) continue;
@@ -126,6 +129,7 @@ export async function syncSchedule(subjects: Subject[], settings: Settings): Pro
         const at = shift(meeting.start, -REMIND_BEFORE);
         await Notifications.scheduleNotificationAsync({
           content: {
+            color,
             title: `${subject.code} começa em ${REMIND_BEFORE} min`,
             body: `${subject.name}${where}`,
             data: {
@@ -148,6 +152,7 @@ export async function syncSchedule(subjects: Subject[], settings: Settings): Pro
         const at = shift(meeting.start, ASK_AFTER);
         await Notifications.scheduleNotificationAsync({
           content: {
+            color,
             title: `Está faltando ${subject.code}?`,
             body: `A aula começou às ${meeting.start}${where}.`,
             categoryIdentifier: CHECKIN_CATEGORY,

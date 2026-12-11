@@ -3,6 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Radius, Type } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { WEEKDAY_NAMES, formatDayMonth, formatLongDate, toISODate } from '@/lib/date';
 
 export type HomeHeaderProps = {
@@ -14,10 +15,11 @@ export type HomeHeaderProps = {
 };
 
 export function HomeHeader({ date, isToday, children }: HomeHeaderProps) {
+  const theme = useTheme();
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.header, { paddingTop: insets.top + 16 }]}>
+    <View style={[styles.header, { paddingTop: insets.top + 16, backgroundColor: theme.brand }]}>
       <View style={styles.titleRow}>
         <AppText weight="semibold" style={styles.title}>
           {isToday ? 'Hoje' : WEEKDAY_NAMES[date.getDay()]}
@@ -37,7 +39,6 @@ const styles = StyleSheet.create({
     width: '100%',
     paddingHorizontal: 16,
     paddingBottom: 14,
-    backgroundColor: Palette.brand,
     borderBottomLeftRadius: Radius.header,
     borderBottomRightRadius: Radius.header,
   },

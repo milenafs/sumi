@@ -6,6 +6,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-na
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Type, withAlpha } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 /**
  * Expo Router no longer sits on React Navigation, and does not re-export the
@@ -28,13 +29,14 @@ export function BottomTabBar({
   navigateToTab,
   insets,
 }: BottomTabBarProps) {
+  const theme = useTheme();
   return (
     <View style={[styles.bar, { paddingBottom: insets.bottom }]}>
       {state.routes.map((route, index) => {
         const { options } = descriptors[route.key];
         const focused = state.index === index;
         const label = typeof options.title === 'string' ? options.title : route.name;
-        const color = focused ? Palette.brandDeep : Palette.textMuted;
+        const color = focused ? theme.brandDeep : Palette.textMuted;
 
         const onPress = () => {
           const event = emitter.emit({
@@ -70,6 +72,7 @@ export function BottomTabBar({
 
 /** The icon, with the pill that grows in behind it while its tab is selected. */
 function TabIcon({ focused, children }: { focused: boolean; children: React.ReactNode }) {
+  const theme = useTheme();
   const progress = useSharedValue(focused ? 1 : 0);
   useEffect(() => {
     progress.value = withSpring(focused ? 1 : 0, SPRING);
@@ -82,7 +85,7 @@ function TabIcon({ focused, children }: { focused: boolean; children: React.Reac
 
   return (
     <View style={styles.iconSlot}>
-      <Animated.View style={[styles.pill, pill]} />
+      <Animated.View style={[styles.pill, { backgroundColor: withAlpha(theme.brand, 0.16) }, pill]} />
       {children}
     </View>
   );
@@ -117,7 +120,6 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     borderRadius: 14,
-    backgroundColor: withAlpha(Palette.brand, 0.16),
   },
   label: {
     ...Type.labelSmall,

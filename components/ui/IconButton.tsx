@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-nat
 
 import { IconSymbol, type IconSymbolName } from '@/components/ui/IconSymbol';
 import { Palette, Radius } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export type IconButtonProps = {
   icon: IconSymbolName;
@@ -18,10 +19,11 @@ export function IconButton({
   icon,
   label,
   onPress,
-  color = Palette.brand,
+  color,
   size = 18,
   style,
 }: IconButtonProps) {
+  const theme = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
@@ -29,7 +31,7 @@ export function IconButton({
       hitSlop={10}
       onPress={onPress}
       style={({ pressed }) => [styles.button, pressed && styles.pressed, style]}>
-      <IconSymbol name={icon} size={size} color={color} />
+      <IconSymbol name={icon} size={size} color={color ?? theme.brand} />
     </Pressable>
   );
 }

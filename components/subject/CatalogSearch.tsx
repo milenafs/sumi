@@ -5,6 +5,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Field } from '@/components/ui/Field';
 import { TextButton } from '@/components/ui/TextButton';
 import { CardShadow, Palette, Spacing, Type } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { WEEKDAY_SHORT } from '@/lib/date';
 import { catalogSemester, searchCatalog, type CatalogSubject } from '@/lib/catalog';
 
@@ -31,6 +32,7 @@ function scheduleOf(subject: CatalogSubject): string {
  * have to type the rest.
  */
 export function CatalogSearch({ isAdded, onPick, onManual }: CatalogSearchProps) {
+  const theme = useTheme();
   const [query, setQuery] = useState('');
   const trimmed = query.trim();
   const searching = trimmed.length >= MIN_QUERY;
@@ -97,7 +99,7 @@ export function CatalogSearch({ isAdded, onPick, onManual }: CatalogSearchProps)
                     {subject.code}
                   </AppText>
                   {subject.turma ? (
-                    <AppText weight="bold" style={styles.turma}>{`Turma ${subject.turma}`}</AppText>
+                    <AppText weight="bold" style={[styles.turma, { color: theme.brand }]}>{`Turma ${subject.turma}`}</AppText>
                   ) : null}
                   {added ? (
                     <AppText weight="bold" style={styles.addedBadge}>
@@ -192,7 +194,6 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     overflow: 'hidden',
     textTransform: 'uppercase',
-    color: Palette.brand,
     backgroundColor: Palette.background,
   },
   name: {

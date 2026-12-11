@@ -2,6 +2,7 @@ import { StyleSheet, Switch, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, withAlpha } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export type ToggleRowProps = {
   label: string;
@@ -18,6 +19,7 @@ export function ToggleRow({
   disabled = false,
   onValueChange,
 }: ToggleRowProps) {
+  const theme = useTheme();
   return (
     <View style={[styles.row, disabled && styles.disabled]}>
       <View style={styles.text}>
@@ -30,8 +32,8 @@ export function ToggleRow({
         value={value}
         disabled={disabled}
         onValueChange={onValueChange}
-        trackColor={{ false: Palette.divider, true: withAlpha(Palette.brand, 0.5) }}
-        thumbColor={value ? Palette.brand : Palette.surface}
+        trackColor={{ false: Palette.divider, true: withAlpha(theme.brand, 0.5) }}
+        thumbColor={value ? theme.brand : Palette.surface}
         ios_backgroundColor={Palette.divider}
       />
     </View>

@@ -12,6 +12,7 @@ import Animated, {
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, withAlpha } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export const WHEEL_ITEM_HEIGHT = 44;
 /** Rows on screen at once — the selected one in the middle, two above and two below. */
@@ -42,6 +43,7 @@ export function WheelPicker({
   accessibilityLabel,
   width = 76,
 }: WheelPickerProps) {
+  const theme = useTheme();
   const scroll = useRef<Animated.ScrollView>(null);
   const scrollY = useSharedValue(index * WHEEL_ITEM_HEIGHT);
   const last = labels.length - 1;
@@ -81,7 +83,7 @@ export function WheelPicker({
         if (event.nativeEvent.actionName === 'decrement') goTo(Math.max(index - 1, 0));
       }}
       style={[styles.wheel, { width }]}>
-      <View pointerEvents="none" style={styles.band} />
+      <View pointerEvents="none" style={[styles.band, { backgroundColor: withAlpha(theme.brand, 0.14) }]} />
 
       <Animated.ScrollView
         ref={scroll}
@@ -144,7 +146,6 @@ const styles = StyleSheet.create({
     top: PADDING,
     height: WHEEL_ITEM_HEIGHT,
     borderRadius: 12,
-    backgroundColor: withAlpha(Palette.brand, 0.14),
   },
   row: {
     height: WHEEL_ITEM_HEIGHT,

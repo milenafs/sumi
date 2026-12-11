@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Spacing, StaticCard, Type, withAlpha } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { WEEKDAY_NAMES } from '@/lib/date';
 import { splitDays } from '@/lib/faults';
 import type { FaultMode, Meeting } from '@/lib/types';
@@ -31,6 +32,7 @@ const OPTIONS: { value: FaultMode; title: string; text: string }[] = [
  * class has its own fault or the whole day counts as one.
  */
 export function FaultModeQuestion({ meetings, value, onChange }: FaultModeQuestionProps) {
+  const theme = useTheme();
   const days = splitDays(meetings);
   if (days.length === 0) return null;
 
@@ -56,9 +58,15 @@ export function FaultModeQuestion({ meetings, value, onChange }: FaultModeQuesti
             accessibilityRole="radio"
             accessibilityState={{ selected }}
             onPress={() => onChange(option.value)}
-            style={[styles.option, selected && styles.optionOn]}>
-            <View style={[styles.radio, selected && styles.radioOn]}>
-              {selected ? <View style={styles.radioDot} /> : null}
+            style={[
+              styles.option,
+              selected && {
+                borderColor: theme.brand,
+                backgroundColor: withAlpha(theme.brand, 0.08),
+              },
+            ]}>
+            <View style={[styles.radio, selected && { borderColor: theme.brand }]}>
+              {selected ? <View style={[styles.radioDot, { backgroundColor: theme.brand }]} /> : null}
             </View>
             <View style={styles.optionText}>
               <AppText weight="semibold" style={styles.optionTitle}>
@@ -104,10 +112,6 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     borderColor: Palette.divider,
   },
-  optionOn: {
-    borderColor: Palette.brand,
-    backgroundColor: withAlpha(Palette.brand, 0.08),
-  },
   radio: {
     width: 20,
     height: 20,
@@ -118,14 +122,10 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: Palette.muted,
   },
-  radioOn: {
-    borderColor: Palette.brand,
-  },
   radioDot: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: Palette.brand,
   },
   optionText: {
     flex: 1,

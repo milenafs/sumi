@@ -5,6 +5,7 @@ import { AppText } from '@/components/ui/AppText';
 import { Button } from '@/components/ui/Button';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Palette, Radius } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { MONTH_NAMES, WEEKDAY_SHORT, toISODate } from '@/lib/date';
 
 export type DatePickerDialogProps = {
@@ -52,6 +53,7 @@ function Calendar({
   onSelect,
   onCancel,
 }: Omit<DatePickerDialogProps, 'visible'>) {
+  const theme = useTheme();
   const [month, setMonth] = useState(() => startOfMonth(value ?? new Date()));
 
   const selectedISO = value ? toISODate(value) : null;
@@ -83,7 +85,7 @@ function Calendar({
               accessibilityLabel="Mês anterior"
               hitSlop={10}
               onPress={() => shiftMonth(-1)}>
-              <IconSymbol name="chevron.left" size={22} color={Palette.brand} />
+              <IconSymbol name="chevron.left" size={22} color={theme.brand} />
             </Pressable>
             <AppText weight="semibold" style={styles.monthLabel}>
               {`${MONTH_NAMES[month.getMonth()]} ${month.getFullYear()}`}
@@ -93,7 +95,7 @@ function Calendar({
               accessibilityLabel="Próximo mês"
               hitSlop={10}
               onPress={() => shiftMonth(1)}>
-              <IconSymbol name="chevron.right" size={22} color={Palette.brand} />
+              <IconSymbol name="chevron.right" size={22} color={theme.brand} />
             </Pressable>
           </View>
 
@@ -125,7 +127,7 @@ function Calendar({
                   style={({ pressed }) => [
                     styles.cell,
                     styles.day,
-                    selected && styles.daySelected,
+                    selected && { backgroundColor: theme.brand },
                     pressed && !selected && styles.dayPressed,
                   ]}>
                   <AppText
@@ -210,9 +212,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 1,
     borderRadius: Radius.chip,
-  },
-  daySelected: {
-    backgroundColor: Palette.brand,
   },
   dayPressed: {
     backgroundColor: Palette.background,

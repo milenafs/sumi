@@ -4,6 +4,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, View } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { InfoCard, InfoRow } from '@/components/subject/InfoCard';
+import { ThemePicker } from '@/components/theme/ThemePicker';
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog';
 import { AppText } from '@/components/ui/AppText';
 import { Field } from '@/components/ui/Field';
@@ -156,6 +157,11 @@ export default function SettingsScreen() {
         overScrollMode="always"
           contentContainerStyle={[styles.body, { paddingBottom: 48 + insets.bottom }]}
           keyboardShouldPersistTaps="handled">
+          <SectionLabel>APARÊNCIA</SectionLabel>
+          <InfoCard>
+            <ThemePicker value={settings.theme} onChange={(theme) => updateSettings({ theme })} />
+          </InfoCard>
+
           <SectionLabel>FALTAS</SectionLabel>
           <Field
             label="Limite de faltas padrão (%)"

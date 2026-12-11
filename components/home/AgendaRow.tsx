@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Radius, Type, withAlpha } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export type AgendaRowProps = {
   start: string;
@@ -13,6 +14,7 @@ export type AgendaRowProps = {
 
 /** One entry of the agenda: the time on the left, the class card beside it. */
 export function AgendaRow({ start, end, live = false, children }: AgendaRowProps) {
+  const theme = useTheme();
   return (
     <View style={styles.row}>
       <View style={styles.time}>
@@ -20,19 +22,19 @@ export function AgendaRow({ start, end, live = false, children }: AgendaRowProps
           weight="semibold"
           numberOfLines={1}
           allowFontScaling={false}
-          style={[styles.start, live && styles.startLive]}>
+          style={[styles.start, live && { color: theme.brandDeep }]}>
           {start}
         </AppText>
         <AppText numberOfLines={1} allowFontScaling={false} style={styles.end}>
           {end}
         </AppText>
         {live ? (
-          <View style={styles.live}>
+          <View style={[styles.live, { backgroundColor: withAlpha(theme.brand, 0.14) }]}>
             <AppText
               weight="bold"
               numberOfLines={1}
               allowFontScaling={false}
-              style={styles.liveLabel}>
+              style={[styles.liveLabel, { color: theme.brandDeep }]}>
               AGORA
             </AppText>
           </View>
@@ -60,9 +62,6 @@ const styles = StyleSheet.create({
     ...Type.titleSmall,
     color: Palette.text,
   },
-  startLive: {
-    color: Palette.brandDeep,
-  },
   end: {
     ...Type.labelSmall,
     color: Palette.textMuted,
@@ -73,13 +72,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
     paddingVertical: 1,
     borderRadius: Radius.chip,
-    backgroundColor: withAlpha(Palette.brand, 0.14),
   },
   liveLabel: {
     fontSize: 9,
     lineHeight: 13,
     letterSpacing: 0.3,
-    color: Palette.brandDeep,
   },
   card: {
     flex: 1,

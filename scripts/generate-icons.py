@@ -136,6 +136,24 @@ splash = Image.new('RGBA', (2048, 2048), (0, 0, 0, 0))
 centered(splash, ghost(1120))
 splash.save(f'{IMAGES}/splash-icon.png')
 
+# one launcher icon per other theme colour (brandDeep in constants/theme.ts);
+# Android reuses adaptive-icon.png over the colour set in app.json
+THEME_COLORS = {
+    'ceu': (7, 87, 131, 255),
+    'petroleo': (15, 90, 107, 255),
+    'roxo': (90, 46, 166, 255),
+    'magenta': (125, 34, 115, 255),
+    'rosa': (160, 31, 96, 255),
+    'ameixa': (85, 40, 79, 255),
+    'terracota': (131, 59, 27, 255),
+    'cafe': (89, 64, 53, 255),
+    'grafite': (48, 59, 74, 255),
+}
+for name, color in THEME_COLORS.items():
+    themed = Image.new('RGBA', (1024, 1024), color)
+    centered(themed, ghost(620))
+    themed.save(f'{IMAGES}/icon-{name}.png')
+
 icon.resize((96, 96), Image.LANCZOS).save(f'{IMAGES}/favicon.png')
 
 print('wrote assets/icons/ghost.png and the four app icons')

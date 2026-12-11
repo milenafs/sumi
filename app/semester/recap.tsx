@@ -10,6 +10,7 @@ import { IconButton } from '@/components/ui/IconButton';
 import { ScreenHeader } from '@/components/ui/ScreenHeader';
 import { Toast, useToast } from '@/components/ui/Toast';
 import { Palette, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 import { buildRecap, semesterSubjects, termSubjects } from '@/lib/recap';
 import { termLabel } from '@/lib/semester';
 import { saveImage, shareImage, svgToPng } from '@/lib/shareImage';
@@ -19,6 +20,7 @@ import { useSubjects } from '@/store/subjects';
 const CARD_MARGIN = 16;
 
 export default function RecapScreen() {
+  const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   // Set when opened for a particular semester ("2026/2"): from Perfil, or right
@@ -96,7 +98,7 @@ export default function RecapScreen() {
         <>
           <View style={styles.cardArea} onLayout={(event) => setArea(event.nativeEvent.layout)}>
             {area && cardWidth > 0 ? (
-              <View style={styles.cardShadow}>
+              <View style={[styles.cardShadow, { backgroundColor: theme.brandDeep }]}>
                 <RecapCard ref={card} recap={recap} period={period} width={cardWidth} />
               </View>
             ) : null}
@@ -142,7 +144,6 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     overflow: 'hidden',
     elevation: 4,
-    backgroundColor: Palette.brandDeep,
   },
   footer: {
     flexDirection: 'row',

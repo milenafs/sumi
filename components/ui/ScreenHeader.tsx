@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
 import { Palette, Radius } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export type ScreenHeaderProps = {
   title: string;
@@ -12,10 +13,11 @@ export type ScreenHeaderProps = {
 };
 
 export function ScreenHeader({ title, action }: ScreenHeaderProps) {
+  const theme = useTheme();
   const insets = useSafeAreaInsets();
 
   return (
-    <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
+    <View style={[styles.header, { paddingTop: insets.top + 12, backgroundColor: theme.brand }]}>
       {/* Mirrors the action's width so the title stays centred. */}
       {action ? <View style={styles.side} /> : null}
       <AppText style={styles.title}>{title}</AppText>
@@ -26,7 +28,6 @@ export function ScreenHeader({ title, action }: ScreenHeaderProps) {
 
 const styles = StyleSheet.create({
   header: {
-    backgroundColor: Palette.brand,
     paddingBottom: 16,
     paddingHorizontal: 20,
     borderBottomLeftRadius: Radius.header,

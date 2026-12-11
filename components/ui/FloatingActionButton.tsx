@@ -9,6 +9,7 @@ import Animated, {
 
 import { IconSymbol, type IconSymbolName } from '@/components/ui/IconSymbol';
 import { FabShadow, Palette } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export type FloatingActionButtonProps = {
   icon: IconSymbolName;
@@ -27,6 +28,7 @@ const SPRING = { damping: 14, stiffness: 260, mass: 0.7 };
  * it — 16 dp from the edges, clear of the navigation bar.
  */
 export function FloatingActionButton({ icon, label, onPress, style }: FloatingActionButtonProps) {
+  const theme = useTheme();
   const scale = useSharedValue(1);
   const press = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }));
 
@@ -42,7 +44,7 @@ export function FloatingActionButton({ icon, label, onPress, style }: FloatingAc
             void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
             onPress();
           }}
-          style={styles.button}>
+          style={[styles.button, { backgroundColor: theme.brandDeep }]}>
           <IconSymbol name={icon} size={24} color={Palette.onBrand} />
         </Pressable>
       </Animated.View>
@@ -60,7 +62,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: 16,
-    backgroundColor: Palette.brandDeep,
     ...FabShadow,
   },
 });

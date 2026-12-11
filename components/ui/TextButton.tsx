@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-nat
 import { AppText } from '@/components/ui/AppText';
 import { IconSymbol, type IconSymbolName } from '@/components/ui/IconSymbol';
 import { Palette, Type } from '@/constants/theme';
+import { useTheme } from '@/hooks/useTheme';
 
 export type TextButtonTone = 'brand' | 'danger' | 'muted';
 
@@ -18,8 +19,7 @@ export type TextButtonProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-const TONES: Record<TextButtonTone, string> = {
-  brand: Palette.brand,
+const TONES: Record<Exclude<TextButtonTone, 'brand'>, string> = {
   danger: Palette.danger,
   muted: Palette.textMuted,
 };
@@ -38,7 +38,8 @@ export function TextButton({
   hideLabel = false,
   style,
 }: TextButtonProps) {
-  const color = TONES[tone];
+  const theme = useTheme();
+  const color = tone === 'brand' ? theme.brand : TONES[tone];
 
   return (
     <Pressable
