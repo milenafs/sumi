@@ -4,8 +4,11 @@
 #   - Actions -> "APK Android" -> pick the run -> Artifacts -> "sumi-apk"
 #   - or push a tag (git tag v1.0.0 && git push --tags) and the APK is
 #     published as a GitHub Release, which gives a permanent download link.
-#     The tag sets the app version, and the download links in the README and
-#     the landing page are then moved to the new APK on main.
+#     The tag sets the app version. Everything on main that names the latest
+#     release (download links, the landing page's details, app and package
+#     versions, release.json) is then moved to it. The tag's message becomes
+#     the text of the in-app update notice, so write it for students:
+#     git tag -a v1.2.0 -m "O que mudou."
 #
 # Gradle builds the release APK with Expo's template signing (the debug key).
 name: APK Android
@@ -87,7 +90,7 @@ jobs:
         run: gh release create "${GITHUB_REF_NAME}" "${{ steps.apk.outputs.path }}" --generate-notes
 
   links:
-    name: Update the download links
+    name: Update the latest release data
     needs: build
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
@@ -101,14 +104,20 @@ jobs:
         with:
           ref: main
 
-      - name: Point the README and the landing page at the new APK
+      - name: Write the new release into the repository
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${GITHUB_REF_NAME#v}"
           size=$(gh release view "$GITHUB_REF_NAME" --json assets \
             --jq ".assets[] | select(.name == \"sumi-${version}.apk\") | .size")
-          python3 scripts/update-release-links.py "$version" "$size"
+          # Only an annotated tag has a message of its own.
+          git fetch --force origin "refs/tags/${GITHUB_REF_NAME}:refs/tags/${GITHUB_REF_NAME}"
+          notes="Nova versão disponível."
+          if [ "$(git cat-file -t "$GITHUB_REF_NAME")" = tag ]; then
+            notes=$(git tag -l --format='%(contents:subject)' "$GITHUB_REF_NAME")
+          fi
+          python3 scripts/update-release-links.py "$version" "$size" "$notes"
 
       # A push made with the workflow's own token starts no other workflow, so
       # the page has to be deployed by hand.
@@ -119,6 +128,6 @@ jobs:
           if git diff --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Point the download links at ${GITHUB_REF_NAME}"
+          git commit -am "Update the latest release data to ${GITHUB_REF_NAME}"
           git push origin main
           gh workflow run pages.yml --ref main

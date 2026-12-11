@@ -84,14 +84,15 @@ O APK é gerado pelo GitHub Actions (`.github/workflows/android-apk.yml`). Para
 publicar uma versão nova:
 
 ```bash
-git tag v1.1.0
-git push origin v1.1.0
+git tag -a v1.2.0 -m "O que mudou, para quem usa o app."
+git push origin v1.2.0
 ```
 
 O workflow compila o APK e o anexa a um GitHub Release. A versão do app vem da
-tag, e os links de download deste README e da página do app são atualizados na
-`main` automaticamente (depois, faça `git pull`). O aviso de atualização dentro
-do app continua manual: edite o `release.json`. Ele usa a chave de debug
+tag, e tudo na `main` que fala da última versão é atualizado automaticamente
+(depois, faça `git pull`): links de download, detalhes da página do app, versão
+do app e o `release.json`, que faz o app avisar quem está desatualizado usando a
+mensagem da tag. Ele usa a chave de debug
 do projeto, o que basta para instalar direto no celular.
 
 O catálogo de matérias do semestre fica em `assets/data/subjects-catalog.json`.
