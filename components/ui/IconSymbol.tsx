@@ -23,6 +23,7 @@ const MAPPING = {
   'person.fill': 'person',
   plus: 'add',
   trash: 'delete-outline',
+  xmark: 'close',
   'calendar.badge.plus': 'event',
   pencil: 'edit',
   checkmark: 'check',

@@ -47,7 +47,7 @@ export function UpdateBanner() {
         accessibilityLabel="Dispensar aviso"
         hitSlop={10}
         onPress={() => setDismissed(true)}>
-        <AppText style={styles.dismiss}>Agora não</AppText>
+        <IconSymbol name="xmark" size={18} color={Palette.textMuted} />
       </Pressable>
     </View>
   );
@@ -72,10 +72,6 @@ const styles = StyleSheet.create({
   subtitle: {
     fontSize: 11,
     lineHeight: 15,
-    color: Palette.textMuted,
-  },
-  dismiss: {
-    fontSize: 11,
     color: Palette.textMuted,
   },
 });
